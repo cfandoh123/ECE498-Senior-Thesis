@@ -1,0 +1,16 @@
+Account registered.
+Requesting a certificate for strict-valid-20261016t205028z-e7f33c.probes.valid.test
+
+Successfully received certificate.
+Certificate is saved at: /home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/strict-valid/config/live/strict-valid-20261016t205028z-e7f33c.probes.valid.test/fullchain.pem
+Key is saved at:         /home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/strict-valid/config/live/strict-valid-20261016t205028z-e7f33c.probes.valid.test/privkey.pem
+This certificate expires on 2026-10-22.
+These files will be updated when the certificate renews.
+Certbot has set up a scheduled task to automatically renew this certificate in the background.
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+If you like Certbot, please consider supporting our work by:
+ * Donating to ISRG / Let's Encrypt:   https://letsencrypt.org/donate
+ * Donating to EFF:                    https://eff.org/donate-le
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Saving debug log to /home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/strict-valid/logs/letsencrypt.log

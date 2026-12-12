@@ -1,0 +1,79 @@
+
+running 62 tests
+test recursor::handle::security_tests::native_provider_rejects_wrong_protocol_port_and_name_before_connecting ... ok
+test recursor::handle::security_tests::ds_dependency_requires_an_authenticated_parent_binding ... ok
+test recursor::handle::security_tests::all_approved_servers_failing_does_not_try_a_parent ... ok
+test recursor::handle::security_tests::connection_cache_distinguishes_protocol_port_name_and_trust_policy ... ok
+test recursor::handle::security_tests::authenticated_negative_answers_keep_their_dns_meaning ... ok
+test recursor::handle::security_tests::failed_approved_server_retries_another_approved_server ... ok
+test recursor::handle::security_tests::any_and_cname_queries_do_not_accept_inline_records_owned_by_another_binding ... ok
+test recursor::handle::security_tests::protected_cname_cannot_escape_to_an_unbound_zone ... ok
+test recursor::handle::security_tests::authenticated_servfail_and_refused_retry_an_approved_backup ... ok
+test recursor::handle::security_tests::strict_pool_filters_plaintext_siblings_before_selection ... ok
+test recursor::handle::tests::zero_connection_timeout_is_rejected_at_startup ... ok
+test recursor::handle::security_tests::protected_lookup_ignores_parent_and_unprotected_caches ... ok
+test recursor::handle::tests::test_nameserver_filter ... ok
+test recursor::tests::authenticated_dot::connection_timeout_is_an_optional_millisecond_setting ... ok
+test recursor::handle::security_tests::protected_cname_revalidates_inline_data_using_the_target_binding ... ok
+test recursor::handle::security_tests::ordinary_cname_cannot_supply_inline_data_for_a_protected_target ... ok
+test recursor::tests::config::can_parse_recursive_config ... ok
+test recursor::tests::config::can_parse_recursor_cache_policy ... ok
+test recursor::tests::config::can_parse_recursor_forced_encrypted_authoritatives_json ... ok
+test recursor::handle::security_tests::zone_bindings_are_validated_normalized_and_use_longest_match ... ok
+test recursor::tests::config::can_parse_recursor_opportunistic_enc_policy ... ok
+test recursor::tests::config::can_read_recursor_forced_encrypted_authoritatives_json_file ... ok
+test recursor::tests::config::forced_encrypted_authoritative_config_converts_to_policy ... ok
+test recursor::tests::config::forced_encrypted_authoritative_config_rejects_invalid_policy_entries ... ok
+test recursor::tests::config::forced_encrypted_authoritative_policy_matches_by_ip ... ok
+test recursor::tests::config::forced_encrypted_authoritative_config_preserves_server_fields ... ok
+test recursor::tests::is_subzone_test ... ok
+test recursor::tests::cache_negative_responses ... ok
+test recursor::tests::not_fully_qualified_domain_name_in_query ... ok
+test recursor::tests::name_server_cache_ttl_glue ... ok
+test recursor::tests::name_server_cache_ttl_clamp_max ... ok
+test recursor::tests::name_server_cache_ttl_clamp_min ... ok
+test recursor::handle::security_tests::weak_connections_and_connections_with_another_trust_policy_are_not_reused ... ok
+test recursor::tests::name_server_cache_ttl ... ok
+test recursor::tests::policy_validation::doq_is_rejected_even_when_quic_is_available ... ok
+test recursor::tests::policy_validation::empty_policy_is_valid ... ok
+test recursor::tests::policy_validation::invalid_tls_identities_are_rejected ... ok
+test recursor::handle::security_tests::protected_child_referral_without_a_binding_is_rejected ... ok
+test recursor::tests::policy_validation::missing_address_is_rejected ... ok
+test recursor::tests::policy_validation::malformed_trust_material_is_rejected_including_partial_bundles ... ok
+test recursor::tests::policy_validation::conflicting_addresses_and_names_are_rejected_in_either_order ... ok
+test recursor::tests::policy_validation::missing_or_blank_trust_anchor_is_rejected ... ok
+test recursor::tests::policy_validation::equivalent_duplicates_and_multiple_addresses_are_valid ... ok
+test recursor::tests::nxdomain_with_ns_records_short_circuits ... ok
+test recursor::tests::policy_wiring::public_constructors_start_without_authoritative_policy ... ok
+test recursor::tests::policy_wiring::from_config_retains_authoritative_policy ... ok
+test recursor::tests::policy_wiring::from_config_retains_authoritative_policy_in_dnssec_modes ... ok
+test recursor::tests::policy_wiring::from_config_rejects_invalid_policies_before_connecting ... ok
+test recursor::tests::policy_wiring::from_config_without_policy_keeps_existing_dns_behavior ... ok
+test recursor::tests::ns_pool_zone_name_nxdomain_at_ent ... ok
+test recursor::tests::policy_wiring::selection::failed_dot_does_not_select_plaintext_for_the_listed_address ... ok
+test recursor::tests::name_server_cache_ttl_glue_off_domain ... ok
+test recursor::tests::recursor_connection_deduplication_non_cached ... ok
+test recursor::tests::recursor_connection_deduplication ... ok
+test recursor::handle::security_tests::stalled_approved_connections_obey_the_pool_deadline ... ok
+test recursor::tests::policy_wiring::selection::resolved_nameserver_addresses_select_dot_only ... ok
+test recursor::tests::ns_pool_zone_name_test ... ok
+test recursor::tests::authenticated_dot::invalid_certificates_fail_with_specific_verification_errors ... ok
+test recursor::tests::authenticated_dot::configured_timeout_bounds_a_real_stalled_tls_handshake ... ok
+test recursor::tests::policy_wiring::selection::listed_root_and_referral_addresses_select_dot_only ... ok
+test recursor::tests::authenticated_dot::authenticated_nxdomain_remains_a_dns_result ... ok
+test recursor::tests::authenticated_dot::valid_dot_authenticates_with_configured_name_and_anchor ... ok
+
+test result: ok. 62 passed; 0 failed; 0 ignored; 0 measured; 118 filtered out; finished in 0.38s
+
+   Compiling hickory-resolver v0.27.0-alpha.1 (/home/ca0977/ece498-acme-lab/hickory-dns/crates/resolver)
+warning: unused import: `std::time::*`
+   --> crates/resolver/src/caching_client.rs:556:9
+    |
+556 |     use std::time::*;
+    |         ^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `hickory-resolver` (lib test) generated 1 warning (run `cargo fix --lib -p hickory-resolver --tests` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 14.52s
+     Running unittests src/lib.rs (target/debug/deps/hickory_resolver-734932efceb45c37)

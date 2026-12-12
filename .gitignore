@@ -1,0 +1,23 @@
+# Private keys and account state never belong in this repository
+*.key
+*key*.pem
+key.pem
+*.p12
+*.pfx
+certbot-state/
+accounts/
+/testbed/runtime/
+
+# Resolver checkout used by the testbed scripts, and build output
+/hickory-dns/
+/testbed/results/
+target/
+__pycache__/
+*.pyc
+*.tgz
+*.zip
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/

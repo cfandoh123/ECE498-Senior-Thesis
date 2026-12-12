@@ -1,0 +1,35 @@
+{
+  "mode": "strict-opportunistic",
+  "case": "tls-down-plaintext-up",
+  "qname": "a-20261016t155347z-4ec3b7.probes.plaintext.test",
+  "expected": "SERVFAIL",
+  "dns_status": "SERVFAIL",
+  "passed": true,
+  "outbound_port53": 0,
+  "unlisted_sibling_packets": 0,
+  "dot_packets": {
+    "172.31.98.58": 1
+  },
+  "query": {
+    "command": [
+      "dig",
+      "-r",
+      "@127.0.0.1",
+      "-p",
+      "19544",
+      "a-20261016t155347z-4ec3b7.probes.plaintext.test",
+      "A",
+      "+tcp",
+      "+time=5",
+      "+tries=1",
+      "+noall",
+      "+answer",
+      "+comments"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.0277,
+    "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 42241\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n",
+    "stderr": ""
+  },
+  "resolver_service": "hickory-enforcement-opportunistic"
+}

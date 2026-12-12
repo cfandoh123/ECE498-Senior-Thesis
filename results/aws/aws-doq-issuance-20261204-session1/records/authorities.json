@@ -1,0 +1,26 @@
+{
+  "CommandId": "6df03a0b-08db-4f32-9112-933212cdcc94",
+  "hosts": [
+    [
+      "i-0e71afe66b16976c6",
+      "Success",
+      [
+        "ip-10-49-1-53\nquic://lab.test.:853 {\n    bind 10.49.1.53\n    errors\n    log\n    tls /certs/server.pem /certs/server-key.pem\n    file /etc/coredns/lab.test.zone lab.test.\n}\n90b800c4210936e7deb277b60a1c885568a9fb33522f03f37f5fd09aacad5a3d  dns/lab.test.zone\nX509v3 Subject Alternative Name: \n    DNS:ns.lab.test, IP Address:10.49.1.53\nsha256 Fingerprint=FA:D9:7A:E9:D2:78:0D:38:0E:78:2A:AE:EC:1F:06:C8:16:48:E4:80:49:A3:07:7F:E3:00:ED:1B:8E:43:6A:0F\ntrue sha256:40384aa1f5ea6bfdc77997d243aec73da05f27aed0c5e9d65bfa98933c519d97 [\"-conf\",\"/etc/coredns/Corefile.doq\"]\nUNCONN 0      0           10.49.1.53:853       0.0.0.0:*          \n"
+      ]
+    ],
+    [
+      "i-087766612691b91ea",
+      "Success",
+      [
+        "ip-10-49-1-40\nquic://.:853 {\n    bind 10.49.1.40\n    errors\n    log\n    tls /certs/server.pem /certs/server-key.pem\n    file /etc/coredns/root.zone .\n}\n357a8238fd0155cc76b82bdb068dc7e5d1c9e4930cbb2f441168f9e9a6c8286c  dns/root.zone\nX509v3 Subject Alternative Name: \n    DNS:a.root, IP Address:10.49.1.40\nsha256 Fingerprint=61:5F:25:DC:56:8E:E7:73:56:1F:62:53:DD:6C:28:FB:3A:CD:E6:86:8D:E7:96:92:87:03:55:0A:06:5B:16:8F\ntrue sha256:40384aa1f5ea6bfdc77997d243aec73da05f27aed0c5e9d65bfa98933c519d97 [\"-conf\",\"/etc/coredns/Corefile.doq\"]\nUNCONN 0      0           10.49.1.40:853       0.0.0.0:*          \n"
+      ]
+    ],
+    [
+      "i-01852aef7c5448f52",
+      "Success",
+      [
+        "ip-10-49-1-41\nquic://test.:853 {\n    bind 10.49.1.41\n    errors\n    log\n    tls /certs/server.pem /certs/server-key.pem\n    file /etc/coredns/test.zone test.\n}\n4cb89b1ac3a64184fb4eb1847e00c01db129c018f567407f59b53b03f88201d8  dns/test.zone\nX509v3 Subject Alternative Name: \n    DNS:ns.test, IP Address:10.49.1.41\nsha256 Fingerprint=66:47:80:AF:60:0D:59:70:5D:99:87:FE:DA:2C:DA:A8:A8:76:6A:30:18:C8:42:1F:4A:09:22:7A:F0:4F:A3:CB\ntrue sha256:40384aa1f5ea6bfdc77997d243aec73da05f27aed0c5e9d65bfa98933c519d97 [\"-conf\",\"/etc/coredns/Corefile.doq\"]\nUNCONN 0      0           10.49.1.41:853       0.0.0.0:*          \n"
+      ]
+    ]
+  ]
+}

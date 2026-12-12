@@ -1,0 +1,13 @@
+Account registered.
+Requesting a certificate for strict-expired-20261016t205028z-e7f33c.probes.expired.test
+
+Certbot failed to authenticate some domains (authenticator: webroot). The Certificate Authority reported these problems:
+  Domain: strict-expired-20261016t205028z-e7f33c.probes.expired.test
+  Type:   connection
+  Detail: Get "http://strict-expired-20261016t205028z-e7f33c.probes.expired.test:80/.well-known/acme-challenge/2cmUyOVaSlMN1Bi-Nw3VL7SfwHo__PN7C8PgTect8mg": could not resolve URL "http://strict-expired-20261016t205028z-e7f33c.probes.expired.test:80/.well-known/acme-challenge/2cmUyOVaSlMN1Bi-Nw3VL7SfwHo__PN7C8PgTect8mg"
+
+Hint: The Certificate Authority failed to download the temporary challenge files created by Certbot. Ensure that the listed domains serve their content from the provided --webroot-path/-w and that files created there can be downloaded from the internet.
+
+Saving debug log to /home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/strict-expired/logs/letsencrypt.log
+Some challenges have failed.
+Ask for help or search for solutions at https://community.letsencrypt.org. See the logfile /home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/strict-expired/logs/letsencrypt.log or re-run Certbot with -v for more details.

@@ -1,0 +1,42 @@
+{
+  "mode": "opportunistic",
+  "workload": "cached",
+  "repeat": 2,
+  "queries": {
+    "attempted": 1600,
+    "successful": 1600,
+    "success_rate": 1.0,
+    "servfail": 0,
+    "timeouts": 0,
+    "malformed_or_io_errors": 0,
+    "elapsed_seconds": 7.996402707998641,
+    "achieved_success_qps": 200.089972757319,
+    "success_p50_ms": 1.2960020030732267,
+    "success_p95_ms": 1.9219585570681372,
+    "success_p99_ms": 2.224826443125494,
+    "all_outcomes_p50_ms": 1.2960020030732267,
+    "scheduled_p95_ms": 2.941078600269975,
+    "send_lag_p95_ms": 1.2587219491251744,
+    "generator_cpu_seconds": 1.0768389999999999,
+    "generator_peak_rss_kib": 35272
+  },
+  "resolver": {
+    "cpu_seconds": 0.604666,
+    "cpu_percent_one_core": 7.405559842922518,
+    "cpu_ms_per_1000_attempts": 377.91625,
+    "measurement_window_seconds": 8.1650275310094,
+    "working_set_baseline_mib": 2.73046875,
+    "working_set_mean_mib": 1.9694234913793103,
+    "working_set_sampled_peak_mib": 2.73046875,
+    "working_set_end_mib": 1.4296875,
+    "throttle_ms": 0.0,
+    "rx_bytes": 140926,
+    "tx_bytes": 211326
+  },
+  "authorities": {
+    "cpu_seconds": 0.005613,
+    "cpu_ms_per_1000_attempts": 3.5081249999999997,
+    "working_set_mean_mib": 38.540544181034484,
+    "working_set_sampled_peak_mib": 39.96875
+  }
+}

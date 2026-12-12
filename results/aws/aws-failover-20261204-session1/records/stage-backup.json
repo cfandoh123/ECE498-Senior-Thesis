@@ -1,0 +1,10 @@
+[
+  {
+    "instance": "i-02088f85b84e4db2f",
+    "status": "Success",
+    "command": "256c01fc-7b60-484c-a2f6-50dfc7e4e979",
+    "output": "subject=CN = ns2.lab.test\nX509v3 Subject Alternative Name: \n    DNS:ns2.lab.test, IP Address:10.49.1.54\nc0f36567776034607ff783f7095cfcc4b619a32c57febc0ad3a0129ac114fdef\n3040d79e7b5cbf85d6b6803087a62b374f9babf516473c0170860507a1720b2d  dec4/lab.test.zone\n",
+    "start": "2026-12-04T15:48:37.397000+00:00",
+    "end": "2026-12-04T15:48:37.545000+00:00"
+  }
+]

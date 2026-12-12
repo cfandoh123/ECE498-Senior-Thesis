@@ -1,0 +1,439 @@
+[
+  {
+    "case": "valid",
+    "kind": "plaintext-udp",
+    "passed": true,
+    "result": {
+      "command": [
+        "dig",
+        "-r",
+        "@127.0.0.1",
+        "-p",
+        "19631",
+        "probe.valid.test",
+        "A",
+        "+notcp",
+        "+time=3",
+        "+tries=1",
+        "+noall",
+        "+answer",
+        "+comments"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.0096,
+      "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 62863\n;; flags: qr aa rd; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n;; WARNING: recursion requested but not available\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: 88fd0a56ddf1f1a5 (echoed)\n;; ANSWER SECTION:\nprobe.valid.test.\t30\tIN\tA\t172.31.99.20\n\n",
+      "stderr": ""
+    }
+  },
+  {
+    "case": "valid",
+    "kind": "plaintext-tcp",
+    "passed": true,
+    "result": {
+      "command": [
+        "dig",
+        "-r",
+        "@127.0.0.1",
+        "-p",
+        "19631",
+        "probe.valid.test",
+        "A",
+        "+tcp",
+        "+time=3",
+        "+tries=1",
+        "+noall",
+        "+answer",
+        "+comments"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.0082,
+      "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 35772\n;; flags: qr aa rd; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n;; WARNING: recursion requested but not available\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: 69b134670e68977e (echoed)\n;; ANSWER SECTION:\nprobe.valid.test.\t30\tIN\tA\t172.31.99.20\n\n",
+      "stderr": ""
+    }
+  },
+  {
+    "case": "valid",
+    "kind": "independent-tls",
+    "expected": "accept",
+    "observed": "accept",
+    "passed": true,
+    "details": {
+      "version": "TLSv1.3",
+      "certificate_sha256": "763d9d42b246aa1f5b120f6bcc98bf6c1971125016c7f46b1189f7cb5884b09f"
+    }
+  },
+  {
+    "case": "wrong-name",
+    "kind": "plaintext-udp",
+    "passed": true,
+    "result": {
+      "command": [
+        "dig",
+        "-r",
+        "@127.0.0.1",
+        "-p",
+        "19632",
+        "probe.wrong-name.test",
+        "A",
+        "+notcp",
+        "+time=3",
+        "+tries=1",
+        "+noall",
+        "+answer",
+        "+comments"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.0087,
+      "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 717\n;; flags: qr aa rd; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n;; WARNING: recursion requested but not available\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: 04bf971449bbee08 (echoed)\n;; ANSWER SECTION:\nprobe.wrong-name.test.\t30\tIN\tA\t172.31.99.20\n\n",
+      "stderr": ""
+    }
+  },
+  {
+    "case": "wrong-name",
+    "kind": "plaintext-tcp",
+    "passed": true,
+    "result": {
+      "command": [
+        "dig",
+        "-r",
+        "@127.0.0.1",
+        "-p",
+        "19632",
+        "probe.wrong-name.test",
+        "A",
+        "+tcp",
+        "+time=3",
+        "+tries=1",
+        "+noall",
+        "+answer",
+        "+comments"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.01,
+      "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 54976\n;; flags: qr aa rd; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n;; WARNING: recursion requested but not available\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: 84f4f91c67a3e006 (echoed)\n;; ANSWER SECTION:\nprobe.wrong-name.test.\t30\tIN\tA\t172.31.99.20\n\n",
+      "stderr": ""
+    }
+  },
+  {
+    "case": "wrong-name",
+    "kind": "independent-tls",
+    "expected": "hostname",
+    "observed": "hostname",
+    "passed": true,
+    "details": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'ns.wrong-name.test'. (_ssl.c:1081)"
+  },
+  {
+    "case": "untrusted",
+    "kind": "plaintext-udp",
+    "passed": true,
+    "result": {
+      "command": [
+        "dig",
+        "-r",
+        "@127.0.0.1",
+        "-p",
+        "19633",
+        "probe.untrusted.test",
+        "A",
+        "+notcp",
+        "+time=3",
+        "+tries=1",
+        "+noall",
+        "+answer",
+        "+comments"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.0083,
+      "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 15293\n;; flags: qr aa rd; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n;; WARNING: recursion requested but not available\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: 56b1cadb0be5fe19 (echoed)\n;; ANSWER SECTION:\nprobe.untrusted.test.\t30\tIN\tA\t172.31.99.20\n\n",
+      "stderr": ""
+    }
+  },
+  {
+    "case": "untrusted",
+    "kind": "plaintext-tcp",
+    "passed": true,
+    "result": {
+      "command": [
+        "dig",
+        "-r",
+        "@127.0.0.1",
+        "-p",
+        "19633",
+        "probe.untrusted.test",
+        "A",
+        "+tcp",
+        "+time=3",
+        "+tries=1",
+        "+noall",
+        "+answer",
+        "+comments"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.0091,
+      "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 54706\n;; flags: qr aa rd; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n;; WARNING: recursion requested but not available\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: 68d4a5a92686a8d1 (echoed)\n;; ANSWER SECTION:\nprobe.untrusted.test.\t30\tIN\tA\t172.31.99.20\n\n",
+      "stderr": ""
+    }
+  },
+  {
+    "case": "untrusted",
+    "kind": "independent-tls",
+    "expected": "issuer",
+    "observed": "issuer",
+    "passed": true,
+    "details": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)"
+  },
+  {
+    "case": "expired",
+    "kind": "plaintext-udp",
+    "passed": true,
+    "result": {
+      "command": [
+        "dig",
+        "-r",
+        "@127.0.0.1",
+        "-p",
+        "19634",
+        "probe.expired.test",
+        "A",
+        "+notcp",
+        "+time=3",
+        "+tries=1",
+        "+noall",
+        "+answer",
+        "+comments"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.0086,
+      "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 36167\n;; flags: qr aa rd; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n;; WARNING: recursion requested but not available\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: 2ce900bcb919156c (echoed)\n;; ANSWER SECTION:\nprobe.expired.test.\t30\tIN\tA\t172.31.99.20\n\n",
+      "stderr": ""
+    }
+  },
+  {
+    "case": "expired",
+    "kind": "plaintext-tcp",
+    "passed": true,
+    "result": {
+      "command": [
+        "dig",
+        "-r",
+        "@127.0.0.1",
+        "-p",
+        "19634",
+        "probe.expired.test",
+        "A",
+        "+tcp",
+        "+time=3",
+        "+tries=1",
+        "+noall",
+        "+answer",
+        "+comments"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.0085,
+      "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 63295\n;; flags: qr aa rd; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n;; WARNING: recursion requested but not available\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: f255b6b2ff60a1e1 (echoed)\n;; ANSWER SECTION:\nprobe.expired.test.\t30\tIN\tA\t172.31.99.20\n\n",
+      "stderr": ""
+    }
+  },
+  {
+    "case": "expired",
+    "kind": "independent-tls",
+    "expected": "expired",
+    "observed": "expired",
+    "passed": true,
+    "details": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1081)"
+  },
+  {
+    "case": "secondary",
+    "kind": "plaintext-udp",
+    "passed": true,
+    "result": {
+      "command": [
+        "dig",
+        "-r",
+        "@127.0.0.1",
+        "-p",
+        "19635",
+        "probe.secondary.test",
+        "A",
+        "+notcp",
+        "+time=3",
+        "+tries=1",
+        "+noall",
+        "+answer",
+        "+comments"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.0087,
+      "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 22464\n;; flags: qr aa rd; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n;; WARNING: recursion requested but not available\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: ba9a1031a07c86a5 (echoed)\n;; ANSWER SECTION:\nprobe.secondary.test.\t30\tIN\tA\t172.31.99.20\n\n",
+      "stderr": ""
+    }
+  },
+  {
+    "case": "secondary",
+    "kind": "plaintext-tcp",
+    "passed": true,
+    "result": {
+      "command": [
+        "dig",
+        "-r",
+        "@127.0.0.1",
+        "-p",
+        "19635",
+        "probe.secondary.test",
+        "A",
+        "+tcp",
+        "+time=3",
+        "+tries=1",
+        "+noall",
+        "+answer",
+        "+comments"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.0086,
+      "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 58510\n;; flags: qr aa rd; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n;; WARNING: recursion requested but not available\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: ef92dfe040e24080 (echoed)\n;; ANSWER SECTION:\nprobe.secondary.test.\t30\tIN\tA\t172.31.99.20\n\n",
+      "stderr": ""
+    }
+  },
+  {
+    "case": "secondary",
+    "kind": "independent-tls",
+    "expected": "accept",
+    "observed": "accept",
+    "passed": true,
+    "details": {
+      "version": "TLSv1.3",
+      "certificate_sha256": "8d66c915a869717291f6faf4a27209b8d77f9da5a4ee84dcc17bb5f9965709df"
+    }
+  },
+  {
+    "case": "plaintext",
+    "kind": "plaintext-udp",
+    "passed": true,
+    "result": {
+      "command": [
+        "dig",
+        "-r",
+        "@127.0.0.1",
+        "-p",
+        "19636",
+        "probe.plaintext.test",
+        "A",
+        "+notcp",
+        "+time=3",
+        "+tries=1",
+        "+noall",
+        "+answer",
+        "+comments"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.009,
+      "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 25051\n;; flags: qr aa rd; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n;; WARNING: recursion requested but not available\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: 3f6b3e9964d2e64c (echoed)\n;; ANSWER SECTION:\nprobe.plaintext.test.\t30\tIN\tA\t172.31.99.20\n\n",
+      "stderr": ""
+    }
+  },
+  {
+    "case": "plaintext",
+    "kind": "plaintext-tcp",
+    "passed": true,
+    "result": {
+      "command": [
+        "dig",
+        "-r",
+        "@127.0.0.1",
+        "-p",
+        "19636",
+        "probe.plaintext.test",
+        "A",
+        "+tcp",
+        "+time=3",
+        "+tries=1",
+        "+noall",
+        "+answer",
+        "+comments"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.0085,
+      "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 61330\n;; flags: qr aa rd; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n;; WARNING: recursion requested but not available\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: f9d7135142fc9732 (echoed)\n;; ANSWER SECTION:\nprobe.plaintext.test.\t30\tIN\tA\t172.31.99.20\n\n",
+      "stderr": ""
+    }
+  },
+  {
+    "case": "plaintext",
+    "kind": "independent-tls",
+    "expected": "no_tls",
+    "observed": "no_tls",
+    "passed": true,
+    "details": "[Errno 111] Connection refused"
+  },
+  {
+    "case": "unlisted-sibling",
+    "kind": "plaintext",
+    "passed": true,
+    "result": {
+      "command": [
+        "dig",
+        "-r",
+        "@127.0.0.1",
+        "-p",
+        "19637",
+        "probe.mixed.test",
+        "A",
+        "+notcp",
+        "+time=3",
+        "+tries=1",
+        "+noall",
+        "+answer",
+        "+comments"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.0083,
+      "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 27193\n;; flags: qr aa rd; QUERY: 1, ANSWER: 1, AUTHORITY: 2, ADDITIONAL: 1\n;; WARNING: recursion requested but not available\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: 23c4d14f886fb93b (echoed)\n;; ANSWER SECTION:\nprobe.mixed.test.\t30\tIN\tA\t172.31.99.20\n\n",
+      "stderr": ""
+    }
+  },
+  {
+    "case": "unlisted-sibling",
+    "kind": "plaintext",
+    "passed": true,
+    "result": {
+      "command": [
+        "dig",
+        "-r",
+        "@127.0.0.1",
+        "-p",
+        "19637",
+        "probe.mixed.test",
+        "A",
+        "+tcp",
+        "+time=3",
+        "+tries=1",
+        "+noall",
+        "+answer",
+        "+comments"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.0086,
+      "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 22307\n;; flags: qr aa rd; QUERY: 1, ANSWER: 1, AUTHORITY: 2, ADDITIONAL: 1\n;; WARNING: recursion requested but not available\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: e82ce25b96cee52d (echoed)\n;; ANSWER SECTION:\nprobe.mixed.test.\t30\tIN\tA\t172.31.99.20\n\n",
+      "stderr": ""
+    }
+  },
+  {
+    "case": "web",
+    "kind": "http",
+    "passed": true,
+    "result": {
+      "command": [
+        "curl",
+        "--noproxy",
+        "*",
+        "--fail",
+        "--silent",
+        "http://127.0.0.1:19680/health.txt"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.0055,
+      "stdout": "issuance-web-ready\n",
+      "stderr": ""
+    }
+  }
+]

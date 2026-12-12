@@ -1,0 +1,22 @@
+{
+    "CommandId": "60f22586-d87f-4b82-a9a5-aa1704bd93df",
+    "InstanceId": "i-0e71afe66b16976c6",
+    "Comment": "ECE498 retry budget verify",
+    "DocumentName": "AWS-RunShellScript",
+    "DocumentVersion": "$DEFAULT",
+    "PluginName": "aws:runShellScript",
+    "ResponseCode": 0,
+    "ExecutionStartDateTime": "2026-12-04T17:01:16.759Z",
+    "ExecutionElapsedTime": "PT45.304S",
+    "ExecutionEndDateTime": "2026-12-04T17:02:01.759Z",
+    "Status": "Success",
+    "StatusDetails": "Success",
+    "StandardOutputContent": "ip-10-49-1-53 2026-12-04T17:02:02Z\n[INFO] 10.49.1.10:40516 - 0 \"NS IN before.lab.test. udp 44 false 1232\" NOERROR qr,aa 107 0.000068927s\n[INFO] 10.49.1.10:40516 - 0 \"A IN before.lab.test. udp 44 false 1232\" NOERROR qr,aa 131 0.000061133s\n/ece498-failover-dns false\n/ece498-doq-auth true\n/ece498-dns true\nudp   UNCONN 0      0           10.49.1.53:853        0.0.0.0:*          \ntcp   LISTEN 0      4096        10.49.1.53:853        0.0.0.0:*          \nactive\n",
+    "StandardOutputUrl": "",
+    "StandardErrorContent": "",
+    "StandardErrorUrl": "",
+    "CloudWatchOutputConfig": {
+        "CloudWatchLogGroupName": "",
+        "CloudWatchOutputEnabled": false
+    }
+}

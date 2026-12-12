@@ -1,0 +1,21 @@
+{
+  "command": [
+    "dig",
+    "-r",
+    "@127.0.0.1",
+    "-p",
+    "19636",
+    "opportunistic-plaintext-20261016t205028z-e7f33c.probes.plaintext.test",
+    "A",
+    "+tcp",
+    "+time=3",
+    "+tries=1",
+    "+noall",
+    "+answer",
+    "+comments"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 0.0089,
+  "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 18497\n;; flags: qr aa rd; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n;; WARNING: recursion requested but not available\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: 456aaf972970a71a (echoed)\n;; ANSWER SECTION:\nopportunistic-plaintext-20261016t205028z-e7f33c.probes.plaintext.test. 30 IN A 172.31.99.20\n\n",
+  "stderr": ""
+}

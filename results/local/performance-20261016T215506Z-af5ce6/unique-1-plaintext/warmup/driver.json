@@ -1,0 +1,26 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "-S",
+    "/home/ca0977/ece498-acme-lab/auth-dot-fixture/demo/performance_load.py",
+    "--port",
+    "19940",
+    "--count",
+    "40",
+    "--rate",
+    "100",
+    "--prefix",
+    "q-1-af5ce6-warm",
+    "--zone",
+    "valid.test",
+    "--timeout",
+    "8",
+    "--output",
+    "/home/ca0977/ece498-acme-lab/auth-dot-fixture/results/performance-20261016T215506Z-af5ce6/unique-1-plaintext/warmup/queries.json",
+    "--unique"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 0.5153,
+  "stdout": "",
+  "stderr": ""
+}

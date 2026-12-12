@@ -1,0 +1,10 @@
+{
+  "CommandId": "e93ebc4d-0572-48c3-90b6-5ac0b41d98f7",
+  "InstanceId": "i-0341ebaee4f783a99",
+  "Status": "Success",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-12-04T13:01:30.750Z",
+  "ExecutionEndDateTime": "2026-12-04T13:01:30.750Z",
+  "StandardOutputContent": "ece498-doq-proof-ca\nactive\n/ece498-pebble running=true\n/ece498-doq-proof-ca running=false\nNextElapseUSecRealtime=Sat 2026-12-05 07:03:02 UTC\nActiveState=active\n",
+  "StandardErrorContent": ""
+}

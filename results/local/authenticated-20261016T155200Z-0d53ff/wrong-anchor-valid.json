@@ -1,0 +1,35 @@
+{
+  "mode": "wrong-anchor",
+  "case": "valid",
+  "ip": "172.31.98.53",
+  "qname": "a-20261016t155200z-0d53ff.probes.valid.test",
+  "expected": "issuer",
+  "query": {
+    "command": [
+      "dig",
+      "-r",
+      "@127.0.0.1",
+      "-p",
+      "19542",
+      "a-20261016t155200z-0d53ff.probes.valid.test",
+      "A",
+      "+tcp",
+      "+time=5",
+      "+tries=1",
+      "+noall",
+      "+answer",
+      "+comments"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.0284,
+    "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 57054\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n",
+    "stderr": ""
+  },
+  "plaintext_packets": 0,
+  "dot_packets": 7,
+  "dns_status": "SERVFAIL",
+  "tls_error_logs": [
+    "2026-10-16T15:52:14.800283Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.53 expected_name=ns.valid.test error=io error: invalid peer certificate: UnknownIssuer"
+  ],
+  "passed": true
+}

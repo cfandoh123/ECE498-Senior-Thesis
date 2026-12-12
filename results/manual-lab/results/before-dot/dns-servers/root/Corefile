@@ -1,0 +1,6 @@
+.:53 {
+    errors
+    log
+
+    file /etc/coredns/root.zone .
+}

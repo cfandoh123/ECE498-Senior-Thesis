@@ -1,0 +1,163 @@
+[
+  {
+    "status": "valid",
+    "orders": "https://localhost:19810/list-orderz/2536f9b86024bf11",
+    "key": {
+      "kty": "RSA",
+      "n": "sXWIv4Qum8yQ-N-kNpp9LY6xscVXJ1nLvDVaS_37h8udFUPDAjHAz3eFf_RAZEYBDUITqtJUiB4zqYmj4TC8se_XUWl6qqi5GwsN-jbGo9O5IdPauVDyGZ_lYoJia0YzMNDroo0_vjPYVlNdHDI9He3e-xbeMpxEiHsPgKgARrnDrGeMlhcha2WrN4q0bg_2rXqeY0GPdrIExbj-Mm94s_urPbrIXx5-fDf2bRGRgt4ajRzPAEarEo7YeF0RliVFkp2jCHY3EPmQSy7rcbR2QyEYrEs_GFtEjVA_PRflOk2tur97jrzoz-55VvamkAVn-gFSsB4Pz0iasXgE8clKJQ",
+      "e": "AQAB"
+    }
+  },
+  {
+    "status": "pending",
+    "expires": "2026-10-17T21:42:59Z",
+    "identifiers": [
+      {
+        "type": "dns",
+        "value": "glueless-20261016t214245z-0048b3.issuance.glueless.test"
+      }
+    ],
+    "profile": "shortlived",
+    "finalize": "https://localhost:19810/finalize-order/pl6WfcfUsDvRkRiz3brfwFHD9KCWan_aT1XQSGZTqXQ",
+    "authorizations": [
+      "https://localhost:19810/authZ/2XL2e9VxSRmnD-c_UoXvOHyT2rC7HFZKTkdU8-AqK6k"
+    ]
+  },
+  {
+    "status": "pending",
+    "identifier": {
+      "type": "dns",
+      "value": "glueless-20261016t214245z-0048b3.issuance.glueless.test"
+    },
+    "challenges": [
+      {
+        "type": "dns-persist-01",
+        "url": "https://localhost:19810/chalZ/At0AE2X48Z1tTTTM8z9XfYEDBv6iOXwPkPgVDtgMNN0",
+        "status": "pending",
+        "accounturi": "https://localhost:19810/my-account/2536f9b86024bf11",
+        "issuer-domain-names": [
+          "pebble.letsencrypt.org"
+        ]
+      },
+      {
+        "type": "dns-01",
+        "url": "https://localhost:19810/chalZ/oMiLthvVW-6ky6Ey2pzlx-RZqvbdxF8mPxEPpnubjVU",
+        "token": "HScSpInZgDLyXDApf4HQLGNWq6LuWnwxasx2grQc0LA",
+        "status": "pending"
+      },
+      {
+        "type": "tls-alpn-01",
+        "url": "https://localhost:19810/chalZ/Qdw1sF2IquIRi9Kxap4fRTMwkgOm8tmM4wXCZd1kS4o",
+        "token": "jzI6wI--p_aMl_79rH1EFfHPdq7whKbO8iih1EJz2Cc",
+        "status": "pending"
+      },
+      {
+        "type": "dns-account-01",
+        "url": "https://localhost:19810/chalZ/vQJBxdIPzlg4FJhij6xNTTD3DWYiXBIPZUdEx7JJWag",
+        "token": "2P9R734gAZkg21xW9VRK0MEqcVpFf3VPZlrEuxeroJM",
+        "status": "pending"
+      },
+      {
+        "type": "http-01",
+        "url": "https://localhost:19810/chalZ/xFEw5WV_Wa30OVuWc91Ku29PC5GEItnjOW8lgwiyaj4",
+        "token": "NpvDyctS0INs8FDTG-PXoxdUUUy3rFzXQpyBMhyzdQE",
+        "status": "pending"
+      }
+    ],
+    "expires": "2026-10-16T22:42:59Z"
+  },
+  {
+    "type": "dns-persist-01",
+    "url": "https://localhost:19810/chalZ/At0AE2X48Z1tTTTM8z9XfYEDBv6iOXwPkPgVDtgMNN0",
+    "status": "pending",
+    "accounturi": "https://localhost:19810/my-account/2536f9b86024bf11",
+    "issuer-domain-names": [
+      "pebble.letsencrypt.org"
+    ]
+  },
+  {
+    "type": "dns-01",
+    "url": "https://localhost:19810/chalZ/oMiLthvVW-6ky6Ey2pzlx-RZqvbdxF8mPxEPpnubjVU",
+    "token": "HScSpInZgDLyXDApf4HQLGNWq6LuWnwxasx2grQc0LA",
+    "status": "pending"
+  },
+  {
+    "type": "tls-alpn-01",
+    "url": "https://localhost:19810/chalZ/Qdw1sF2IquIRi9Kxap4fRTMwkgOm8tmM4wXCZd1kS4o",
+    "token": "jzI6wI--p_aMl_79rH1EFfHPdq7whKbO8iih1EJz2Cc",
+    "status": "pending"
+  },
+  {
+    "type": "dns-account-01",
+    "url": "https://localhost:19810/chalZ/vQJBxdIPzlg4FJhij6xNTTD3DWYiXBIPZUdEx7JJWag",
+    "token": "2P9R734gAZkg21xW9VRK0MEqcVpFf3VPZlrEuxeroJM",
+    "status": "pending"
+  },
+  {
+    "type": "http-01",
+    "url": "https://localhost:19810/chalZ/xFEw5WV_Wa30OVuWc91Ku29PC5GEItnjOW8lgwiyaj4",
+    "token": "NpvDyctS0INs8FDTG-PXoxdUUUy3rFzXQpyBMhyzdQE",
+    "status": "pending"
+  },
+  {
+    "type": "http-01",
+    "url": "https://localhost:19810/chalZ/xFEw5WV_Wa30OVuWc91Ku29PC5GEItnjOW8lgwiyaj4",
+    "token": "NpvDyctS0INs8FDTG-PXoxdUUUy3rFzXQpyBMhyzdQE",
+    "status": "processing"
+  },
+  {
+    "status": "valid",
+    "identifier": {
+      "type": "dns",
+      "value": "glueless-20261016t214245z-0048b3.issuance.glueless.test"
+    },
+    "challenges": [
+      {
+        "type": "http-01",
+        "url": "https://localhost:19810/chalZ/xFEw5WV_Wa30OVuWc91Ku29PC5GEItnjOW8lgwiyaj4",
+        "token": "NpvDyctS0INs8FDTG-PXoxdUUUy3rFzXQpyBMhyzdQE",
+        "status": "valid",
+        "validated": "2026-10-16T21:42:59Z"
+      }
+    ],
+    "expires": "2026-10-16T22:42:59Z"
+  },
+  {
+    "type": "http-01",
+    "url": "https://localhost:19810/chalZ/xFEw5WV_Wa30OVuWc91Ku29PC5GEItnjOW8lgwiyaj4",
+    "token": "NpvDyctS0INs8FDTG-PXoxdUUUy3rFzXQpyBMhyzdQE",
+    "status": "valid",
+    "validated": "2026-10-16T21:42:59Z"
+  },
+  {
+    "status": "processing",
+    "expires": "2026-10-17T21:42:59Z",
+    "identifiers": [
+      {
+        "type": "dns",
+        "value": "glueless-20261016t214245z-0048b3.issuance.glueless.test"
+      }
+    ],
+    "profile": "shortlived",
+    "finalize": "https://localhost:19810/finalize-order/pl6WfcfUsDvRkRiz3brfwFHD9KCWan_aT1XQSGZTqXQ",
+    "authorizations": [
+      "https://localhost:19810/authZ/2XL2e9VxSRmnD-c_UoXvOHyT2rC7HFZKTkdU8-AqK6k"
+    ]
+  },
+  {
+    "status": "valid",
+    "expires": "2026-10-17T21:42:59Z",
+    "identifiers": [
+      {
+        "type": "dns",
+        "value": "glueless-20261016t214245z-0048b3.issuance.glueless.test"
+      }
+    ],
+    "profile": "shortlived",
+    "finalize": "https://localhost:19810/finalize-order/pl6WfcfUsDvRkRiz3brfwFHD9KCWan_aT1XQSGZTqXQ",
+    "authorizations": [
+      "https://localhost:19810/authZ/2XL2e9VxSRmnD-c_UoXvOHyT2rC7HFZKTkdU8-AqK6k"
+    ],
+    "certificate": "https://localhost:19810/certZ/2eee98e2b3553494"
+  }
+]

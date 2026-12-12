@@ -1,0 +1,30 @@
+{
+  "base": "9dbfca1f66fbc9ecdec04ce68c9b3128c1a9fb43",
+  "commits": [
+    {
+      "sha": "5ed2e5460ed9a57567631aa587392f432a88e8cd",
+      "message": "feat(recursor): enforce authenticated DNS-over-QUIC"
+    },
+    {
+      "sha": "f248cf3c4985c45ed7605e49dec15a2dc6805fb8",
+      "message": "test(recursor): cover authenticated DoQ and secure failover"
+    },
+    {
+      "sha": "b107d5e51af7b4e87c42fa70b1c9b069c72d914b",
+      "message": "docs(resolver): document strict DoQ configuration and scope"
+    }
+  ],
+  "files": {
+    "crates/resolver/src/connection_provider.rs": "940a3b8cbac15cb66a87ce8ef7b0a6246e1d202614fa5bf742a700e0a85b9aee",
+    "crates/resolver/src/name_server.rs": "b79f076e896b2c8ea4b9c4bcd234461602c3b5f9105ff30f19ecf487da56e44d",
+    "crates/resolver/src/name_server_pool.rs": "ab26fd30be747cf7c8e555d8bbb0e146e5afc769375df7adceae6a3a3740c924",
+    "crates/resolver/src/recursor/handle.rs": "b9a2b5e162f36cb7cf18f0eb4426db78d8847cfd0949c72aa520b0b3e34ec531",
+    "crates/resolver/src/recursor/mod.rs": "f3121ee3d5138c893a97cd1f6c2c93a4754dacf47c0fa9a51f3d8ac62f5959e3",
+    "crates/resolver/src/recursor/security_tests.rs": "c57712cd632b10eaa6f6a708380ea0260970f63dd280ff3d67ff0f783e4614d2",
+    "crates/resolver/src/recursor/tests.rs": "9e61cc5b83683f66b3ef1ef705c4628e5abe8d92305d9c336a7d3c9127f25b49",
+    "crates/resolver/src/recursor/tests/authenticated_dot.rs": "5542b171e82efc2efae5ba877ec71ac63bda2a9704b1607adde7ace894f8d6b0",
+    "crates/resolver/src/recursor/tests/authenticated_doq.rs": "309ce377494515e045f39570c03b527dc343c5a62cd85612512c9011bbd8ff57",
+    "crates/resolver/AUTHENTICATED_DNS.md": "f105766f180ac8253a6b2478b6b01b254690464cc70412541d784b62e7ae44aa"
+  },
+  "validated_tree": "094cb3e485d818097b542879ca6bfa37e2a7285a"
+}

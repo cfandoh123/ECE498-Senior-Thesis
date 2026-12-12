@@ -1,0 +1,26 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "-S",
+    "/home/ca0977/ece498-acme-lab/auth-dot-fixture/demo/performance_load.py",
+    "--port",
+    "19942",
+    "--count",
+    "6",
+    "--rate",
+    "20",
+    "--prefix",
+    "availability-primary-down-backup",
+    "--zone",
+    "multi.test",
+    "--timeout",
+    "12",
+    "--output",
+    "/home/ca0977/ece498-acme-lab/auth-dot-fixture/results/performance-20261016T215506Z-af5ce6/availability/primary-down-backup-authenticated/queries.json",
+    "--unique"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 0.5451,
+  "stdout": "",
+  "stderr": ""
+}

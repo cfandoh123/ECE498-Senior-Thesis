@@ -1,0 +1,555 @@
+{
+  "run_id": "20261016T150226Z-5c8ea9",
+  "build": {
+    "prepared_utc": "2026-10-16T15:02:25.021801+00:00",
+    "image": "ece498-hickory:authenticated-dot-5daa41b28438",
+    "image_id": "sha256:2b4beffe2e560c948a3d63aa8d0d63e0c063ac7c3a7c0fb6b4f46f588b24129c",
+    "binary_sha256": "5daa41b28438f0f27a028b54e1396beaee9484705db581f1d3ff6df78430150c",
+    "source_commit": "c8dcdf866aa76dc21adeadb56f9428e366bf09bb",
+    "source_status": " M crates/net/src/tls.rs\n M crates/resolver/src/connection_provider.rs\n M crates/resolver/src/name_server_pool.rs\n M crates/resolver/src/recursor/handle.rs\n M crates/resolver/src/recursor/mod.rs\n M crates/resolver/src/recursor/tests.rs\n M crates/resolver/src/resolver.rs\n?? crates/resolver/src/recursor/tests/\n?? tests/test-data/authenticated-dot/\n",
+    "source_patch_sha256": "77ce82fecd555b26e14206a709b796a60b143fd2f08f7cdcade28b98e49a24de",
+    "build_features": [
+      "recursor",
+      "tls-ring"
+    ],
+    "baseline_image": "sha256:71fdfcbfed312d246fb96cb9e519c589c77ea743cc9cf3ae1ae5e8dc1800457e"
+  },
+  "baseline_evidence": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/results/20261016T150226Z-75d882",
+  "independent_controls_passed": 23,
+  "checks": [
+    {
+      "mode": "authenticated",
+      "case": "valid",
+      "ip": "172.31.98.53",
+      "qname": "a-20261016t150226z-5c8ea9.probes.valid.test",
+      "expected": "accept",
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "19540",
+          "a-20261016t150226z-5c8ea9.probes.valid.test",
+          "A",
+          "+tcp",
+          "+time=5",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.0178,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 40438\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; ANSWER SECTION:\na-20261016t150226z-5c8ea9.probes.valid.test. 30\tIN A 192.0.2.20\n\n",
+        "stderr": ""
+      },
+      "plaintext_packets": 0,
+      "dot_packets": 12,
+      "dns_status": "NOERROR",
+      "tls_error_logs": [],
+      "passed": true
+    },
+    {
+      "mode": "authenticated",
+      "case": "wrong-name",
+      "ip": "172.31.98.54",
+      "qname": "a-20261016t150226z-5c8ea9.probes.wrong-name.test",
+      "expected": "hostname",
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "19540",
+          "a-20261016t150226z-5c8ea9.probes.wrong-name.test",
+          "A",
+          "+tcp",
+          "+time=5",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.018,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 20931\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n",
+        "stderr": ""
+      },
+      "plaintext_packets": 0,
+      "dot_packets": 21,
+      "dns_status": "SERVFAIL",
+      "tls_error_logs": [
+        "2026-10-16T15:02:32.292483Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.54 expected_name=ns.wrong-name.test error=io error: invalid peer certificate: certificate not valid for name \"ns.wrong-name.test\"; certificate is only valid for DnsName(\"unexpected.test\")",
+        "2026-10-16T15:02:32.294723Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.54 expected_name=ns.wrong-name.test error=io error: invalid peer certificate: certificate not valid for name \"ns.wrong-name.test\"; certificate is only valid for DnsName(\"unexpected.test\")",
+        "2026-10-16T15:02:32.296500Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.54 expected_name=ns.wrong-name.test error=io error: invalid peer certificate: certificate not valid for name \"ns.wrong-name.test\"; certificate is only valid for DnsName(\"unexpected.test\")"
+      ],
+      "passed": true
+    },
+    {
+      "mode": "authenticated",
+      "case": "untrusted",
+      "ip": "172.31.98.55",
+      "qname": "a-20261016t150226z-5c8ea9.probes.untrusted.test",
+      "expected": "issuer",
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "19540",
+          "a-20261016t150226z-5c8ea9.probes.untrusted.test",
+          "A",
+          "+tcp",
+          "+time=5",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.0167,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 46183\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n",
+        "stderr": ""
+      },
+      "plaintext_packets": 0,
+      "dot_packets": 21,
+      "dns_status": "SERVFAIL",
+      "tls_error_logs": [
+        "2026-10-16T15:02:32.309402Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.55 expected_name=ns.untrusted.test error=io error: invalid peer certificate: UnknownIssuer",
+        "2026-10-16T15:02:32.311542Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.55 expected_name=ns.untrusted.test error=io error: invalid peer certificate: UnknownIssuer",
+        "2026-10-16T15:02:32.313385Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.55 expected_name=ns.untrusted.test error=io error: invalid peer certificate: UnknownIssuer"
+      ],
+      "passed": true
+    },
+    {
+      "mode": "authenticated",
+      "case": "expired",
+      "ip": "172.31.98.56",
+      "qname": "a-20261016t150226z-5c8ea9.probes.expired.test",
+      "expected": "expired",
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "19540",
+          "a-20261016t150226z-5c8ea9.probes.expired.test",
+          "A",
+          "+tcp",
+          "+time=5",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.018,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 8357\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n",
+        "stderr": ""
+      },
+      "plaintext_packets": 0,
+      "dot_packets": 21,
+      "dns_status": "SERVFAIL",
+      "tls_error_logs": [
+        "2026-10-16T15:02:32.327643Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.56 expected_name=ns.expired.test error=io error: invalid peer certificate: certificate expired: verification time 1792162952 (UNIX), but certificate is not valid after 1791487550 (675402 seconds ago)",
+        "2026-10-16T15:02:32.329698Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.56 expected_name=ns.expired.test error=io error: invalid peer certificate: certificate expired: verification time 1792162952 (UNIX), but certificate is not valid after 1791487550 (675402 seconds ago)",
+        "2026-10-16T15:02:32.331885Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.56 expected_name=ns.expired.test error=io error: invalid peer certificate: certificate expired: verification time 1792162952 (UNIX), but certificate is not valid after 1791487550 (675402 seconds ago)"
+      ],
+      "passed": true
+    },
+    {
+      "mode": "authenticated",
+      "case": "secondary",
+      "ip": "172.31.98.57",
+      "qname": "a-20261016t150226z-5c8ea9.probes.secondary.test",
+      "expected": "accept",
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "19540",
+          "a-20261016t150226z-5c8ea9.probes.secondary.test",
+          "A",
+          "+tcp",
+          "+time=5",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.0152,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 29734\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; ANSWER SECTION:\na-20261016t150226z-5c8ea9.probes.secondary.test. 30 IN A 192.0.2.20\n\n",
+        "stderr": ""
+      },
+      "plaintext_packets": 0,
+      "dot_packets": 10,
+      "dns_status": "NOERROR",
+      "tls_error_logs": [],
+      "passed": true
+    },
+    {
+      "mode": "authenticated",
+      "case": "plaintext",
+      "ip": "172.31.98.58",
+      "qname": "a-20261016t150226z-5c8ea9.probes.plaintext.test",
+      "expected": "no_tls",
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "19540",
+          "a-20261016t150226z-5c8ea9.probes.plaintext.test",
+          "A",
+          "+tcp",
+          "+time=5",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.0138,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 40465\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n",
+        "stderr": ""
+      },
+      "plaintext_packets": 0,
+      "dot_packets": 3,
+      "dns_status": "SERVFAIL",
+      "tls_error_logs": [
+        "2026-10-16T15:02:32.360044Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.58 expected_name=ns.plaintext.test error=io error: Connection refused (os error 111)",
+        "2026-10-16T15:02:32.360442Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.58 expected_name=ns.plaintext.test error=io error: Connection refused (os error 111)",
+        "2026-10-16T15:02:32.360811Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.58 expected_name=ns.plaintext.test error=io error: Connection refused (os error 111)"
+      ],
+      "passed": true
+    },
+    {
+      "mode": "authenticated",
+      "case": "authenticated-nxdomain",
+      "ip": "172.31.98.53",
+      "qname": "missing-20261016t150226z-5c8ea9.valid.test",
+      "expected": "nxdomain",
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "19540",
+          "missing-20261016t150226z-5c8ea9.valid.test",
+          "A",
+          "+tcp",
+          "+time=5",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.0161,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 5014\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n",
+        "stderr": ""
+      },
+      "plaintext_packets": 0,
+      "dot_packets": 12,
+      "dns_status": "NXDOMAIN",
+      "tls_error_logs": [],
+      "passed": true
+    },
+    {
+      "mode": "opportunistic",
+      "case": "valid",
+      "ip": "172.31.98.53",
+      "qname": "a-20261016t150226z-5c8ea9.probes.valid.test",
+      "expected": "accept",
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "19541",
+          "a-20261016t150226z-5c8ea9.probes.valid.test",
+          "A",
+          "+tcp",
+          "+time=5",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.0171,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 59450\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; ANSWER SECTION:\na-20261016t150226z-5c8ea9.probes.valid.test. 30\tIN A 192.0.2.20\n\n",
+        "stderr": ""
+      },
+      "plaintext_packets": 0,
+      "dot_packets": 12,
+      "dns_status": "NOERROR",
+      "tls_error_logs": [],
+      "passed": true
+    },
+    {
+      "mode": "opportunistic",
+      "case": "wrong-name",
+      "ip": "172.31.98.54",
+      "qname": "a-20261016t150226z-5c8ea9.probes.wrong-name.test",
+      "expected": "hostname",
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "19541",
+          "a-20261016t150226z-5c8ea9.probes.wrong-name.test",
+          "A",
+          "+tcp",
+          "+time=5",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.0188,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 27897\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n",
+        "stderr": ""
+      },
+      "plaintext_packets": 0,
+      "dot_packets": 21,
+      "dns_status": "SERVFAIL",
+      "tls_error_logs": [
+        "2026-10-16T15:02:34.997096Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.54 expected_name=ns.wrong-name.test error=io error: invalid peer certificate: certificate not valid for name \"ns.wrong-name.test\"; certificate is only valid for DnsName(\"unexpected.test\")",
+        "2026-10-16T15:02:34.999062Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.54 expected_name=ns.wrong-name.test error=io error: invalid peer certificate: certificate not valid for name \"ns.wrong-name.test\"; certificate is only valid for DnsName(\"unexpected.test\")",
+        "2026-10-16T15:02:35.000924Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.54 expected_name=ns.wrong-name.test error=io error: invalid peer certificate: certificate not valid for name \"ns.wrong-name.test\"; certificate is only valid for DnsName(\"unexpected.test\")"
+      ],
+      "passed": true
+    },
+    {
+      "mode": "opportunistic",
+      "case": "untrusted",
+      "ip": "172.31.98.55",
+      "qname": "a-20261016t150226z-5c8ea9.probes.untrusted.test",
+      "expected": "issuer",
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "19541",
+          "a-20261016t150226z-5c8ea9.probes.untrusted.test",
+          "A",
+          "+tcp",
+          "+time=5",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.0181,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 19681\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n",
+        "stderr": ""
+      },
+      "plaintext_packets": 0,
+      "dot_packets": 21,
+      "dns_status": "SERVFAIL",
+      "tls_error_logs": [
+        "2026-10-16T15:02:35.014763Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.55 expected_name=ns.untrusted.test error=io error: invalid peer certificate: UnknownIssuer",
+        "2026-10-16T15:02:35.016809Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.55 expected_name=ns.untrusted.test error=io error: invalid peer certificate: UnknownIssuer",
+        "2026-10-16T15:02:35.018705Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.55 expected_name=ns.untrusted.test error=io error: invalid peer certificate: UnknownIssuer"
+      ],
+      "passed": true
+    },
+    {
+      "mode": "opportunistic",
+      "case": "expired",
+      "ip": "172.31.98.56",
+      "qname": "a-20261016t150226z-5c8ea9.probes.expired.test",
+      "expected": "expired",
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "19541",
+          "a-20261016t150226z-5c8ea9.probes.expired.test",
+          "A",
+          "+tcp",
+          "+time=5",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.0183,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 35308\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n",
+        "stderr": ""
+      },
+      "plaintext_packets": 0,
+      "dot_packets": 21,
+      "dns_status": "SERVFAIL",
+      "tls_error_logs": [
+        "2026-10-16T15:02:35.032642Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.56 expected_name=ns.expired.test error=io error: invalid peer certificate: certificate expired: verification time 1792162955 (UNIX), but certificate is not valid after 1791487550 (675405 seconds ago)",
+        "2026-10-16T15:02:35.035118Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.56 expected_name=ns.expired.test error=io error: invalid peer certificate: certificate expired: verification time 1792162955 (UNIX), but certificate is not valid after 1791487550 (675405 seconds ago)",
+        "2026-10-16T15:02:35.037156Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.56 expected_name=ns.expired.test error=io error: invalid peer certificate: certificate expired: verification time 1792162955 (UNIX), but certificate is not valid after 1791487550 (675405 seconds ago)"
+      ],
+      "passed": true
+    },
+    {
+      "mode": "opportunistic",
+      "case": "secondary",
+      "ip": "172.31.98.57",
+      "qname": "a-20261016t150226z-5c8ea9.probes.secondary.test",
+      "expected": "accept",
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "19541",
+          "a-20261016t150226z-5c8ea9.probes.secondary.test",
+          "A",
+          "+tcp",
+          "+time=5",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.0155,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 35090\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; ANSWER SECTION:\na-20261016t150226z-5c8ea9.probes.secondary.test. 30 IN A 192.0.2.20\n\n",
+        "stderr": ""
+      },
+      "plaintext_packets": 0,
+      "dot_packets": 10,
+      "dns_status": "NOERROR",
+      "tls_error_logs": [],
+      "passed": true
+    },
+    {
+      "mode": "opportunistic",
+      "case": "plaintext",
+      "ip": "172.31.98.58",
+      "qname": "a-20261016t150226z-5c8ea9.probes.plaintext.test",
+      "expected": "no_tls",
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "19541",
+          "a-20261016t150226z-5c8ea9.probes.plaintext.test",
+          "A",
+          "+tcp",
+          "+time=5",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.0118,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 31930\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n",
+        "stderr": ""
+      },
+      "plaintext_packets": 0,
+      "dot_packets": 3,
+      "dns_status": "SERVFAIL",
+      "tls_error_logs": [
+        "2026-10-16T15:02:35.064209Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.58 expected_name=ns.plaintext.test error=io error: Connection refused (os error 111)",
+        "2026-10-16T15:02:35.064622Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.58 expected_name=ns.plaintext.test error=io error: Connection refused (os error 111)",
+        "2026-10-16T15:02:35.064997Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.58 expected_name=ns.plaintext.test error=io error: Connection refused (os error 111)"
+      ],
+      "passed": true
+    },
+    {
+      "mode": "opportunistic",
+      "case": "authenticated-nxdomain",
+      "ip": "172.31.98.53",
+      "qname": "missing-20261016t150226z-5c8ea9.valid.test",
+      "expected": "nxdomain",
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "19541",
+          "missing-20261016t150226z-5c8ea9.valid.test",
+          "A",
+          "+tcp",
+          "+time=5",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.0106,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 26546\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n",
+        "stderr": ""
+      },
+      "plaintext_packets": 0,
+      "dot_packets": 12,
+      "dns_status": "NXDOMAIN",
+      "tls_error_logs": [],
+      "passed": true
+    },
+    {
+      "mode": "wrong-anchor",
+      "case": "valid",
+      "ip": "172.31.98.53",
+      "qname": "a-20261016t150226z-5c8ea9.probes.valid.test",
+      "expected": "issuer",
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "19542",
+          "a-20261016t150226z-5c8ea9.probes.valid.test",
+          "A",
+          "+tcp",
+          "+time=5",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.0231,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 22231\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n",
+        "stderr": ""
+      },
+      "plaintext_packets": 0,
+      "dot_packets": 21,
+      "dns_status": "SERVFAIL",
+      "tls_error_logs": [
+        "2026-10-16T15:02:37.651783Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.53 expected_name=ns.valid.test error=io error: invalid peer certificate: UnknownIssuer",
+        "2026-10-16T15:02:37.654142Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.53 expected_name=ns.valid.test error=io error: invalid peer certificate: UnknownIssuer",
+        "2026-10-16T15:02:37.656587Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.53 expected_name=ns.valid.test error=io error: invalid peer certificate: UnknownIssuer"
+      ],
+      "passed": true
+    }
+  ],
+  "passed": 15,
+  "total": 15,
+  "scope": "Configured authoritative endpoints only. Root/TLD are plaintext. No ACME, strict-zone, or performance claim."
+}

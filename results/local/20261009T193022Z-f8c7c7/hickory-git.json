@@ -1,0 +1,13 @@
+{
+  "command": [
+    "git",
+    "-C",
+    "/home/ca0977/ece498-acme-lab/hickory-dns",
+    "status",
+    "--short"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 0.00843,
+  "stdout": "",
+  "stderr": ""
+}

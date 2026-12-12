@@ -1,0 +1,10 @@
+[
+  {
+    "instance": "i-0341ebaee4f783a99",
+    "status": "Success",
+    "command": "7662a1f6-9957-47bb-a91d-cb51e9795dfb",
+    "output": "\n; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> @127.0.0.1 -p 5304 recovery.lab.test. A +tries=1 +time=8\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 47275\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; QUESTION SECTION:\n;recovery.lab.test.\t\tIN\tA\n\n;; ANSWER SECTION:\nrecovery.lab.test.\t30\tIN\tA\t10.49.1.20\n\n;; Query time: 622 msec\n;; SERVER: 127.0.0.1#5304(127.0.0.1) (UDP)\n;; WHEN: Fri Dec 04 15:52:29 UTC 2026\n;; MSG SIZE  rcvd: 79\n\n2026-12-04T15:52:29.652133Z DEBUG hickory_resolver::connection_provider: authenticated authoritative DoQ connected ip=10.49.1.53 expected_name=ns.lab.test\n",
+    "start": "2026-12-04T15:52:28.306000+00:00",
+    "end": "2026-12-04T15:52:29.986000+00:00"
+  }
+]

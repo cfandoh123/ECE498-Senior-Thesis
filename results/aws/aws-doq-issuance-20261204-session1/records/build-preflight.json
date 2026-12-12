@@ -1,0 +1,10 @@
+{
+  "CommandId": "1eaa3b31-7101-49a0-9b31-27ee3fe868bc",
+  "InstanceId": "i-0341ebaee4f783a99",
+  "Status": "Success",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-12-04T12:57:29.620Z",
+  "ExecutionEndDateTime": "2026-12-04T12:57:58.620Z",
+  "StandardOutputContent": "cd9c3c3374df4efcbbb25d5f28ee5116bcbf241b\n369e8417e7156bd93cbea71b59bc4eab27a2da78a7e939a7ed13337dbf970b65  /usr/local/bin/ece498-doq-proof\neeb9422c0eb43d850325661c6a2b02b8a60abf329b7799bf1256a9266e1b743c  source/Cargo.lock\n[\"rust@sha256:3914072ca0c3b8aad871db9169a651ccfce30cf58303e5d6f2db16d1d8a7e58f\"]\n   Compiling hickory-dns v0.27.0-alpha.1 (/src/bin)\n    Finished `dev` profile [unoptimized] target(s) in 27.62s\nactive\n\n; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> @127.0.0.1 -p 5302 www.lab.test. A +time=10 +tries=1\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 17699\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; QUESTION SECTION:\n;www.lab.test.\t\t\tIN\tA\n\n;; ANSWER SECTION:\nwww.lab.test.\t\t30\tIN\tA\t10.49.1.20\n\n;; Query time: 24 msec\n;; SERVER: 127.0.0.1#5302(127.0.0.1) (UDP)\n;; WHEN: Fri Dec 04 12:57:59 UTC 2026\n;; MSG SIZE  rcvd: 69\n\n2026-12-04T12:57:58.996046Z DEBUG hickory_resolver::connection_provider: authenticated authoritative DoQ connected ip=10.49.1.40 expected_name=a.root\n2026-12-04T12:57:59.003454Z DEBUG hickory_resolver::connection_provider: authenticated authoritative DoQ connected ip=10.49.1.41 expected_name=ns.test\n2026-12-04T12:57:59.010480Z DEBUG hickory_resolver::connection_provider: authenticated authoritative DoQ connected ip=10.49.1.53 expected_name=ns.lab.test\n",
+  "StandardErrorContent": "Running as unit: ece498-doq-proof-resolver.service; invocation ID: 1748b9c4a6ce4c76a3cfe7a5a22a09b0\n"
+}

@@ -1,0 +1,7 @@
+$ORIGIN .
+$TTL 30
+@ IN SOA ns.root.test. hostmaster.test. ( 1 60 30 3600 30 )
+@ IN NS ns.root.test.
+ns.root.test. IN A 172.31.100.40
+test. IN NS ns.tld.test.
+ns.tld.test. IN A 172.31.100.41

@@ -1,0 +1,1076 @@
+[
+  {
+    "opportunistic": {
+      "monotonic": 105180.212334494,
+      "cpu_ns": 41618000,
+      "memory_usage_bytes": 1802240,
+      "working_set_bytes": 1798144,
+      "throttle_ns": 0,
+      "rx_bytes": 1470,
+      "tx_bytes": 266,
+      "raw": {
+        "id": "43db5b6caaa6c415bcf93b7d543fdd85e52048542833e4ee0f41b304c786fcde",
+        "name": "/ece498-performance-opportunistic-1",
+        "os_type": "linux",
+        "read": "2026-10-16T21:55:40.94491427Z",
+        "cpu_stats": {
+          "cpu_usage": {
+            "total_usage": 41618000,
+            "usage_in_kernelmode": 18497000,
+            "usage_in_usermode": 23121000
+          },
+          "system_cpu_usage": 1471825110000000,
+          "online_cpus": 14,
+          "throttling_data": {
+            "periods": 6,
+            "throttled_periods": 0,
+            "throttled_time": 0
+          }
+        },
+        "memory_stats": {
+          "usage": 1802240,
+          "stats": {
+            "active_anon": 4096,
+            "active_file": 0,
+            "anon": 561152,
+            "anon_thp": 0,
+            "file": 0,
+            "file_dirty": 0,
+            "file_mapped": 0,
+            "file_writeback": 0,
+            "inactive_anon": 552960,
+            "inactive_file": 4096,
+            "kernel_stack": 49152,
+            "pgactivate": 0,
+            "pgdeactivate": 0,
+            "pgfault": 1337,
+            "pglazyfree": 0,
+            "pglazyfreed": 0,
+            "pgmajfault": 0,
+            "pgrefill": 0,
+            "pgscan": 0,
+            "pgsteal": 0,
+            "shmem": 0,
+            "slab": 245088,
+            "slab_reclaimable": 58272,
+            "slab_unreclaimable": 186816,
+            "sock": 0,
+            "thp_collapse_alloc": 0,
+            "thp_fault_alloc": 0,
+            "unevictable": 0,
+            "workingset_activate": 0,
+            "workingset_nodereclaim": 0,
+            "workingset_refault": 0
+          },
+          "limit": 536870912
+        },
+        "networks": {
+          "eth0": {
+            "rx_bytes": 1470,
+            "rx_packets": 25,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 266,
+            "tx_packets": 5,
+            "tx_errors": 0,
+            "tx_dropped": 0
+          }
+        },
+        "pids_stats": {
+          "current": 3,
+          "limit": 18446744073709551615
+        },
+        "blkio_stats": {
+          "io_service_bytes_recursive": null,
+          "io_serviced_recursive": null,
+          "io_queue_recursive": null,
+          "io_service_time_recursive": null,
+          "io_wait_time_recursive": null,
+          "io_merged_recursive": null,
+          "io_time_recursive": null,
+          "sectors_recursive": null
+        },
+        "num_procs": 0,
+        "storage_stats": {},
+        "preread": "0001-01-01T00:00:00Z",
+        "precpu_stats": {
+          "cpu_usage": {
+            "total_usage": 0,
+            "usage_in_kernelmode": 0,
+            "usage_in_usermode": 0
+          },
+          "throttling_data": {
+            "periods": 0,
+            "throttled_periods": 0,
+            "throttled_time": 0
+          }
+        }
+      }
+    },
+    "root": {
+      "monotonic": 105180.215391945,
+      "cpu_ns": 86589000,
+      "memory_usage_bytes": 10096640,
+      "working_set_bytes": 10092544,
+      "throttle_ns": 0,
+      "rx_bytes": 1774,
+      "tx_bytes": 308,
+      "raw": {
+        "id": "f80d78a38ff8023d91ee1dd76a9d0d68d4f023a04655253b9065abde7e2f85a7",
+        "name": "/ece498-performance-root-1",
+        "os_type": "linux",
+        "read": "2026-10-16T21:55:40.949227461Z",
+        "cpu_stats": {
+          "cpu_usage": {
+            "total_usage": 86589000,
+            "usage_in_kernelmode": 36078000,
+            "usage_in_usermode": 50510000
+          },
+          "system_cpu_usage": 1471825190000000,
+          "online_cpus": 14,
+          "throttling_data": {
+            "periods": 7,
+            "throttled_periods": 0,
+            "throttled_time": 0
+          }
+        },
+        "memory_stats": {
+          "usage": 10096640,
+          "stats": {
+            "active_anon": 4096,
+            "active_file": 0,
+            "anon": 8069120,
+            "anon_thp": 0,
+            "file": 0,
+            "file_dirty": 0,
+            "file_mapped": 0,
+            "file_writeback": 0,
+            "inactive_anon": 8060928,
+            "inactive_file": 4096,
+            "kernel_stack": 98304,
+            "pgactivate": 0,
+            "pgdeactivate": 0,
+            "pgfault": 4187,
+            "pglazyfree": 0,
+            "pglazyfreed": 0,
+            "pgmajfault": 0,
+            "pgrefill": 0,
+            "pgscan": 0,
+            "pgsteal": 0,
+            "shmem": 0,
+            "slab": 293376,
+            "slab_reclaimable": 68592,
+            "slab_unreclaimable": 224784,
+            "sock": 0,
+            "thp_collapse_alloc": 0,
+            "thp_fault_alloc": 0,
+            "unevictable": 0,
+            "workingset_activate": 0,
+            "workingset_nodereclaim": 0,
+            "workingset_refault": 0
+          },
+          "limit": 268435456
+        },
+        "networks": {
+          "eth0": {
+            "rx_bytes": 1774,
+            "rx_packets": 29,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 308,
+            "tx_packets": 6,
+            "tx_errors": 0,
+            "tx_dropped": 0
+          }
+        },
+        "pids_stats": {
+          "current": 6,
+          "limit": 18446744073709551615
+        },
+        "blkio_stats": {
+          "io_service_bytes_recursive": null,
+          "io_serviced_recursive": null,
+          "io_queue_recursive": null,
+          "io_service_time_recursive": null,
+          "io_wait_time_recursive": null,
+          "io_merged_recursive": null,
+          "io_time_recursive": null,
+          "sectors_recursive": null
+        },
+        "num_procs": 0,
+        "storage_stats": {},
+        "preread": "0001-01-01T00:00:00Z",
+        "precpu_stats": {
+          "cpu_usage": {
+            "total_usage": 0,
+            "usage_in_kernelmode": 0,
+            "usage_in_usermode": 0
+          },
+          "throttling_data": {
+            "periods": 0,
+            "throttled_periods": 0,
+            "throttled_time": 0
+          }
+        }
+      }
+    },
+    "parent": {
+      "monotonic": 105180.220459938,
+      "cpu_ns": 97201000,
+      "memory_usage_bytes": 10104832,
+      "working_set_bytes": 10100736,
+      "throttle_ns": 0,
+      "rx_bytes": 1124,
+      "tx_bytes": 266,
+      "raw": {
+        "id": "75013082072da6a8349bf1db2cd8409936f56c722b3d9e81aeba5e8ba7d5d9c7",
+        "name": "/ece498-performance-parent-1",
+        "os_type": "linux",
+        "read": "2026-10-16T21:55:40.957741971Z",
+        "cpu_stats": {
+          "cpu_usage": {
+            "total_usage": 97201000,
+            "usage_in_kernelmode": 56700000,
+            "usage_in_usermode": 40500000
+          },
+          "system_cpu_usage": 1471825270000000,
+          "online_cpus": 14,
+          "throttling_data": {
+            "periods": 6,
+            "throttled_periods": 0,
+            "throttled_time": 0
+          }
+        },
+        "memory_stats": {
+          "usage": 10104832,
+          "stats": {
+            "active_anon": 4096,
+            "active_file": 0,
+            "anon": 8204288,
+            "anon_thp": 0,
+            "file": 0,
+            "file_dirty": 0,
+            "file_mapped": 0,
+            "file_writeback": 0,
+            "inactive_anon": 8196096,
+            "inactive_file": 4096,
+            "kernel_stack": 98304,
+            "pgactivate": 0,
+            "pgdeactivate": 0,
+            "pgfault": 4186,
+            "pglazyfree": 0,
+            "pglazyfreed": 0,
+            "pgmajfault": 0,
+            "pgrefill": 0,
+            "pgscan": 0,
+            "pgsteal": 0,
+            "shmem": 0,
+            "slab": 295928,
+            "slab_reclaimable": 68592,
+            "slab_unreclaimable": 227336,
+            "sock": 0,
+            "thp_collapse_alloc": 0,
+            "thp_fault_alloc": 0,
+            "unevictable": 0,
+            "workingset_activate": 0,
+            "workingset_nodereclaim": 0,
+            "workingset_refault": 0
+          },
+          "limit": 268435456
+        },
+        "networks": {
+          "eth0": {
+            "rx_bytes": 1124,
+            "rx_packets": 20,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 266,
+            "tx_packets": 5,
+            "tx_errors": 0,
+            "tx_dropped": 0
+          }
+        },
+        "pids_stats": {
+          "current": 6,
+          "limit": 18446744073709551615
+        },
+        "blkio_stats": {
+          "io_service_bytes_recursive": null,
+          "io_serviced_recursive": null,
+          "io_queue_recursive": null,
+          "io_service_time_recursive": null,
+          "io_wait_time_recursive": null,
+          "io_merged_recursive": null,
+          "io_time_recursive": null,
+          "sectors_recursive": null
+        },
+        "num_procs": 0,
+        "storage_stats": {},
+        "preread": "0001-01-01T00:00:00Z",
+        "precpu_stats": {
+          "cpu_usage": {
+            "total_usage": 0,
+            "usage_in_kernelmode": 0,
+            "usage_in_usermode": 0
+          },
+          "throttling_data": {
+            "periods": 0,
+            "throttled_periods": 0,
+            "throttled_time": 0
+          }
+        }
+      }
+    },
+    "leaf": {
+      "monotonic": 105180.217736854,
+      "cpu_ns": 104138000,
+      "memory_usage_bytes": 10301440,
+      "working_set_bytes": 10297344,
+      "throttle_ns": 0,
+      "rx_bytes": 1208,
+      "tx_bytes": 266,
+      "raw": {
+        "id": "7d0b3b199b75dca40782d249cb7f3262ea393d0daed4fecec9c30308b983ee7e",
+        "name": "/ece498-performance-leaf-1",
+        "os_type": "linux",
+        "read": "2026-10-16T21:55:40.954391456Z",
+        "cpu_stats": {
+          "cpu_usage": {
+            "total_usage": 104138000,
+            "usage_in_kernelmode": 44058000,
+            "usage_in_usermode": 60080000
+          },
+          "system_cpu_usage": 1471825240000000,
+          "online_cpus": 14,
+          "throttling_data": {
+            "periods": 7,
+            "throttled_periods": 0,
+            "throttled_time": 0
+          }
+        },
+        "memory_stats": {
+          "usage": 10301440,
+          "stats": {
+            "active_anon": 4096,
+            "active_file": 0,
+            "anon": 8306688,
+            "anon_thp": 0,
+            "file": 0,
+            "file_dirty": 0,
+            "file_mapped": 0,
+            "file_writeback": 0,
+            "inactive_anon": 8298496,
+            "inactive_file": 4096,
+            "kernel_stack": 131072,
+            "pgactivate": 0,
+            "pgdeactivate": 0,
+            "pgfault": 4276,
+            "pglazyfree": 0,
+            "pglazyfreed": 0,
+            "pgmajfault": 0,
+            "pgrefill": 0,
+            "pgscan": 0,
+            "pgsteal": 0,
+            "shmem": 0,
+            "slab": 315848,
+            "slab_reclaimable": 68592,
+            "slab_unreclaimable": 247256,
+            "sock": 0,
+            "thp_collapse_alloc": 0,
+            "thp_fault_alloc": 0,
+            "unevictable": 0,
+            "workingset_activate": 0,
+            "workingset_nodereclaim": 0,
+            "workingset_refault": 0
+          },
+          "limit": 268435456
+        },
+        "networks": {
+          "eth0": {
+            "rx_bytes": 1208,
+            "rx_packets": 22,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 266,
+            "tx_packets": 5,
+            "tx_errors": 0,
+            "tx_dropped": 0
+          }
+        },
+        "pids_stats": {
+          "current": 8,
+          "limit": 18446744073709551615
+        },
+        "blkio_stats": {
+          "io_service_bytes_recursive": null,
+          "io_serviced_recursive": null,
+          "io_queue_recursive": null,
+          "io_service_time_recursive": null,
+          "io_wait_time_recursive": null,
+          "io_merged_recursive": null,
+          "io_time_recursive": null,
+          "sectors_recursive": null
+        },
+        "num_procs": 0,
+        "storage_stats": {},
+        "preread": "0001-01-01T00:00:00Z",
+        "precpu_stats": {
+          "cpu_usage": {
+            "total_usage": 0,
+            "usage_in_kernelmode": 0,
+            "usage_in_usermode": 0
+          },
+          "throttling_data": {
+            "periods": 0,
+            "throttled_periods": 0,
+            "throttled_time": 0
+          }
+        }
+      }
+    },
+    "secondary": {
+      "monotonic": 105180.223432764,
+      "cpu_ns": 91839000,
+      "memory_usage_bytes": 10182656,
+      "working_set_bytes": 10178560,
+      "throttle_ns": 0,
+      "rx_bytes": 1602,
+      "tx_bytes": 308,
+      "raw": {
+        "id": "a971cf38e0e9773566a968f2edb60a55150ffc22083a9b03607d0bee960385c8",
+        "name": "/ece498-performance-secondary-1",
+        "os_type": "linux",
+        "read": "2026-10-16T21:55:40.960924327Z",
+        "cpu_stats": {
+          "cpu_usage": {
+            "total_usage": 91839000,
+            "usage_in_kernelmode": 26239000,
+            "usage_in_usermode": 65599000
+          },
+          "system_cpu_usage": 1471825320000000,
+          "online_cpus": 14,
+          "throttling_data": {
+            "periods": 4,
+            "throttled_periods": 0,
+            "throttled_time": 0
+          }
+        },
+        "memory_stats": {
+          "usage": 10182656,
+          "stats": {
+            "active_anon": 4096,
+            "active_file": 0,
+            "anon": 8212480,
+            "anon_thp": 0,
+            "file": 0,
+            "file_dirty": 0,
+            "file_mapped": 0,
+            "file_writeback": 0,
+            "inactive_anon": 8204288,
+            "inactive_file": 4096,
+            "kernel_stack": 114688,
+            "pgactivate": 0,
+            "pgdeactivate": 0,
+            "pgfault": 4246,
+            "pglazyfree": 0,
+            "pglazyfreed": 0,
+            "pgmajfault": 0,
+            "pgrefill": 0,
+            "pgscan": 0,
+            "pgsteal": 0,
+            "shmem": 0,
+            "slab": 304632,
+            "slab_reclaimable": 67696,
+            "slab_unreclaimable": 236936,
+            "sock": 0,
+            "thp_collapse_alloc": 0,
+            "thp_fault_alloc": 0,
+            "unevictable": 0,
+            "workingset_activate": 0,
+            "workingset_nodereclaim": 0,
+            "workingset_refault": 0
+          },
+          "limit": 268435456
+        },
+        "networks": {
+          "eth0": {
+            "rx_bytes": 1602,
+            "rx_packets": 27,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 308,
+            "tx_packets": 6,
+            "tx_errors": 0,
+            "tx_dropped": 0
+          }
+        },
+        "pids_stats": {
+          "current": 7,
+          "limit": 18446744073709551615
+        },
+        "blkio_stats": {
+          "io_service_bytes_recursive": null,
+          "io_serviced_recursive": null,
+          "io_queue_recursive": null,
+          "io_service_time_recursive": null,
+          "io_wait_time_recursive": null,
+          "io_merged_recursive": null,
+          "io_time_recursive": null,
+          "sectors_recursive": null
+        },
+        "num_procs": 0,
+        "storage_stats": {},
+        "preread": "0001-01-01T00:00:00Z",
+        "precpu_stats": {
+          "cpu_usage": {
+            "total_usage": 0,
+            "usage_in_kernelmode": 0,
+            "usage_in_usermode": 0
+          },
+          "throttling_data": {
+            "periods": 0,
+            "throttled_periods": 0,
+            "throttled_time": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "opportunistic": {
+      "monotonic": 105180.391288292,
+      "cpu_ns": 51260000,
+      "memory_usage_bytes": 2400256,
+      "working_set_bytes": 2396160,
+      "throttle_ns": 0,
+      "rx_bytes": 9429,
+      "tx_bytes": 4670,
+      "raw": {
+        "id": "43db5b6caaa6c415bcf93b7d543fdd85e52048542833e4ee0f41b304c786fcde",
+        "name": "/ece498-performance-opportunistic-1",
+        "os_type": "linux",
+        "read": "2026-10-16T21:55:41.120266534Z",
+        "cpu_stats": {
+          "cpu_usage": {
+            "total_usage": 51260000,
+            "usage_in_kernelmode": 27960000,
+            "usage_in_usermode": 23300000
+          },
+          "system_cpu_usage": 1471827550000000,
+          "online_cpus": 14,
+          "throttling_data": {
+            "periods": 6,
+            "throttled_periods": 0,
+            "throttled_time": 0
+          }
+        },
+        "memory_stats": {
+          "usage": 2400256,
+          "stats": {
+            "active_anon": 4096,
+            "active_file": 0,
+            "anon": 757760,
+            "anon_thp": 0,
+            "file": 0,
+            "file_dirty": 0,
+            "file_mapped": 0,
+            "file_writeback": 0,
+            "inactive_anon": 716800,
+            "inactive_file": 4096,
+            "kernel_stack": 49152,
+            "pgactivate": 0,
+            "pgdeactivate": 0,
+            "pgfault": 1403,
+            "pglazyfree": 0,
+            "pglazyfreed": 0,
+            "pgmajfault": 0,
+            "pgrefill": 0,
+            "pgscan": 0,
+            "pgsteal": 0,
+            "shmem": 0,
+            "slab": 250912,
+            "slab_reclaimable": 58272,
+            "slab_unreclaimable": 192640,
+            "sock": 8192,
+            "thp_collapse_alloc": 0,
+            "thp_fault_alloc": 0,
+            "unevictable": 0,
+            "workingset_activate": 0,
+            "workingset_nodereclaim": 0,
+            "workingset_refault": 0
+          },
+          "limit": 536870912
+        },
+        "networks": {
+          "eth0": {
+            "rx_bytes": 9429,
+            "rx_packets": 60,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 4670,
+            "tx_packets": 48,
+            "tx_errors": 0,
+            "tx_dropped": 0
+          }
+        },
+        "pids_stats": {
+          "current": 3,
+          "limit": 18446744073709551615
+        },
+        "blkio_stats": {
+          "io_service_bytes_recursive": null,
+          "io_serviced_recursive": null,
+          "io_queue_recursive": null,
+          "io_service_time_recursive": null,
+          "io_wait_time_recursive": null,
+          "io_merged_recursive": null,
+          "io_time_recursive": null,
+          "sectors_recursive": null
+        },
+        "num_procs": 0,
+        "storage_stats": {},
+        "preread": "0001-01-01T00:00:00Z",
+        "precpu_stats": {
+          "cpu_usage": {
+            "total_usage": 0,
+            "usage_in_kernelmode": 0,
+            "usage_in_usermode": 0
+          },
+          "throttling_data": {
+            "periods": 0,
+            "throttled_periods": 0,
+            "throttled_time": 0
+          }
+        }
+      }
+    },
+    "root": {
+      "monotonic": 105180.393403679,
+      "cpu_ns": 90666000,
+      "memory_usage_bytes": 10096640,
+      "working_set_bytes": 10092544,
+      "throttle_ns": 0,
+      "rx_bytes": 2941,
+      "tx_bytes": 2555,
+      "raw": {
+        "id": "f80d78a38ff8023d91ee1dd76a9d0d68d4f023a04655253b9065abde7e2f85a7",
+        "name": "/ece498-performance-root-1",
+        "os_type": "linux",
+        "read": "2026-10-16T21:55:41.129073982Z",
+        "cpu_stats": {
+          "cpu_usage": {
+            "total_usage": 90666000,
+            "usage_in_kernelmode": 36266000,
+            "usage_in_usermode": 54400000
+          },
+          "system_cpu_usage": 1471827660000000,
+          "online_cpus": 14,
+          "throttling_data": {
+            "periods": 7,
+            "throttled_periods": 0,
+            "throttled_time": 0
+          }
+        },
+        "memory_stats": {
+          "usage": 10096640,
+          "stats": {
+            "active_anon": 4096,
+            "active_file": 0,
+            "anon": 8146944,
+            "anon_thp": 0,
+            "file": 0,
+            "file_dirty": 0,
+            "file_mapped": 0,
+            "file_writeback": 0,
+            "inactive_anon": 8073216,
+            "inactive_file": 4096,
+            "kernel_stack": 98304,
+            "pgactivate": 0,
+            "pgdeactivate": 0,
+            "pgfault": 4226,
+            "pglazyfree": 0,
+            "pglazyfreed": 0,
+            "pgmajfault": 0,
+            "pgrefill": 0,
+            "pgscan": 0,
+            "pgsteal": 0,
+            "shmem": 0,
+            "slab": 298192,
+            "slab_reclaimable": 70472,
+            "slab_unreclaimable": 227720,
+            "sock": 4096,
+            "thp_collapse_alloc": 0,
+            "thp_fault_alloc": 0,
+            "unevictable": 0,
+            "workingset_activate": 0,
+            "workingset_nodereclaim": 0,
+            "workingset_refault": 0
+          },
+          "limit": 268435456
+        },
+        "networks": {
+          "eth0": {
+            "rx_bytes": 2941,
+            "rx_packets": 43,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 2555,
+            "tx_packets": 14,
+            "tx_errors": 0,
+            "tx_dropped": 0
+          }
+        },
+        "pids_stats": {
+          "current": 6,
+          "limit": 18446744073709551615
+        },
+        "blkio_stats": {
+          "io_service_bytes_recursive": null,
+          "io_serviced_recursive": null,
+          "io_queue_recursive": null,
+          "io_service_time_recursive": null,
+          "io_wait_time_recursive": null,
+          "io_merged_recursive": null,
+          "io_time_recursive": null,
+          "sectors_recursive": null
+        },
+        "num_procs": 0,
+        "storage_stats": {},
+        "preread": "0001-01-01T00:00:00Z",
+        "precpu_stats": {
+          "cpu_usage": {
+            "total_usage": 0,
+            "usage_in_kernelmode": 0,
+            "usage_in_usermode": 0
+          },
+          "throttling_data": {
+            "periods": 0,
+            "throttled_periods": 0,
+            "throttled_time": 0
+          }
+        }
+      }
+    },
+    "parent": {
+      "monotonic": 105180.399586334,
+      "cpu_ns": 101658000,
+      "memory_usage_bytes": 10104832,
+      "working_set_bytes": 10100736,
+      "throttle_ns": 0,
+      "rx_bytes": 2297,
+      "tx_bytes": 2474,
+      "raw": {
+        "id": "75013082072da6a8349bf1db2cd8409936f56c722b3d9e81aeba5e8ba7d5d9c7",
+        "name": "/ece498-performance-parent-1",
+        "os_type": "linux",
+        "read": "2026-10-16T21:55:41.140947003Z",
+        "cpu_stats": {
+          "cpu_usage": {
+            "total_usage": 101658000,
+            "usage_in_kernelmode": 56928000,
+            "usage_in_usermode": 44729000
+          },
+          "system_cpu_usage": 1471827840000000,
+          "online_cpus": 14,
+          "throttling_data": {
+            "periods": 7,
+            "throttled_periods": 0,
+            "throttled_time": 0
+          }
+        },
+        "memory_stats": {
+          "usage": 10104832,
+          "stats": {
+            "active_anon": 4096,
+            "active_file": 0,
+            "anon": 8228864,
+            "anon_thp": 0,
+            "file": 0,
+            "file_dirty": 0,
+            "file_mapped": 0,
+            "file_writeback": 0,
+            "inactive_anon": 8196096,
+            "inactive_file": 4096,
+            "kernel_stack": 98304,
+            "pgactivate": 0,
+            "pgdeactivate": 0,
+            "pgfault": 4201,
+            "pglazyfree": 0,
+            "pglazyfreed": 0,
+            "pgmajfault": 0,
+            "pgrefill": 0,
+            "pgscan": 0,
+            "pgsteal": 0,
+            "shmem": 0,
+            "slab": 295928,
+            "slab_reclaimable": 68592,
+            "slab_unreclaimable": 227336,
+            "sock": 0,
+            "thp_collapse_alloc": 0,
+            "thp_fault_alloc": 0,
+            "unevictable": 0,
+            "workingset_activate": 0,
+            "workingset_nodereclaim": 0,
+            "workingset_refault": 0
+          },
+          "limit": 268435456
+        },
+        "networks": {
+          "eth0": {
+            "rx_bytes": 2297,
+            "rx_packets": 34,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 2474,
+            "tx_packets": 13,
+            "tx_errors": 0,
+            "tx_dropped": 0
+          }
+        },
+        "pids_stats": {
+          "current": 6,
+          "limit": 18446744073709551615
+        },
+        "blkio_stats": {
+          "io_service_bytes_recursive": null,
+          "io_serviced_recursive": null,
+          "io_queue_recursive": null,
+          "io_service_time_recursive": null,
+          "io_wait_time_recursive": null,
+          "io_merged_recursive": null,
+          "io_time_recursive": null,
+          "sectors_recursive": null
+        },
+        "num_procs": 0,
+        "storage_stats": {},
+        "preread": "0001-01-01T00:00:00Z",
+        "precpu_stats": {
+          "cpu_usage": {
+            "total_usage": 0,
+            "usage_in_kernelmode": 0,
+            "usage_in_usermode": 0
+          },
+          "throttling_data": {
+            "periods": 0,
+            "throttled_periods": 0,
+            "throttled_time": 0
+          }
+        }
+      }
+    },
+    "leaf": {
+      "monotonic": 105180.396598085,
+      "cpu_ns": 109225000,
+      "memory_usage_bytes": 10559488,
+      "working_set_bytes": 10555392,
+      "throttle_ns": 0,
+      "rx_bytes": 3758,
+      "tx_bytes": 3512,
+      "raw": {
+        "id": "7d0b3b199b75dca40782d249cb7f3262ea393d0daed4fecec9c30308b983ee7e",
+        "name": "/ece498-performance-leaf-1",
+        "os_type": "linux",
+        "read": "2026-10-16T21:55:41.137058221Z",
+        "cpu_stats": {
+          "cpu_usage": {
+            "total_usage": 109225000,
+            "usage_in_kernelmode": 44058000,
+            "usage_in_usermode": 65166000
+          },
+          "system_cpu_usage": 1471827790000000,
+          "online_cpus": 14,
+          "throttling_data": {
+            "periods": 8,
+            "throttled_periods": 0,
+            "throttled_time": 0
+          }
+        },
+        "memory_stats": {
+          "usage": 10559488,
+          "stats": {
+            "active_anon": 4096,
+            "active_file": 0,
+            "anon": 8306688,
+            "anon_thp": 0,
+            "file": 0,
+            "file_dirty": 0,
+            "file_mapped": 0,
+            "file_writeback": 0,
+            "inactive_anon": 8298496,
+            "inactive_file": 4096,
+            "kernel_stack": 131072,
+            "pgactivate": 0,
+            "pgdeactivate": 0,
+            "pgfault": 4276,
+            "pglazyfree": 0,
+            "pglazyfreed": 0,
+            "pgmajfault": 0,
+            "pgrefill": 0,
+            "pgscan": 0,
+            "pgsteal": 0,
+            "shmem": 0,
+            "slab": 315848,
+            "slab_reclaimable": 68592,
+            "slab_unreclaimable": 247256,
+            "sock": 0,
+            "thp_collapse_alloc": 0,
+            "thp_fault_alloc": 0,
+            "unevictable": 0,
+            "workingset_activate": 0,
+            "workingset_nodereclaim": 0,
+            "workingset_refault": 0
+          },
+          "limit": 268435456
+        },
+        "networks": {
+          "eth0": {
+            "rx_bytes": 3758,
+            "rx_packets": 47,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 3512,
+            "tx_packets": 19,
+            "tx_errors": 0,
+            "tx_dropped": 0
+          }
+        },
+        "pids_stats": {
+          "current": 8,
+          "limit": 18446744073709551615
+        },
+        "blkio_stats": {
+          "io_service_bytes_recursive": null,
+          "io_serviced_recursive": null,
+          "io_queue_recursive": null,
+          "io_service_time_recursive": null,
+          "io_wait_time_recursive": null,
+          "io_merged_recursive": null,
+          "io_time_recursive": null,
+          "sectors_recursive": null
+        },
+        "num_procs": 0,
+        "storage_stats": {},
+        "preread": "0001-01-01T00:00:00Z",
+        "precpu_stats": {
+          "cpu_usage": {
+            "total_usage": 0,
+            "usage_in_kernelmode": 0,
+            "usage_in_usermode": 0
+          },
+          "throttling_data": {
+            "periods": 0,
+            "throttled_periods": 0,
+            "throttled_time": 0
+          }
+        }
+      }
+    },
+    "secondary": {
+      "monotonic": 105180.379702694,
+      "cpu_ns": 91839000,
+      "memory_usage_bytes": 10182656,
+      "working_set_bytes": 10178560,
+      "throttle_ns": 0,
+      "rx_bytes": 1770,
+      "tx_bytes": 308,
+      "raw": {
+        "id": "a971cf38e0e9773566a968f2edb60a55150ffc22083a9b03607d0bee960385c8",
+        "name": "/ece498-performance-secondary-1",
+        "os_type": "linux",
+        "read": "2026-10-16T21:55:41.125054612Z",
+        "cpu_stats": {
+          "cpu_usage": {
+            "total_usage": 91839000,
+            "usage_in_kernelmode": 26239000,
+            "usage_in_usermode": 65599000
+          },
+          "system_cpu_usage": 1471827610000000,
+          "online_cpus": 14,
+          "throttling_data": {
+            "periods": 4,
+            "throttled_periods": 0,
+            "throttled_time": 0
+          }
+        },
+        "memory_stats": {
+          "usage": 10182656,
+          "stats": {
+            "active_anon": 4096,
+            "active_file": 0,
+            "anon": 8212480,
+            "anon_thp": 0,
+            "file": 0,
+            "file_dirty": 0,
+            "file_mapped": 0,
+            "file_writeback": 0,
+            "inactive_anon": 8204288,
+            "inactive_file": 4096,
+            "kernel_stack": 114688,
+            "pgactivate": 0,
+            "pgdeactivate": 0,
+            "pgfault": 4246,
+            "pglazyfree": 0,
+            "pglazyfreed": 0,
+            "pgmajfault": 0,
+            "pgrefill": 0,
+            "pgscan": 0,
+            "pgsteal": 0,
+            "shmem": 0,
+            "slab": 304632,
+            "slab_reclaimable": 67696,
+            "slab_unreclaimable": 236936,
+            "sock": 0,
+            "thp_collapse_alloc": 0,
+            "thp_fault_alloc": 0,
+            "unevictable": 0,
+            "workingset_activate": 0,
+            "workingset_nodereclaim": 0,
+            "workingset_refault": 0
+          },
+          "limit": 268435456
+        },
+        "networks": {
+          "eth0": {
+            "rx_bytes": 1770,
+            "rx_packets": 31,
+            "rx_errors": 0,
+            "rx_dropped": 0,
+            "tx_bytes": 308,
+            "tx_packets": 6,
+            "tx_errors": 0,
+            "tx_dropped": 0
+          }
+        },
+        "pids_stats": {
+          "current": 7,
+          "limit": 18446744073709551615
+        },
+        "blkio_stats": {
+          "io_service_bytes_recursive": null,
+          "io_serviced_recursive": null,
+          "io_queue_recursive": null,
+          "io_service_time_recursive": null,
+          "io_wait_time_recursive": null,
+          "io_merged_recursive": null,
+          "io_time_recursive": null,
+          "sectors_recursive": null
+        },
+        "num_procs": 0,
+        "storage_stats": {},
+        "preread": "0001-01-01T00:00:00Z",
+        "precpu_stats": {
+          "cpu_usage": {
+            "total_usage": 0,
+            "usage_in_kernelmode": 0,
+            "usage_in_usermode": 0
+          },
+          "throttling_data": {
+            "periods": 0,
+            "throttled_periods": 0,
+            "throttled_time": 0
+          }
+        }
+      }
+    }
+  }
+]

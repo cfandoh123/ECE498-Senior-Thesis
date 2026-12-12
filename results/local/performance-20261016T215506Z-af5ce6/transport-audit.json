@@ -1,0 +1,32 @@
+[
+  {
+    "mode": "plaintext",
+    "passed": true,
+    "plaintext_packets": 123,
+    "tls_packets": {
+      "40": 0,
+      "41": 0,
+      "53": 0
+    }
+  },
+  {
+    "mode": "opportunistic",
+    "passed": true,
+    "plaintext_packets": 6,
+    "tls_packets": {
+      "40": 9,
+      "41": 9,
+      "53": 135
+    }
+  },
+  {
+    "mode": "authenticated",
+    "passed": true,
+    "plaintext_packets": 0,
+    "tls_packets": {
+      "40": 8,
+      "41": 8,
+      "53": 130
+    }
+  }
+]

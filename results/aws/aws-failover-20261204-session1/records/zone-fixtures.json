@@ -1,0 +1,18 @@
+[
+  {
+    "instance": "i-0e71afe66b16976c6",
+    "status": "Success",
+    "command": "2264257f-86d4-4708-a9b8-eabc4b8825da",
+    "output": "ece498-failover-dns Exited (0) 2 hours ago \nece498-doq-auth Up 2 hours \nece498-dns Up 8 hours \nquic://lab.test.:853 {\n    bind 10.49.1.53\n    errors\n    log\n    tls /certs/server.pem /certs/server-key.pem\n    file /etc/coredns/lab.test.zone lab.test.\n}\n$ORIGIN lab.test.\n$TTL 30\n\n@ IN SOA ns.lab.test. hostmaster.lab.test. (\n    1       ; Serial number\n    60      ; Refresh interval\n    30      ; Retry interval\n    3600    ; Expiry interval\n    30      ; Negative-cache TTL\n)\n\n@   IN NS ns.lab.test.\n\nns  IN A 10.49.1.53\nwww IN A 10.49.1.20\n@ IN NS ns2.lab.test.\nns2 IN A 10.49.1.54\nbefore IN A 10.49.1.20\nafter IN A 10.49.1.20\nrecovery IN A 10.49.1.20\nNextElapseUSecRealtime=Sat 2026-12-05 07:19:52 UTC\nActiveState=active\n",
+    "start": "2026-12-04T15:47:16.095000+00:00",
+    "end": "2026-12-04T15:47:16.186000+00:00"
+  },
+  {
+    "instance": "i-01852aef7c5448f52",
+    "status": "Success",
+    "command": "2264257f-86d4-4708-a9b8-eabc4b8825da",
+    "output": "ece498-failover-dns Exited (0) 2 hours ago \nece498-doq-auth Up 2 hours \nece498-dns Up 8 hours \nquic://test.:853 {\n    bind 10.49.1.41\n    errors\n    log\n    tls /certs/server.pem /certs/server-key.pem\n    file /etc/coredns/test.zone test.\n}\n$ORIGIN test.\n$TTL 30\n\n@ IN SOA ns.test. hostmaster.test. (\n    1\n    60\n    30\n    3600\n    30\n)\n\n@  IN NS ns.test.\nns IN A 10.49.1.41\n\nlab    IN NS ns.lab.test.\nns.lab IN A 10.49.1.53\nlab IN NS ns2.lab.test.\nns2.lab IN A 10.49.1.54\nNextElapseUSecRealtime=Sat 2026-12-05 07:19:51 UTC\nActiveState=active\n",
+    "start": "2026-12-04T15:47:15.994000+00:00",
+    "end": "2026-12-04T15:47:16.097000+00:00"
+  }
+]

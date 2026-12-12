@@ -1,0 +1,99 @@
+{
+  "settings": {
+    "port": 19942,
+    "count": 6,
+    "rate": 20.0,
+    "concurrency": 32,
+    "timeout": 12.0,
+    "prefix": "availability-tls-off",
+    "zone": "valid.test",
+    "unique": true,
+    "output": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/results/performance-20261016T215506Z-af5ce6/availability/tls-off-authenticated/queries.json"
+  },
+  "summary": {
+    "attempted": 6,
+    "successful": 0,
+    "success_rate": 0.0,
+    "servfail": 6,
+    "timeouts": 0,
+    "malformed_or_io_errors": 0,
+    "elapsed_seconds": 0.25420839799335226,
+    "achieved_success_qps": 0.0,
+    "success_p50_ms": null,
+    "success_p95_ms": null,
+    "success_p99_ms": null,
+    "all_outcomes_p50_ms": 2.705304003029596,
+    "scheduled_p95_ms": 20.87831099925097,
+    "send_lag_p95_ms": 1.1909979984920938,
+    "generator_cpu_seconds": 0.144023,
+    "generator_peak_rss_kib": 35652
+  },
+  "samples": [
+    {
+      "index": 0,
+      "name": "availability-tls-off-0.probes.valid.test",
+      "rcode": 2,
+      "success": false,
+      "service_ms": 25.77467200171668,
+      "scheduled_ms": 26.465987000847235,
+      "send_lag_ms": 0.6913149991305545,
+      "error": null,
+      "offset_seconds": 0.0006913149991305545
+    },
+    {
+      "index": 1,
+      "name": "availability-tls-off-1.probes.valid.test",
+      "rcode": 2,
+      "success": false,
+      "service_ms": 2.5614540063543245,
+      "scheduled_ms": 3.6444709985516965,
+      "send_lag_ms": 1.083016992197372,
+      "error": null,
+      "offset_seconds": 0.051083016995107755
+    },
+    {
+      "index": 2,
+      "name": "availability-tls-off-2.probes.valid.test",
+      "rcode": 2,
+      "success": false,
+      "service_ms": 2.8491539997048676,
+      "scheduled_ms": 3.9656619919696823,
+      "send_lag_ms": 1.1165079922648147,
+      "error": null,
+      "offset_seconds": 0.10111650799808558
+    },
+    {
+      "index": 3,
+      "name": "availability-tls-off-3.probes.valid.test",
+      "rcode": 2,
+      "success": false,
+      "service_ms": 2.404455008218065,
+      "scheduled_ms": 3.6202830087859184,
+      "send_lag_ms": 1.2158280005678535,
+      "error": null,
+      "offset_seconds": 0.1512158279947471
+    },
+    {
+      "index": 4,
+      "name": "availability-tls-off-4.probes.valid.test",
+      "rcode": 2,
+      "success": false,
+      "service_ms": 2.1125500061316416,
+      "scheduled_ms": 3.1924030045047402,
+      "send_lag_ms": 1.0798529983730987,
+      "error": null,
+      "offset_seconds": 0.20107985299546272
+    },
+    {
+      "index": 5,
+      "name": "availability-tls-off-5.probes.valid.test",
+      "rcode": 2,
+      "success": false,
+      "service_ms": 3.304414000012912,
+      "scheduled_ms": 4.115282994462177,
+      "send_lag_ms": 0.8108689944492653,
+      "error": null,
+      "offset_seconds": 0.25081086899444927
+    }
+  ]
+}

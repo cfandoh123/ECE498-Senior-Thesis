@@ -1,0 +1,221 @@
+2026-10-16T15:02:31.819437Z  INFO hickory_dns: Hickory DNS 0.27.0-alpha.1 starting...
+2026-10-16T15:02:31.819888Z  INFO hickory_dns: loading configuration from: "/etc/hickory/hickory.toml"
+2026-10-16T15:02:31.820355Z  INFO hickory_server::store::recursor: loading recursor config: .
+2026-10-16T15:02:31.821036Z  INFO hickory_resolver::recursor: loaded authoritative encryption policy path=/etc/hickory/servers.json server_count=6
+2026-10-16T15:02:31.821210Z DEBUG hickory_resolver::recursor::handle: Using cache sizes 1024/4096
+2026-10-16T15:02:31.821450Z  INFO hickory_dns::config: zone successfully loaded: .
+2026-10-16T15:02:31.821486Z  INFO hickory_dns: binding 1 UDP socket(s) to 0.0.0.0:5300
+2026-10-16T15:02:31.821583Z  INFO hickory_dns: listening for UDP on 0.0.0.0:5300
+2026-10-16T15:02:31.821600Z  INFO hickory_dns: binding TCP to 0.0.0.0
+2026-10-16T15:02:31.821667Z  INFO hickory_dns: listening for TCP on 0.0.0.0:5300
+2026-10-16T15:02:31.821695Z  INFO hickory_dns: TLS certificates are not provided
+2026-10-16T15:02:31.821711Z  INFO hickory_dns: TLS related protocols (TLS, HTTPS and QUIC) are disabled
+2026-10-16T15:02:31.821717Z  INFO hickory_dns: TLS protocol is disabled
+2026-10-16T15:02:31.821732Z  INFO hickory_dns: 
+2026-10-16T15:02:31.821740Z  INFO hickory_dns:  Hickory DNS
+2026-10-16T15:02:31.821746Z  INFO hickory_dns: 
+2026-10-16T15:02:31.821749Z  INFO hickory_dns: server starting up, awaiting connections...
+2026-10-16T15:02:32.270729Z DEBUG hickory_resolver::name_server_pool: querying: test. NS
+2026-10-16T15:02:32.270847Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("test."), query_type: NS, query_class: IN }]
+2026-10-16T15:02:32.270864Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=test. IN NS
+2026-10-16T15:02:32.270914Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=30µs ip=172.31.98.40
+2026-10-16T15:02:32.270949Z DEBUG hickory_resolver::name_server: connecting config=NameServerConfig { ip: 172.31.98.40, trust_negative_responses: true, connections: [ConnectionConfig { port: 53, protocol: Udp, bind_addr: None }, ConnectionConfig { port: 53, protocol: Tcp, bind_addr: None }] }
+2026-10-16T15:02:32.273230Z DEBUG hickory_resolver::recursor::handle: adding new name server to cache server=NameServerConfig { ip: 172.31.98.41, trust_negative_responses: true, connections: [ConnectionConfig { port: 53, protocol: Udp, bind_addr: None }, ConnectionConfig { port: 53, protocol: Tcp, bind_addr: None }] }
+2026-10-16T15:02:32.273339Z DEBUG hickory_resolver::recursor::handle: found nameservers for test. zone=Name("test.")
+2026-10-16T15:02:32.273410Z DEBUG hickory_resolver::name_server_pool: querying: valid.test. NS
+2026-10-16T15:02:32.273438Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("valid.test."), query_type: NS, query_class: IN }]
+2026-10-16T15:02:32.273461Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=valid.test. IN NS
+2026-10-16T15:02:32.273496Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=1µs ip=172.31.98.41
+2026-10-16T15:02:32.273528Z DEBUG hickory_resolver::name_server: connecting config=NameServerConfig { ip: 172.31.98.41, trust_negative_responses: true, connections: [ConnectionConfig { port: 53, protocol: Udp, bind_addr: None }, ConnectionConfig { port: 53, protocol: Tcp, bind_addr: None }] }
+2026-10-16T15:02:32.275031Z DEBUG hickory_resolver::recursor::handle: adding new name server to cache server=NameServerConfig { ip: 172.31.98.53, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: "ns.valid.test" }, bind_addr: None }] }
+2026-10-16T15:02:32.275080Z DEBUG hickory_resolver::recursor::handle: found nameservers for valid.test. zone=Name("valid.test.")
+2026-10-16T15:02:32.275112Z DEBUG hickory_resolver::name_server_pool: querying: probes.valid.test. NS
+2026-10-16T15:02:32.275124Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("probes.valid.test."), query_type: NS, query_class: IN }]
+2026-10-16T15:02:32.275133Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=probes.valid.test. IN NS
+2026-10-16T15:02:32.275149Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=25µs ip=172.31.98.53
+2026-10-16T15:02:32.275164Z DEBUG hickory_resolver::name_server: connecting config=NameServerConfig { ip: 172.31.98.53, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: "ns.valid.test" }, bind_addr: None }] }
+2026-10-16T15:02:32.277487Z DEBUG hickory_resolver::connection_provider: authenticated authoritative DoT connected ip=172.31.98.53 expected_name=ns.valid.test
+2026-10-16T15:02:32.277958Z  WARN hickory_resolver::recursor::handle: lookup error query=Query { name: Name("probes.valid.test."), query_type: NS, query_class: IN } error=DNS error: no records found for Query { name: Name("probes.valid.test."), query_type: NS, query_class: IN }
+2026-10-16T15:02:32.278051Z DEBUG hickory_resolver::name_server_pool: querying: a-20261016t150226z-5c8ea9.probes.valid.test. NS
+2026-10-16T15:02:32.278071Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("a-20261016t150226z-5c8ea9.probes.valid.test."), query_type: NS, query_class: IN }]
+2026-10-16T15:02:32.278094Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=a-20261016t150226z-5c8ea9.probes.valid.test. IN NS
+2026-10-16T15:02:32.278124Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=179.002ms ip=172.31.98.53
+2026-10-16T15:02:32.278555Z  WARN hickory_resolver::recursor::handle: lookup error query=Query { name: Name("a-20261016t150226z-5c8ea9.probes.valid.test."), query_type: NS, query_class: IN } error=DNS error: no records found for Query { name: Name("a-20261016t150226z-5c8ea9.probes.valid.test."), query_type: NS, query_class: IN }
+2026-10-16T15:02:32.278608Z DEBUG hickory_resolver::recursor::handle: found zone for query zone=valid.test. query=a-20261016t150226z-5c8ea9.probes.valid.test. IN A
+2026-10-16T15:02:32.278686Z DEBUG hickory_resolver::name_server_pool: querying: a-20261016t150226z-5c8ea9.probes.valid.test. A
+2026-10-16T15:02:32.278726Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("a-20261016t150226z-5c8ea9.probes.valid.test."), query_type: A, query_class: IN }]
+2026-10-16T15:02:32.278742Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=a-20261016t150226z-5c8ea9.probes.valid.test. IN A
+2026-10-16T15:02:32.278764Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=358.005ms ip=172.31.98.53
+2026-10-16T15:02:32.279311Z  INFO hickory_server::server: request:40438 src:tcp://172.31.98.1#55408 QUERY qflags:RD,AD response:NoError rr:1/0/1 rflags:RD,RA
+2026-10-16T15:02:32.279338Z  INFO hickory_server::server: query:a-20261016t150226z-5c8ea9.probes.valid.test.:A:IN
+2026-10-16T15:02:32.288330Z DEBUG hickory_resolver::recursor::handle: already have cached name server pool for zone zone=Name("test.")
+2026-10-16T15:02:32.288406Z DEBUG hickory_resolver::name_server_pool: querying: wrong-name.test. NS
+2026-10-16T15:02:32.288430Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("wrong-name.test."), query_type: NS, query_class: IN }]
+2026-10-16T15:02:32.288443Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=wrong-name.test. IN NS
+2026-10-16T15:02:32.288479Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=1.59ms ip=172.31.98.41
+2026-10-16T15:02:32.289593Z DEBUG hickory_resolver::recursor::handle: adding new name server to cache server=NameServerConfig { ip: 172.31.98.54, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: "ns.wrong-name.test" }, bind_addr: None }] }
+2026-10-16T15:02:32.289680Z DEBUG hickory_resolver::recursor::handle: found nameservers for wrong-name.test. zone=Name("wrong-name.test.")
+2026-10-16T15:02:32.289758Z DEBUG hickory_resolver::name_server_pool: querying: probes.wrong-name.test. NS
+2026-10-16T15:02:32.289785Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("probes.wrong-name.test."), query_type: NS, query_class: IN }]
+2026-10-16T15:02:32.289798Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=probes.wrong-name.test. IN NS
+2026-10-16T15:02:32.289830Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=34µs ip=172.31.98.54
+2026-10-16T15:02:32.289844Z DEBUG hickory_resolver::name_server: connecting config=NameServerConfig { ip: 172.31.98.54, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: "ns.wrong-name.test" }, bind_addr: None }] }
+2026-10-16T15:02:32.292483Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.54 expected_name=ns.wrong-name.test error=io error: invalid peer certificate: certificate not valid for name "ns.wrong-name.test"; certificate is only valid for DnsName("unexpected.test")
+2026-10-16T15:02:32.292585Z DEBUG hickory_resolver::name_server: failed to establish connection to name server config=NameServerConfig { ip: 172.31.98.54, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: "ns.wrong-name.test" }, bind_addr: None }] } protocol=Some(Tls) err=io error: invalid peer certificate: certificate not valid for name "ns.wrong-name.test"; certificate is only valid for DnsName("unexpected.test")
+2026-10-16T15:02:32.292655Z  WARN hickory_resolver::recursor::handle: lookup error query=Query { name: Name("probes.wrong-name.test."), query_type: NS, query_class: IN } error=no connections available
+2026-10-16T15:02:32.292740Z DEBUG hickory_resolver::name_server_pool: querying: a-20261016t150226z-5c8ea9.probes.wrong-name.test. NS
+2026-10-16T15:02:32.292774Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("a-20261016t150226z-5c8ea9.probes.wrong-name.test."), query_type: NS, query_class: IN }]
+2026-10-16T15:02:32.292790Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=a-20261016t150226z-5c8ea9.probes.wrong-name.test. IN NS
+2026-10-16T15:02:32.292814Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=34µs ip=172.31.98.54
+2026-10-16T15:02:32.292825Z DEBUG hickory_resolver::name_server: connecting config=NameServerConfig { ip: 172.31.98.54, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: "ns.wrong-name.test" }, bind_addr: None }] }
+2026-10-16T15:02:32.294723Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.54 expected_name=ns.wrong-name.test error=io error: invalid peer certificate: certificate not valid for name "ns.wrong-name.test"; certificate is only valid for DnsName("unexpected.test")
+2026-10-16T15:02:32.294753Z DEBUG hickory_resolver::name_server: failed to establish connection to name server config=NameServerConfig { ip: 172.31.98.54, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: "ns.wrong-name.test" }, bind_addr: None }] } protocol=Some(Tls) err=io error: invalid peer certificate: certificate not valid for name "ns.wrong-name.test"; certificate is only valid for DnsName("unexpected.test")
+2026-10-16T15:02:32.294793Z  WARN hickory_resolver::recursor::handle: lookup error query=Query { name: Name("a-20261016t150226z-5c8ea9.probes.wrong-name.test."), query_type: NS, query_class: IN } error=no connections available
+2026-10-16T15:02:32.294809Z DEBUG hickory_resolver::recursor::handle: found zone for query zone=wrong-name.test. query=a-20261016t150226z-5c8ea9.probes.wrong-name.test. IN A
+2026-10-16T15:02:32.294832Z DEBUG hickory_resolver::name_server_pool: querying: a-20261016t150226z-5c8ea9.probes.wrong-name.test. A
+2026-10-16T15:02:32.294860Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("a-20261016t150226z-5c8ea9.probes.wrong-name.test."), query_type: A, query_class: IN }]
+2026-10-16T15:02:32.294874Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=a-20261016t150226z-5c8ea9.probes.wrong-name.test. IN A
+2026-10-16T15:02:32.294905Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=34µs ip=172.31.98.54
+2026-10-16T15:02:32.294921Z DEBUG hickory_resolver::name_server: connecting config=NameServerConfig { ip: 172.31.98.54, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: "ns.wrong-name.test" }, bind_addr: None }] }
+2026-10-16T15:02:32.296500Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.54 expected_name=ns.wrong-name.test error=io error: invalid peer certificate: certificate not valid for name "ns.wrong-name.test"; certificate is only valid for DnsName("unexpected.test")
+2026-10-16T15:02:32.296530Z DEBUG hickory_resolver::name_server: failed to establish connection to name server config=NameServerConfig { ip: 172.31.98.54, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: "ns.wrong-name.test" }, bind_addr: None }] } protocol=Some(Tls) err=io error: invalid peer certificate: certificate not valid for name "ns.wrong-name.test"; certificate is only valid for DnsName("unexpected.test")
+2026-10-16T15:02:32.296566Z  WARN hickory_resolver::recursor::handle: lookup error query=Query { name: Name("a-20261016t150226z-5c8ea9.probes.wrong-name.test."), query_type: A, query_class: IN } error=no connections available
+2026-10-16T15:02:32.296633Z  INFO hickory_server::server: request:20931 src:tcp://172.31.98.1#55422 QUERY qflags:RD,AD response:ServFail rr:0/0/1 rflags:RD,RA
+2026-10-16T15:02:32.296654Z  INFO hickory_server::server: query:a-20261016t150226z-5c8ea9.probes.wrong-name.test.:A:IN
+2026-10-16T15:02:32.306205Z DEBUG hickory_resolver::recursor::handle: already have cached name server pool for zone zone=Name("test.")
+2026-10-16T15:02:32.306290Z DEBUG hickory_resolver::name_server_pool: querying: untrusted.test. NS
+2026-10-16T15:02:32.306361Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("untrusted.test."), query_type: NS, query_class: IN }]
+2026-10-16T15:02:32.306389Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=untrusted.test. IN NS
+2026-10-16T15:02:32.306435Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=1.448ms ip=172.31.98.41
+2026-10-16T15:02:32.307367Z DEBUG hickory_resolver::recursor::handle: adding new name server to cache server=NameServerConfig { ip: 172.31.98.55, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: "ns.untrusted.test" }, bind_addr: None }] }
+2026-10-16T15:02:32.307412Z DEBUG hickory_resolver::recursor::handle: found nameservers for untrusted.test. zone=Name("untrusted.test.")
+2026-10-16T15:02:32.307446Z DEBUG hickory_resolver::name_server_pool: querying: probes.untrusted.test. NS
+2026-10-16T15:02:32.307469Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("probes.untrusted.test."), query_type: NS, query_class: IN }]
+2026-10-16T15:02:32.307490Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=probes.untrusted.test. IN NS
+2026-10-16T15:02:32.307521Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=28µs ip=172.31.98.55
+2026-10-16T15:02:32.307532Z DEBUG hickory_resolver::name_server: connecting config=NameServerConfig { ip: 172.31.98.55, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: "ns.untrusted.test" }, bind_addr: None }] }
+2026-10-16T15:02:32.309402Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.55 expected_name=ns.untrusted.test error=io error: invalid peer certificate: UnknownIssuer
+2026-10-16T15:02:32.309436Z DEBUG hickory_resolver::name_server: failed to establish connection to name server config=NameServerConfig { ip: 172.31.98.55, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: "ns.untrusted.test" }, bind_addr: None }] } protocol=Some(Tls) err=io error: invalid peer certificate: UnknownIssuer
+2026-10-16T15:02:32.309473Z  WARN hickory_resolver::recursor::handle: lookup error query=Query { name: Name("probes.untrusted.test."), query_type: NS, query_class: IN } error=no connections available
+2026-10-16T15:02:32.309518Z DEBUG hickory_resolver::name_server_pool: querying: a-20261016t150226z-5c8ea9.probes.untrusted.test. NS
+2026-10-16T15:02:32.309543Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("a-20261016t150226z-5c8ea9.probes.untrusted.test."), query_type: NS, query_class: IN }]
+2026-10-16T15:02:32.309557Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=a-20261016t150226z-5c8ea9.probes.untrusted.test. IN NS
+2026-10-16T15:02:32.309575Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=28µs ip=172.31.98.55
+2026-10-16T15:02:32.309584Z DEBUG hickory_resolver::name_server: connecting config=NameServerConfig { ip: 172.31.98.55, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: "ns.untrusted.test" }, bind_addr: None }] }
+2026-10-16T15:02:32.311542Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.55 expected_name=ns.untrusted.test error=io error: invalid peer certificate: UnknownIssuer
+2026-10-16T15:02:32.311582Z DEBUG hickory_resolver::name_server: failed to establish connection to name server config=NameServerConfig { ip: 172.31.98.55, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: "ns.untrusted.test" }, bind_addr: None }] } protocol=Some(Tls) err=io error: invalid peer certificate: UnknownIssuer
+2026-10-16T15:02:32.311621Z  WARN hickory_resolver::recursor::handle: lookup error query=Query { name: Name("a-20261016t150226z-5c8ea9.probes.untrusted.test."), query_type: NS, query_class: IN } error=no connections available
+2026-10-16T15:02:32.311635Z DEBUG hickory_resolver::recursor::handle: found zone for query zone=untrusted.test. query=a-20261016t150226z-5c8ea9.probes.untrusted.test. IN A
+2026-10-16T15:02:32.311656Z DEBUG hickory_resolver::name_server_pool: querying: a-20261016t150226z-5c8ea9.probes.untrusted.test. A
+2026-10-16T15:02:32.311671Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("a-20261016t150226z-5c8ea9.probes.untrusted.test."), query_type: A, query_class: IN }]
+2026-10-16T15:02:32.311691Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=a-20261016t150226z-5c8ea9.probes.untrusted.test. IN A
+2026-10-16T15:02:32.311720Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=28µs ip=172.31.98.55
+2026-10-16T15:02:32.311741Z DEBUG hickory_resolver::name_server: connecting config=NameServerConfig { ip: 172.31.98.55, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: "ns.untrusted.test" }, bind_addr: None }] }
+2026-10-16T15:02:32.313385Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.55 expected_name=ns.untrusted.test error=io error: invalid peer certificate: UnknownIssuer
+2026-10-16T15:02:32.313420Z DEBUG hickory_resolver::name_server: failed to establish connection to name server config=NameServerConfig { ip: 172.31.98.55, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: "ns.untrusted.test" }, bind_addr: None }] } protocol=Some(Tls) err=io error: invalid peer certificate: UnknownIssuer
+2026-10-16T15:02:32.313463Z  WARN hickory_resolver::recursor::handle: lookup error query=Query { name: Name("a-20261016t150226z-5c8ea9.probes.untrusted.test."), query_type: A, query_class: IN } error=no connections available
+2026-10-16T15:02:32.313526Z  INFO hickory_server::server: request:46183 src:tcp://172.31.98.1#55428 QUERY qflags:RD,AD response:ServFail rr:0/0/1 rflags:RD,RA
+2026-10-16T15:02:32.313586Z  INFO hickory_server::server: query:a-20261016t150226z-5c8ea9.probes.untrusted.test.:A:IN
+2026-10-16T15:02:32.324088Z DEBUG hickory_resolver::recursor::handle: already have cached name server pool for zone zone=Name("test.")
+2026-10-16T15:02:32.324230Z DEBUG hickory_resolver::name_server_pool: querying: expired.test. NS
+2026-10-16T15:02:32.324315Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("expired.test."), query_type: NS, query_class: IN }]
+2026-10-16T15:02:32.324412Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=expired.test. IN NS
+2026-10-16T15:02:32.324471Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=1.282ms ip=172.31.98.41
+2026-10-16T15:02:32.325397Z DEBUG hickory_resolver::recursor::handle: adding new name server to cache server=NameServerConfig { ip: 172.31.98.56, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: "ns.expired.test" }, bind_addr: None }] }
+2026-10-16T15:02:32.325481Z DEBUG hickory_resolver::recursor::handle: found nameservers for expired.test. zone=Name("expired.test.")
+2026-10-16T15:02:32.325545Z DEBUG hickory_resolver::name_server_pool: querying: probes.expired.test. NS
+2026-10-16T15:02:32.325590Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("probes.expired.test."), query_type: NS, query_class: IN }]
+2026-10-16T15:02:32.325634Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=probes.expired.test. IN NS
+2026-10-16T15:02:32.325707Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=33µs ip=172.31.98.56
+2026-10-16T15:02:32.325720Z DEBUG hickory_resolver::name_server: connecting config=NameServerConfig { ip: 172.31.98.56, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: "ns.expired.test" }, bind_addr: None }] }
+2026-10-16T15:02:32.327643Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.56 expected_name=ns.expired.test error=io error: invalid peer certificate: certificate expired: verification time 1792162952 (UNIX), but certificate is not valid after 1791487550 (675402 seconds ago)
+2026-10-16T15:02:32.327679Z DEBUG hickory_resolver::name_server: failed to establish connection to name server config=NameServerConfig { ip: 172.31.98.56, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: "ns.expired.test" }, bind_addr: None }] } protocol=Some(Tls) err=io error: invalid peer certificate: certificate expired: verification time 1792162952 (UNIX), but certificate is not valid after 1791487550 (675402 seconds ago)
+2026-10-16T15:02:32.327721Z  WARN hickory_resolver::recursor::handle: lookup error query=Query { name: Name("probes.expired.test."), query_type: NS, query_class: IN } error=no connections available
+2026-10-16T15:02:32.327765Z DEBUG hickory_resolver::name_server_pool: querying: a-20261016t150226z-5c8ea9.probes.expired.test. NS
+2026-10-16T15:02:32.327792Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("a-20261016t150226z-5c8ea9.probes.expired.test."), query_type: NS, query_class: IN }]
+2026-10-16T15:02:32.327816Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=a-20261016t150226z-5c8ea9.probes.expired.test. IN NS
+2026-10-16T15:02:32.327888Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=33µs ip=172.31.98.56
+2026-10-16T15:02:32.327901Z DEBUG hickory_resolver::name_server: connecting config=NameServerConfig { ip: 172.31.98.56, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: "ns.expired.test" }, bind_addr: None }] }
+2026-10-16T15:02:32.329698Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.56 expected_name=ns.expired.test error=io error: invalid peer certificate: certificate expired: verification time 1792162952 (UNIX), but certificate is not valid after 1791487550 (675402 seconds ago)
+2026-10-16T15:02:32.329739Z DEBUG hickory_resolver::name_server: failed to establish connection to name server config=NameServerConfig { ip: 172.31.98.56, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: "ns.expired.test" }, bind_addr: None }] } protocol=Some(Tls) err=io error: invalid peer certificate: certificate expired: verification time 1792162952 (UNIX), but certificate is not valid after 1791487550 (675402 seconds ago)
+2026-10-16T15:02:32.329784Z  WARN hickory_resolver::recursor::handle: lookup error query=Query { name: Name("a-20261016t150226z-5c8ea9.probes.expired.test."), query_type: NS, query_class: IN } error=no connections available
+2026-10-16T15:02:32.329813Z DEBUG hickory_resolver::recursor::handle: found zone for query zone=expired.test. query=a-20261016t150226z-5c8ea9.probes.expired.test. IN A
+2026-10-16T15:02:32.329854Z DEBUG hickory_resolver::name_server_pool: querying: a-20261016t150226z-5c8ea9.probes.expired.test. A
+2026-10-16T15:02:32.329885Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("a-20261016t150226z-5c8ea9.probes.expired.test."), query_type: A, query_class: IN }]
+2026-10-16T15:02:32.329909Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=a-20261016t150226z-5c8ea9.probes.expired.test. IN A
+2026-10-16T15:02:32.329944Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=33µs ip=172.31.98.56
+2026-10-16T15:02:32.329957Z DEBUG hickory_resolver::name_server: connecting config=NameServerConfig { ip: 172.31.98.56, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: "ns.expired.test" }, bind_addr: None }] }
+2026-10-16T15:02:32.331885Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.56 expected_name=ns.expired.test error=io error: invalid peer certificate: certificate expired: verification time 1792162952 (UNIX), but certificate is not valid after 1791487550 (675402 seconds ago)
+2026-10-16T15:02:32.331921Z DEBUG hickory_resolver::name_server: failed to establish connection to name server config=NameServerConfig { ip: 172.31.98.56, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: "ns.expired.test" }, bind_addr: None }] } protocol=Some(Tls) err=io error: invalid peer certificate: certificate expired: verification time 1792162952 (UNIX), but certificate is not valid after 1791487550 (675402 seconds ago)
+2026-10-16T15:02:32.331964Z  WARN hickory_resolver::recursor::handle: lookup error query=Query { name: Name("a-20261016t150226z-5c8ea9.probes.expired.test."), query_type: A, query_class: IN } error=no connections available
+2026-10-16T15:02:32.332029Z  INFO hickory_server::server: request:8357 src:tcp://172.31.98.1#55438 QUERY qflags:RD,AD response:ServFail rr:0/0/1 rflags:RD,RA
+2026-10-16T15:02:32.332050Z  INFO hickory_server::server: query:a-20261016t150226z-5c8ea9.probes.expired.test.:A:IN
+2026-10-16T15:02:32.341333Z DEBUG hickory_resolver::recursor::handle: already have cached name server pool for zone zone=Name("test.")
+2026-10-16T15:02:32.341413Z DEBUG hickory_resolver::name_server_pool: querying: secondary.test. NS
+2026-10-16T15:02:32.341439Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("secondary.test."), query_type: NS, query_class: IN }]
+2026-10-16T15:02:32.341452Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=secondary.test. IN NS
+2026-10-16T15:02:32.341488Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=1.164ms ip=172.31.98.41
+2026-10-16T15:02:32.342460Z DEBUG hickory_resolver::recursor::handle: adding new name server to cache server=NameServerConfig { ip: 172.31.98.57, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: "ns.secondary.test" }, bind_addr: None }] }
+2026-10-16T15:02:32.342504Z DEBUG hickory_resolver::recursor::handle: found nameservers for secondary.test. zone=Name("secondary.test.")
+2026-10-16T15:02:32.342538Z DEBUG hickory_resolver::name_server_pool: querying: probes.secondary.test. NS
+2026-10-16T15:02:32.342561Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("probes.secondary.test."), query_type: NS, query_class: IN }]
+2026-10-16T15:02:32.342582Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=probes.secondary.test. IN NS
+2026-10-16T15:02:32.342615Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=18µs ip=172.31.98.57
+2026-10-16T15:02:32.342626Z DEBUG hickory_resolver::name_server: connecting config=NameServerConfig { ip: 172.31.98.57, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: "ns.secondary.test" }, bind_addr: None }] }
+2026-10-16T15:02:32.345337Z DEBUG hickory_resolver::connection_provider: authenticated authoritative DoT connected ip=172.31.98.57 expected_name=ns.secondary.test
+2026-10-16T15:02:32.345950Z  WARN hickory_resolver::recursor::handle: lookup error query=Query { name: Name("probes.secondary.test."), query_type: NS, query_class: IN } error=DNS error: no records found for Query { name: Name("probes.secondary.test."), query_type: NS, query_class: IN }
+2026-10-16T15:02:32.346049Z DEBUG hickory_resolver::name_server_pool: querying: a-20261016t150226z-5c8ea9.probes.secondary.test. NS
+2026-10-16T15:02:32.346069Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("a-20261016t150226z-5c8ea9.probes.secondary.test."), query_type: NS, query_class: IN }]
+2026-10-16T15:02:32.346079Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=a-20261016t150226z-5c8ea9.probes.secondary.test. IN NS
+2026-10-16T15:02:32.346112Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=179.002ms ip=172.31.98.57
+2026-10-16T15:02:32.346621Z  WARN hickory_resolver::recursor::handle: lookup error query=Query { name: Name("a-20261016t150226z-5c8ea9.probes.secondary.test."), query_type: NS, query_class: IN } error=DNS error: no records found for Query { name: Name("a-20261016t150226z-5c8ea9.probes.secondary.test."), query_type: NS, query_class: IN }
+2026-10-16T15:02:32.346689Z DEBUG hickory_resolver::recursor::handle: found zone for query zone=secondary.test. query=a-20261016t150226z-5c8ea9.probes.secondary.test. IN A
+2026-10-16T15:02:32.346709Z DEBUG hickory_resolver::name_server_pool: querying: a-20261016t150226z-5c8ea9.probes.secondary.test. A
+2026-10-16T15:02:32.346725Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("a-20261016t150226z-5c8ea9.probes.secondary.test."), query_type: A, query_class: IN }]
+2026-10-16T15:02:32.346735Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=a-20261016t150226z-5c8ea9.probes.secondary.test. IN A
+2026-10-16T15:02:32.346753Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=358.005ms ip=172.31.98.57
+2026-10-16T15:02:32.347279Z  INFO hickory_server::server: request:29734 src:tcp://172.31.98.1#55452 QUERY qflags:RD,AD response:NoError rr:1/0/1 rflags:RD,RA
+2026-10-16T15:02:32.347310Z  INFO hickory_server::server: query:a-20261016t150226z-5c8ea9.probes.secondary.test.:A:IN
+2026-10-16T15:02:32.358198Z DEBUG hickory_resolver::recursor::handle: already have cached name server pool for zone zone=Name("test.")
+2026-10-16T15:02:32.358271Z DEBUG hickory_resolver::name_server_pool: querying: plaintext.test. NS
+2026-10-16T15:02:32.358296Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("plaintext.test."), query_type: NS, query_class: IN }]
+2026-10-16T15:02:32.358309Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=plaintext.test. IN NS
+2026-10-16T15:02:32.358359Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=1.072ms ip=172.31.98.41
+2026-10-16T15:02:32.359405Z DEBUG hickory_resolver::recursor::handle: adding new name server to cache server=NameServerConfig { ip: 172.31.98.58, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: "ns.plaintext.test" }, bind_addr: None }] }
+2026-10-16T15:02:32.359479Z DEBUG hickory_resolver::recursor::handle: found nameservers for plaintext.test. zone=Name("plaintext.test.")
+2026-10-16T15:02:32.359577Z DEBUG hickory_resolver::name_server_pool: querying: probes.plaintext.test. NS
+2026-10-16T15:02:32.359600Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("probes.plaintext.test."), query_type: NS, query_class: IN }]
+2026-10-16T15:02:32.359620Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=probes.plaintext.test. IN NS
+2026-10-16T15:02:32.359684Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=37µs ip=172.31.98.58
+2026-10-16T15:02:32.359715Z DEBUG hickory_resolver::name_server: connecting config=NameServerConfig { ip: 172.31.98.58, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: "ns.plaintext.test" }, bind_addr: None }] }
+2026-10-16T15:02:32.360044Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.58 expected_name=ns.plaintext.test error=io error: Connection refused (os error 111)
+2026-10-16T15:02:32.360084Z DEBUG hickory_resolver::name_server: failed to establish connection to name server config=NameServerConfig { ip: 172.31.98.58, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: "ns.plaintext.test" }, bind_addr: None }] } protocol=Some(Tls) err=io error: Connection refused (os error 111)
+2026-10-16T15:02:32.360119Z  WARN hickory_resolver::recursor::handle: lookup error query=Query { name: Name("probes.plaintext.test."), query_type: NS, query_class: IN } error=no connections available
+2026-10-16T15:02:32.360171Z DEBUG hickory_resolver::name_server_pool: querying: a-20261016t150226z-5c8ea9.probes.plaintext.test. NS
+2026-10-16T15:02:32.360197Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("a-20261016t150226z-5c8ea9.probes.plaintext.test."), query_type: NS, query_class: IN }]
+2026-10-16T15:02:32.360220Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=a-20261016t150226z-5c8ea9.probes.plaintext.test. IN NS
+2026-10-16T15:02:32.360241Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=37µs ip=172.31.98.58
+2026-10-16T15:02:32.360249Z DEBUG hickory_resolver::name_server: connecting config=NameServerConfig { ip: 172.31.98.58, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: "ns.plaintext.test" }, bind_addr: None }] }
+2026-10-16T15:02:32.360442Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.58 expected_name=ns.plaintext.test error=io error: Connection refused (os error 111)
+2026-10-16T15:02:32.360472Z DEBUG hickory_resolver::name_server: failed to establish connection to name server config=NameServerConfig { ip: 172.31.98.58, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: "ns.plaintext.test" }, bind_addr: None }] } protocol=Some(Tls) err=io error: Connection refused (os error 111)
+2026-10-16T15:02:32.360504Z  WARN hickory_resolver::recursor::handle: lookup error query=Query { name: Name("a-20261016t150226z-5c8ea9.probes.plaintext.test."), query_type: NS, query_class: IN } error=no connections available
+2026-10-16T15:02:32.360528Z DEBUG hickory_resolver::recursor::handle: found zone for query zone=plaintext.test. query=a-20261016t150226z-5c8ea9.probes.plaintext.test. IN A
+2026-10-16T15:02:32.360561Z DEBUG hickory_resolver::name_server_pool: querying: a-20261016t150226z-5c8ea9.probes.plaintext.test. A
+2026-10-16T15:02:32.360578Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("a-20261016t150226z-5c8ea9.probes.plaintext.test."), query_type: A, query_class: IN }]
+2026-10-16T15:02:32.360590Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=a-20261016t150226z-5c8ea9.probes.plaintext.test. IN A
+2026-10-16T15:02:32.360617Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=37µs ip=172.31.98.58
+2026-10-16T15:02:32.360628Z DEBUG hickory_resolver::name_server: connecting config=NameServerConfig { ip: 172.31.98.58, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: "ns.plaintext.test" }, bind_addr: None }] }
+2026-10-16T15:02:32.360811Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.58 expected_name=ns.plaintext.test error=io error: Connection refused (os error 111)
+2026-10-16T15:02:32.360835Z DEBUG hickory_resolver::name_server: failed to establish connection to name server config=NameServerConfig { ip: 172.31.98.58, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: "ns.plaintext.test" }, bind_addr: None }] } protocol=Some(Tls) err=io error: Connection refused (os error 111)
+2026-10-16T15:02:32.360863Z  WARN hickory_resolver::recursor::handle: lookup error query=Query { name: Name("a-20261016t150226z-5c8ea9.probes.plaintext.test."), query_type: A, query_class: IN } error=no connections available
+2026-10-16T15:02:32.360940Z  INFO hickory_server::server: request:40465 src:tcp://172.31.98.1#55456 QUERY qflags:RD,AD response:ServFail rr:0/0/1 rflags:RD,RA
+2026-10-16T15:02:32.360960Z  INFO hickory_server::server: query:a-20261016t150226z-5c8ea9.probes.plaintext.test.:A:IN
+2026-10-16T15:02:32.375652Z DEBUG hickory_resolver::recursor::handle: already have cached name server pool for zone zone=Name("test.")
+2026-10-16T15:02:32.375724Z DEBUG hickory_resolver::recursor::handle: already have cached name server pool for zone zone=Name("valid.test.")
+2026-10-16T15:02:32.375755Z DEBUG hickory_resolver::name_server_pool: querying: missing-20261016t150226z-5c8ea9.valid.test. NS
+2026-10-16T15:02:32.375781Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("missing-20261016t150226z-5c8ea9.valid.test."), query_type: NS, query_class: IN }]
+2026-10-16T15:02:32.375795Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=missing-20261016t150226z-5c8ea9.valid.test. IN NS
+2026-10-16T15:02:32.375834Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=256.666ms ip=172.31.98.53
+2026-10-16T15:02:32.376586Z  WARN hickory_resolver::recursor::handle: lookup error query=Query { name: Name("missing-20261016t150226z-5c8ea9.valid.test."), query_type: NS, query_class: IN } error=DNS error: no records found for Query { name: Name("missing-20261016t150226z-5c8ea9.valid.test."), query_type: NS, query_class: IN }
+2026-10-16T15:02:32.376712Z  INFO hickory_server::server: request:5014 src:tcp://172.31.98.1#55468 QUERY qflags:RD,AD response:NXDomain rr:0/1/1 rflags:RD,RA
+2026-10-16T15:02:32.376734Z  INFO hickory_server::server: query:missing-20261016t150226z-5c8ea9.valid.test.:A:IN

@@ -1,0 +1,7 @@
+$ORIGIN plain.test.
+$TTL 30
+@ IN SOA ns.plaintext.test. hostmaster.test. ( 1 60 30 3600 30 )
+@ IN NS ns.plaintext.test.
+ns.plaintext.test. IN A 172.31.100.58
+probe IN A 192.0.2.20
+*.issuance IN A 172.31.100.20

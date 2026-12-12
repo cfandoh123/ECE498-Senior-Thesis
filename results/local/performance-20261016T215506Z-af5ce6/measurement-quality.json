@@ -1,0 +1,200 @@
+[
+  {
+    "mode": "authenticated",
+    "workload": "cached",
+    "repeat": 0,
+    "offered_rate": 200,
+    "achieved_rate": 200.07486856588298,
+    "send_lag_p95_ms": 1.2403954046021681,
+    "resolver_throttle_ms": 0.0,
+    "rate_at_least_95_percent": true,
+    "scheduling_p95_under_5ms": true
+  },
+  {
+    "mode": "opportunistic",
+    "workload": "cached",
+    "repeat": 0,
+    "offered_rate": 200,
+    "achieved_rate": 200.03899250054118,
+    "send_lag_p95_ms": 1.2447173430700786,
+    "resolver_throttle_ms": 0.0,
+    "rate_at_least_95_percent": true,
+    "scheduling_p95_under_5ms": true
+  },
+  {
+    "mode": "plaintext",
+    "workload": "cached",
+    "repeat": 0,
+    "offered_rate": 200,
+    "achieved_rate": 200.0589629279832,
+    "send_lag_p95_ms": 1.2584502925164998,
+    "resolver_throttle_ms": 0.0,
+    "rate_at_least_95_percent": true,
+    "scheduling_p95_under_5ms": true
+  },
+  {
+    "mode": "opportunistic",
+    "workload": "unique",
+    "repeat": 0,
+    "offered_rate": 200,
+    "achieved_rate": 200.0413599267794,
+    "send_lag_p95_ms": 1.203608598007122,
+    "resolver_throttle_ms": 0.0,
+    "rate_at_least_95_percent": true,
+    "scheduling_p95_under_5ms": true
+  },
+  {
+    "mode": "plaintext",
+    "workload": "unique",
+    "repeat": 0,
+    "offered_rate": 200,
+    "achieved_rate": 200.03550857838124,
+    "send_lag_p95_ms": 1.1969459395913873,
+    "resolver_throttle_ms": 0.0,
+    "rate_at_least_95_percent": true,
+    "scheduling_p95_under_5ms": true
+  },
+  {
+    "mode": "authenticated",
+    "workload": "unique",
+    "repeat": 0,
+    "offered_rate": 200,
+    "achieved_rate": 200.0499898419352,
+    "send_lag_p95_ms": 1.1825178473372944,
+    "resolver_throttle_ms": 0.0,
+    "rate_at_least_95_percent": true,
+    "scheduling_p95_under_5ms": true
+  },
+  {
+    "mode": "authenticated",
+    "workload": "cached",
+    "repeat": 1,
+    "offered_rate": 200,
+    "achieved_rate": 200.0605494257149,
+    "send_lag_p95_ms": 1.239824152435176,
+    "resolver_throttle_ms": 0.0,
+    "rate_at_least_95_percent": true,
+    "scheduling_p95_under_5ms": true
+  },
+  {
+    "mode": "opportunistic",
+    "workload": "cached",
+    "repeat": 1,
+    "offered_rate": 200,
+    "achieved_rate": 200.0842098164767,
+    "send_lag_p95_ms": 1.2496138020651415,
+    "resolver_throttle_ms": 0.0,
+    "rate_at_least_95_percent": true,
+    "scheduling_p95_under_5ms": true
+  },
+  {
+    "mode": "plaintext",
+    "workload": "cached",
+    "repeat": 1,
+    "offered_rate": 200,
+    "achieved_rate": 200.06741469092637,
+    "send_lag_p95_ms": 1.256220853247214,
+    "resolver_throttle_ms": 0.0,
+    "rate_at_least_95_percent": true,
+    "scheduling_p95_under_5ms": true
+  },
+  {
+    "mode": "plaintext",
+    "workload": "unique",
+    "repeat": 1,
+    "offered_rate": 200,
+    "achieved_rate": 200.06275458449713,
+    "send_lag_p95_ms": 1.2014893458399456,
+    "resolver_throttle_ms": 0.0,
+    "rate_at_least_95_percent": true,
+    "scheduling_p95_under_5ms": true
+  },
+  {
+    "mode": "authenticated",
+    "workload": "unique",
+    "repeat": 1,
+    "offered_rate": 200,
+    "achieved_rate": 200.05360008588787,
+    "send_lag_p95_ms": 1.18784789374331,
+    "resolver_throttle_ms": 0.0,
+    "rate_at_least_95_percent": true,
+    "scheduling_p95_under_5ms": true
+  },
+  {
+    "mode": "opportunistic",
+    "workload": "unique",
+    "repeat": 1,
+    "offered_rate": 200,
+    "achieved_rate": 200.0273495647016,
+    "send_lag_p95_ms": 1.1976217458141036,
+    "resolver_throttle_ms": 0.0,
+    "rate_at_least_95_percent": true,
+    "scheduling_p95_under_5ms": true
+  },
+  {
+    "mode": "opportunistic",
+    "workload": "cached",
+    "repeat": 2,
+    "offered_rate": 200,
+    "achieved_rate": 200.089972757319,
+    "send_lag_p95_ms": 1.2587219491251744,
+    "resolver_throttle_ms": 0.0,
+    "rate_at_least_95_percent": true,
+    "scheduling_p95_under_5ms": true
+  },
+  {
+    "mode": "authenticated",
+    "workload": "cached",
+    "repeat": 2,
+    "offered_rate": 200,
+    "achieved_rate": 200.06827957751975,
+    "send_lag_p95_ms": 1.2519034411525354,
+    "resolver_throttle_ms": 0.0,
+    "rate_at_least_95_percent": true,
+    "scheduling_p95_under_5ms": true
+  },
+  {
+    "mode": "plaintext",
+    "workload": "cached",
+    "repeat": 2,
+    "offered_rate": 200,
+    "achieved_rate": 200.05608134635514,
+    "send_lag_p95_ms": 1.2719589874905066,
+    "resolver_throttle_ms": 0.0,
+    "rate_at_least_95_percent": true,
+    "scheduling_p95_under_5ms": true
+  },
+  {
+    "mode": "plaintext",
+    "workload": "unique",
+    "repeat": 2,
+    "offered_rate": 200,
+    "achieved_rate": 200.04787523248157,
+    "send_lag_p95_ms": 1.1899445045855828,
+    "resolver_throttle_ms": 0.0,
+    "rate_at_least_95_percent": true,
+    "scheduling_p95_under_5ms": true
+  },
+  {
+    "mode": "opportunistic",
+    "workload": "unique",
+    "repeat": 2,
+    "offered_rate": 200,
+    "achieved_rate": 200.05012540956653,
+    "send_lag_p95_ms": 1.1948637540626805,
+    "resolver_throttle_ms": 0.0,
+    "rate_at_least_95_percent": true,
+    "scheduling_p95_under_5ms": true
+  },
+  {
+    "mode": "authenticated",
+    "workload": "unique",
+    "repeat": 2,
+    "offered_rate": 200,
+    "achieved_rate": 200.00538872012427,
+    "send_lag_p95_ms": 1.209890854806872,
+    "resolver_throttle_ms": 0.0,
+    "rate_at_least_95_percent": true,
+    "scheduling_p95_under_5ms": true
+  }
+]

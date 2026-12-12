@@ -1,0 +1,33 @@
+{
+  "mode": "authenticated",
+  "case": "authenticated-nxdomain",
+  "ip": "172.31.98.53",
+  "qname": "missing-20261016t155200z-0d53ff.valid.test",
+  "expected": "nxdomain",
+  "query": {
+    "command": [
+      "dig",
+      "-r",
+      "@127.0.0.1",
+      "-p",
+      "19540",
+      "missing-20261016t155200z-0d53ff.valid.test",
+      "A",
+      "+tcp",
+      "+time=5",
+      "+tries=1",
+      "+noall",
+      "+answer",
+      "+comments"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.0183,
+    "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 37541\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n",
+    "stderr": ""
+  },
+  "plaintext_packets": 0,
+  "dot_packets": 12,
+  "dns_status": "NXDOMAIN",
+  "tls_error_logs": [],
+  "passed": true
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "instance": "i-0341ebaee4f783a99",
+    "status": "Success",
+    "command": "963d0f36-11ce-430c-9a42-3105970f5673",
+    "output": "2026-12-04T15:49:33Z\n\n; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> @127.0.0.1 -p 5304 after.lab.test. A +time=8 +tries=1\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 21250\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; QUESTION SECTION:\n;after.lab.test.\t\t\tIN\tA\n\n;; Query time: 1 msec\n;; SERVER: 127.0.0.1#5304(127.0.0.1) (UDP)\n;; WHEN: Fri Dec 04 15:49:33 UTC 2026\n;; MSG SIZE  rcvd: 43\n\n2026-12-04T15:49:33.232658Z  WARN hickory_resolver::recursor::handle: lookup error query=Query { name: Name(\"test.\"), query_type: NS, query_class: IN } error=error with quic connection: timed out\n2026-12-04T15:49:33Z\nactive\n\n----------ERROR-------\nRunning as unit: ece498-dec4-capture.service; invocation ID: 634401a351a34686ba1da2833c3de47b\n",
+    "start": "2026-12-04T15:49:32.953000+00:00",
+    "end": "2026-12-04T15:49:33.273000+00:00"
+  }
+]

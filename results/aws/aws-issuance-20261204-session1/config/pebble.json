@@ -1,0 +1,30 @@
+{
+  "pebble": {
+    "listenAddress": "10.49.1.10:14000",
+    "managementListenAddress": "127.0.0.1:15000",
+    "certificate": "/certs/api.pem",
+    "privateKey": "/certs/api.key",
+    "httpPort": 80,
+    "tlsPort": 5001,
+    "ocspResponderURL": "",
+    "externalAccountBindingRequired": false,
+    "domainBlocklist": [
+      "blocked-domain.example"
+    ],
+    "retryAfter": {
+      "authz": 3,
+      "order": 5
+    },
+    "keyAlgorithm": "ecdsa",
+    "profiles": {
+      "default": {
+        "description": "The profile you know and love",
+        "validityPeriod": 7776000
+      },
+      "shortlived": {
+        "description": "A short-lived cert profile, without actual enforcement",
+        "validityPeriod": 518400
+      }
+    }
+  }
+}

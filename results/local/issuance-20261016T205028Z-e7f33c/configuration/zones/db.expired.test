@@ -1,0 +1,9 @@
+$ORIGIN expired.test.
+$TTL 30
+@ IN SOA ns.expired.test. hostmaster.expired.test. ( 1 60 30 3600 30 )
+@ IN NS ns.expired.test.
+ns.expired.test. IN A 172.31.99.56
+probe IN A 172.31.99.20
+*.probes IN A 172.31.99.20
+@ IN CAA 0 issue "fixture-ca.invalid"
+marker IN TXT "ece498-dot-fixture"

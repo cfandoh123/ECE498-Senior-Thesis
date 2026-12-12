@@ -1,0 +1,5 @@
+output/aws-doq-issuance-20261204-session1/leaf.pem: OK
+
+issuance.pcap 188 frames; {'10.49.1.40': 16, '10.49.1.41': 46, '10.49.1.53': 50} outbound UDP/853; 0 fallback packets
+control.pcap 3 frames; {'10.49.1.40': 2} outbound UDP/853; 0 fallback packets
+Isolated policy difference verified: root trust anchor only.

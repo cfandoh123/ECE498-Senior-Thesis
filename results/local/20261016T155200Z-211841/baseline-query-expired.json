@@ -1,0 +1,27 @@
+{
+  "case": "expired",
+  "qname": "b-20261016t155200z-211841.probes.expired.test",
+  "ip": "172.31.98.56",
+  "answer_received": true,
+  "query": {
+    "command": [
+      "dig",
+      "-r",
+      "@127.0.0.1",
+      "-p",
+      "19530",
+      "b-20261016t155200z-211841.probes.expired.test",
+      "A",
+      "+tcp",
+      "+time=3",
+      "+tries=1",
+      "+noall",
+      "+answer",
+      "+comments"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.03321,
+    "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 55373\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; ANSWER SECTION:\nb-20261016t155200z-211841.probes.expired.test. 30 IN A 192.0.2.20\n\n",
+    "stderr": ""
+  }
+}

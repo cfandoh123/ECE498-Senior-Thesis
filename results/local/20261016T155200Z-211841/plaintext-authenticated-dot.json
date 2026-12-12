@@ -1,0 +1,33 @@
+{
+  "case": "plaintext-authenticated-dot",
+  "passed": true,
+  "expected": "no_tls",
+  "tls_verification": {
+    "kind": "no_tls",
+    "message": "[Errno 104] Connection reset by peer"
+  },
+  "query": {
+    "command": [
+      "dig",
+      "-r",
+      "@127.0.0.1",
+      "-p",
+      "18536",
+      "probe.plaintext.test",
+      "A",
+      "+norecurse",
+      "+time=2",
+      "+tries=1",
+      "+noall",
+      "+answer",
+      "+comments",
+      "+tls",
+      "+tls-hostname=ns.plaintext.test",
+      "+tls-ca=/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/pki/ca/trusted-ca.pem"
+    ],
+    "returncode": 9,
+    "elapsed_seconds": 0.01404,
+    "stdout": ";; Connection to 127.0.0.1#18536(127.0.0.1) for probe.plaintext.test failed: connection reset.\n;; no servers could be reached\n",
+    "stderr": ""
+  }
+}

@@ -1,0 +1,10 @@
+$ORIGIN test.
+$TTL 300
+@ IN SOA ns.tld.test. hostmaster.test. (1 60 30 3600 300)
+@ IN NS ns.tld.test.
+ns.tld IN A 172.31.101.41
+valid IN NS ns.valid.test.
+multi IN NS ns.valid.test.
+multi IN NS ns.secondary.test.
+ns.valid IN A 172.31.101.53
+ns.secondary IN A 172.31.101.57

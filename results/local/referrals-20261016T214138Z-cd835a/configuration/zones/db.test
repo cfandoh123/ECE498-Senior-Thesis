@@ -1,0 +1,22 @@
+$ORIGIN test.
+$TTL 30
+@ IN SOA ns.tld.test. hostmaster.test. ( 1 60 30 3600 30 )
+@ IN NS ns.tld.test.
+ns.tld IN A 172.31.100.41
+valid IN NS ns.valid.test.
+ns.valid.test. IN A 172.31.100.53
+badname IN NS ns.wrong-name.test.
+ns.wrong-name.test. IN A 172.31.100.54
+untrusted IN NS ns.untrusted.test.
+ns.untrusted.test. IN A 172.31.100.55
+plain IN NS ns.plaintext.test.
+ns.plaintext.test. IN A 172.31.100.58
+provider IN NS ns.secondary.test.
+ns.secondary.test. IN A 172.31.100.57
+badprovider IN NS ns.bad-provider.test.
+ns.bad-provider.test. IN A 172.31.100.61
+glueless IN NS ns.glueless.provider.test.
+badglue IN NS ns.glueless.badprovider.test.
+wrongip IN NS ns.valid.test.
+wrongns IN NS attacker.test.
+attacker IN A 172.31.100.53

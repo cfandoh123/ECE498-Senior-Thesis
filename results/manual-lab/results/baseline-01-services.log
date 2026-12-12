@@ -1,0 +1,166 @@
+recursive-resolver-1  | 2026-10-30T15:56:11.923962Z  INFO hickory_dns: Hickory DNS 0.27.0-alpha.1 stopping
+recursive-resolver-1  | 2026-10-30T15:56:12.757166Z  INFO hickory_dns: Hickory DNS 0.27.0-alpha.1 starting...
+recursive-resolver-1  | 2026-10-30T15:56:12.759336Z  INFO hickory_dns: loading configuration from: "/etc/hickory/hickory.toml"
+recursive-resolver-1  | 2026-10-30T15:56:12.773781Z  INFO hickory_server::store::recursor: loading recursor config: .
+recursive-resolver-1  | 2026-10-30T15:56:12.785073Z DEBUG hickory_resolver::recursor::handle: Using cache sizes 1024/4096
+recursive-resolver-1  | 2026-10-30T15:56:12.788697Z  INFO hickory_dns::config: zone successfully loaded: .
+recursive-resolver-1  | 2026-10-30T15:56:12.789523Z  INFO hickory_dns: binding 1 UDP socket(s) to 0.0.0.0:5300
+recursive-resolver-1  | 2026-10-30T15:56:12.791576Z  INFO hickory_dns: listening for UDP on 0.0.0.0:5300
+recursive-resolver-1  | 2026-10-30T15:56:12.791708Z  INFO hickory_dns: binding TCP to 0.0.0.0
+recursive-resolver-1  | 2026-10-30T15:56:12.792088Z  INFO hickory_dns: listening for TCP on 0.0.0.0:5300
+recursive-resolver-1  | 2026-10-30T15:56:12.792346Z  INFO hickory_dns: TLS certificates are not provided
+recursive-resolver-1  | 2026-10-30T15:56:12.792434Z  INFO hickory_dns: TLS related protocols (TLS, HTTPS and QUIC) are disabled
+recursive-resolver-1  | 2026-10-30T15:56:12.792457Z  INFO hickory_dns: TLS protocol is disabled
+recursive-resolver-1  | 2026-10-30T15:56:12.792468Z  INFO hickory_dns: QUIC protocol is disabled
+recursive-resolver-1  | 2026-10-30T15:56:12.793229Z  INFO hickory_dns: 
+recursive-resolver-1  | 2026-10-30T15:56:12.793518Z  INFO hickory_dns:  Hickory DNS
+recursive-resolver-1  | 2026-10-30T15:56:12.793610Z  INFO hickory_dns: 
+recursive-resolver-1  | 2026-10-30T15:56:12.793623Z  INFO hickory_dns: server starting up, awaiting connections...
+recursive-resolver-1  | 2026-10-30T15:57:23.106131Z DEBUG hickory_resolver::name_server_pool: querying: test. NS
+recursive-resolver-1  | 2026-10-30T15:57:23.106134Z DEBUG hickory_resolver::name_server_pool: querying: test. NS
+recursive-resolver-1  | 2026-10-30T15:57:23.106783Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("test."), query_type: NS, query_class: IN }]
+recursive-resolver-1  | 2026-10-30T15:57:23.106783Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("test."), query_type: NS, query_class: IN }]
+recursive-resolver-1  | 2026-10-30T15:57:23.106925Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=test. IN NS
+recursive-resolver-1  | 2026-10-30T15:57:23.107795Z DEBUG hickory_resolver::name_server_pool: query currently in progress - returning shared lookup query=test. IN NS
+recursive-resolver-1  | 2026-10-30T15:57:23.108251Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=8µs ip=172.31.110.40
+recursive-resolver-1  | 2026-10-30T15:57:23.108436Z DEBUG hickory_resolver::name_server_pool: querying: test. NS
+recursive-resolver-1  | 2026-10-30T15:57:23.108567Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("test."), query_type: NS, query_class: IN }]
+recursive-resolver-1  | 2026-10-30T15:57:23.108693Z DEBUG hickory_resolver::name_server_pool: query currently in progress - returning shared lookup query=test. IN NS
+recursive-resolver-1  | 2026-10-30T15:57:23.109151Z DEBUG hickory_resolver::name_server: connecting config=NameServerConfig { ip: 172.31.110.40, trust_negative_responses: true, connections: [ConnectionConfig { port: 53, protocol: Udp, bind_addr: None }, ConnectionConfig { port: 53, protocol: Tcp, bind_addr: None }] }
+recursive-resolver-1  | 2026-10-30T15:57:23.118592Z DEBUG hickory_resolver::recursor::handle: found nameservers for test. zone=Name("test.")
+recursive-resolver-1  | 2026-10-30T15:57:23.118616Z DEBUG hickory_resolver::recursor::handle: found nameservers for test. zone=Name("test.")
+recursive-resolver-1  | 2026-10-30T15:57:23.118853Z DEBUG hickory_resolver::name_server_pool: querying: lab.test. NS
+recursive-resolver-1  | 2026-10-30T15:57:23.118865Z DEBUG hickory_resolver::name_server_pool: querying: lab.test. NS
+recursive-resolver-1  | 2026-10-30T15:57:23.118908Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("lab.test."), query_type: NS, query_class: IN }]
+recursive-resolver-1  | 2026-10-30T15:57:23.118939Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=lab.test. IN NS
+recursive-resolver-1  | 2026-10-30T15:57:23.118932Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("lab.test."), query_type: NS, query_class: IN }]
+recursive-resolver-1  | 2026-10-30T15:57:23.118966Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=lab.test. IN NS
+recursive-resolver-1  | 2026-10-30T15:57:23.119012Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=7µs ip=172.31.110.41
+recursive-resolver-1  | 2026-10-30T15:57:23.119076Z DEBUG hickory_resolver::name_server: connecting config=NameServerConfig { ip: 172.31.110.41, trust_negative_responses: true, connections: [ConnectionConfig { port: 53, protocol: Udp, bind_addr: None }, ConnectionConfig { port: 53, protocol: Tcp, bind_addr: None }] }
+recursive-resolver-1  | 2026-10-30T15:57:23.119082Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=7µs ip=172.31.110.41
+recursive-resolver-1  | 2026-10-30T15:57:23.119142Z DEBUG hickory_resolver::name_server: connecting config=NameServerConfig { ip: 172.31.110.41, trust_negative_responses: true, connections: [ConnectionConfig { port: 53, protocol: Udp, bind_addr: None }, ConnectionConfig { port: 53, protocol: Tcp, bind_addr: None }] }
+recursive-resolver-1  | 2026-10-30T15:57:23.119526Z DEBUG hickory_resolver::recursor::handle: found nameservers for test. zone=Name("test.")
+recursive-resolver-1  | 2026-10-30T15:57:23.119639Z DEBUG hickory_resolver::name_server_pool: querying: lab.test. NS
+recursive-resolver-1  | 2026-10-30T15:57:23.119680Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("lab.test."), query_type: NS, query_class: IN }]
+recursive-resolver-1  | 2026-10-30T15:57:23.119699Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=lab.test. IN NS
+recursive-resolver-1  | 2026-10-30T15:57:23.119738Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=7µs ip=172.31.110.41
+recursive-resolver-1  | 2026-10-30T15:57:23.123631Z DEBUG hickory_resolver::recursor::handle: found nameservers for lab.test. zone=Name("lab.test.")
+recursive-resolver-1  | 2026-10-30T15:57:23.123957Z DEBUG hickory_resolver::name_server_pool: querying: www.lab.test. NS
+recursive-resolver-1  | 2026-10-30T15:57:23.124168Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("www.lab.test."), query_type: NS, query_class: IN }]
+recursive-resolver-1  | 2026-10-30T15:57:23.124218Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=www.lab.test. IN NS
+recursive-resolver-1  | 2026-10-30T15:57:23.124317Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=24µs ip=172.31.110.53
+recursive-resolver-1  | 2026-10-30T15:57:23.124388Z DEBUG hickory_resolver::name_server: connecting config=NameServerConfig { ip: 172.31.110.53, trust_negative_responses: true, connections: [ConnectionConfig { port: 53, protocol: Udp, bind_addr: None }, ConnectionConfig { port: 53, protocol: Tcp, bind_addr: None }] }
+recursive-resolver-1  | 2026-10-30T15:57:23.125204Z DEBUG hickory_resolver::recursor::handle: found nameservers for lab.test. zone=Name("lab.test.")
+recursive-resolver-1  | 2026-10-30T15:57:23.125224Z DEBUG hickory_resolver::recursor::handle: found nameservers for lab.test. zone=Name("lab.test.")
+recursive-resolver-1  | 2026-10-30T15:57:23.125350Z DEBUG hickory_resolver::name_server_pool: querying: www.lab.test. NS
+recursive-resolver-1  | 2026-10-30T15:57:23.125374Z DEBUG hickory_resolver::name_server_pool: querying: www.lab.test. NS
+recursive-resolver-1  | 2026-10-30T15:57:23.125385Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("www.lab.test."), query_type: NS, query_class: IN }]
+recursive-resolver-1  | 2026-10-30T15:57:23.125405Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=www.lab.test. IN NS
+recursive-resolver-1  | 2026-10-30T15:57:23.125419Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("www.lab.test."), query_type: NS, query_class: IN }]
+recursive-resolver-1  | 2026-10-30T15:57:23.125445Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=24µs ip=172.31.110.53
+recursive-resolver-1  | 2026-10-30T15:57:23.125449Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=www.lab.test. IN NS
+recursive-resolver-1  | 2026-10-30T15:57:23.125516Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=24µs ip=172.31.110.53
+recursive-resolver-1  | 2026-10-30T15:57:23.129906Z  WARN hickory_resolver::recursor::handle: lookup error query=Query { name: Name("www.lab.test."), query_type: NS, query_class: IN } error=DNS error: no records found for Query { name: Name("www.lab.test."), query_type: NS, query_class: IN }
+recursive-resolver-1  | 2026-10-30T15:57:23.130427Z DEBUG hickory_resolver::recursor::handle: found zone for query zone=lab.test. query=www.lab.test. IN AAAA
+recursive-resolver-1  | 2026-10-30T15:57:23.130697Z DEBUG hickory_resolver::name_server_pool: querying: www.lab.test. AAAA
+recursive-resolver-1  | 2026-10-30T15:57:23.130867Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("www.lab.test."), query_type: AAAA, query_class: IN }]
+recursive-resolver-1  | 2026-10-30T15:57:23.130937Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=www.lab.test. IN AAAA
+recursive-resolver-1  | 2026-10-30T15:57:23.131053Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=179.002ms ip=172.31.110.53
+recursive-resolver-1  | 2026-10-30T15:57:23.131847Z  WARN hickory_resolver::recursor::handle: lookup error query=Query { name: Name("www.lab.test."), query_type: NS, query_class: IN } error=DNS error: no records found for Query { name: Name("www.lab.test."), query_type: NS, query_class: IN }
+recursive-resolver-1  | 2026-10-30T15:57:23.132082Z  WARN hickory_resolver::recursor::handle: lookup error query=Query { name: Name("www.lab.test."), query_type: NS, query_class: IN } error=DNS error: no records found for Query { name: Name("www.lab.test."), query_type: NS, query_class: IN }
+recursive-resolver-1  | 2026-10-30T15:57:23.132234Z DEBUG hickory_resolver::recursor::handle: found zone for query zone=lab.test. query=www.lab.test. IN AAAA
+recursive-resolver-1  | 2026-10-30T15:57:23.132244Z DEBUG hickory_resolver::recursor::handle: found zone for query zone=lab.test. query=www.lab.test. IN AAAA
+recursive-resolver-1  | 2026-10-30T15:57:23.132367Z DEBUG hickory_resolver::name_server_pool: querying: www.lab.test. AAAA
+recursive-resolver-1  | 2026-10-30T15:57:23.132533Z DEBUG hickory_resolver::name_server_pool: querying: www.lab.test. AAAA
+recursive-resolver-1  | 2026-10-30T15:57:23.132606Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("www.lab.test."), query_type: AAAA, query_class: IN }]
+recursive-resolver-1  | 2026-10-30T15:57:23.132649Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=www.lab.test. IN AAAA
+recursive-resolver-1  | 2026-10-30T15:57:23.132645Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("www.lab.test."), query_type: AAAA, query_class: IN }]
+recursive-resolver-1  | 2026-10-30T15:57:23.132715Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=537.008ms ip=172.31.110.53
+recursive-resolver-1  | 2026-10-30T15:57:23.132748Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=www.lab.test. IN AAAA
+recursive-resolver-1  | 2026-10-30T15:57:23.132838Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=537.008ms ip=172.31.110.53
+recursive-resolver-1  | 2026-10-30T15:57:23.135202Z  WARN hickory_resolver::recursor::handle: lookup error query=Query { name: Name("www.lab.test."), query_type: AAAA, query_class: IN } error=DNS error: no records found for Query { name: Name("www.lab.test."), query_type: AAAA, query_class: IN }
+recursive-resolver-1  | 2026-10-30T15:57:23.136548Z  INFO hickory_server::server: request:12303 src:tcp://172.31.110.10#59632 QUERY qflags:RD response:NoError rr:0/1/0 rflags:RD,RA
+recursive-resolver-1  | 2026-10-30T15:57:23.136691Z  INFO hickory_server::server: query:www.lab.test.:AAAA:IN
+recursive-resolver-1  | 2026-10-30T15:57:23.138138Z  WARN hickory_resolver::recursor::handle: lookup error query=Query { name: Name("www.lab.test."), query_type: AAAA, query_class: IN } error=DNS error: no records found for Query { name: Name("www.lab.test."), query_type: AAAA, query_class: IN }
+recursive-resolver-1  | 2026-10-30T15:57:23.138137Z  WARN hickory_resolver::recursor::handle: lookup error query=Query { name: Name("www.lab.test."), query_type: AAAA, query_class: IN } error=DNS error: no records found for Query { name: Name("www.lab.test."), query_type: AAAA, query_class: IN }
+recursive-resolver-1  | 2026-10-30T15:57:23.138587Z  INFO hickory_server::server: request:9570 src:tcp://172.31.110.10#59634 QUERY qflags:RD response:NoError rr:0/1/0 rflags:RD,RA
+recursive-resolver-1  | 2026-10-30T15:57:23.138586Z  INFO hickory_server::server: request:7237 src:tcp://172.31.110.10#59636 QUERY qflags:RD response:NoError rr:0/1/0 rflags:RD,RA
+recursive-resolver-1  | 2026-10-30T15:57:23.138730Z  INFO hickory_server::server: query:www.lab.test.:AAAA:IN
+recursive-resolver-1  | 2026-10-30T15:57:23.138775Z  INFO hickory_server::server: query:www.lab.test.:AAAA:IN
+recursive-resolver-1  | 2026-10-30T15:57:23.140408Z DEBUG hickory_resolver::recursor::handle: already have cached name server pool for zone zone=Name("test.")
+recursive-resolver-1  | 2026-10-30T15:57:23.140519Z DEBUG hickory_resolver::recursor::handle: already have cached name server pool for zone zone=Name("lab.test.")
+recursive-resolver-1  | 2026-10-30T15:57:23.140592Z DEBUG hickory_resolver::recursor::handle: already have cached name server pool for zone zone=Name("test.")
+recursive-resolver-1  | 2026-10-30T15:57:23.140637Z DEBUG hickory_resolver::recursor::handle: already have cached name server pool for zone zone=Name("lab.test.")
+recursive-resolver-1  | 2026-10-30T15:57:23.140629Z DEBUG hickory_resolver::recursor::handle: found zone for query zone=lab.test. query=www.lab.test. IN A
+recursive-resolver-1  | 2026-10-30T15:57:23.140661Z DEBUG hickory_resolver::name_server_pool: querying: www.lab.test. A
+recursive-resolver-1  | 2026-10-30T15:57:23.140704Z DEBUG hickory_resolver::recursor::handle: found zone for query zone=lab.test. query=www.lab.test. IN A
+recursive-resolver-1  | 2026-10-30T15:57:23.140812Z DEBUG hickory_resolver::name_server_pool: querying: www.lab.test. A
+recursive-resolver-1  | 2026-10-30T15:57:23.140709Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("www.lab.test."), query_type: A, query_class: IN }]
+recursive-resolver-1  | 2026-10-30T15:57:23.140857Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("www.lab.test."), query_type: A, query_class: IN }]
+recursive-resolver-1  | 2026-10-30T15:57:23.141073Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=www.lab.test. IN A
+recursive-resolver-1  | 2026-10-30T15:57:23.141209Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=1.074016s ip=172.31.110.53
+recursive-resolver-1  | 2026-10-30T15:57:23.141245Z DEBUG hickory_resolver::name_server_pool: query currently in progress - returning shared lookup query=www.lab.test. IN A
+recursive-resolver-1  | 2026-10-30T15:57:23.141844Z DEBUG hickory_resolver::recursor::handle: already have cached name server pool for zone zone=Name("test.")
+recursive-resolver-1  | 2026-10-30T15:57:23.141934Z DEBUG hickory_resolver::recursor::handle: already have cached name server pool for zone zone=Name("lab.test.")
+recursive-resolver-1  | 2026-10-30T15:57:23.142018Z DEBUG hickory_resolver::recursor::handle: found zone for query zone=lab.test. query=www.lab.test. IN A
+recursive-resolver-1  | 2026-10-30T15:57:23.142044Z DEBUG hickory_resolver::name_server_pool: querying: www.lab.test. A
+recursive-resolver-1  | 2026-10-30T15:57:23.142073Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("www.lab.test."), query_type: A, query_class: IN }]
+recursive-resolver-1  | 2026-10-30T15:57:23.142138Z DEBUG hickory_resolver::name_server_pool: query currently in progress - returning shared lookup query=www.lab.test. IN A
+recursive-resolver-1  | 2026-10-30T15:57:23.143456Z  INFO hickory_server::server: request:17185 src:tcp://172.31.110.10#59672 QUERY qflags:RD response:NoError rr:1/0/0 rflags:RD,RA
+recursive-resolver-1  | 2026-10-30T15:57:23.143561Z  INFO hickory_server::server: query:www.lab.test.:A:IN
+recursive-resolver-1  | 2026-10-30T15:57:23.143456Z  INFO hickory_server::server: request:61515 src:tcp://172.31.110.10#59666 QUERY qflags:RD response:NoError rr:1/0/0 rflags:RD,RA
+recursive-resolver-1  | 2026-10-30T15:57:23.143607Z  INFO hickory_server::server: query:www.lab.test.:A:IN
+recursive-resolver-1  | 2026-10-30T15:57:23.144073Z  INFO hickory_server::server: request:56930 src:tcp://172.31.110.10#59668 QUERY qflags:RD response:NoError rr:1/0/0 rflags:RD,RA
+recursive-resolver-1  | 2026-10-30T15:57:23.144116Z  INFO hickory_server::server: query:www.lab.test.:A:IN
+web-server-1          | 2026-10-30T15:57:23+00:00 host=www.lab.test status=200 "GET /.well-known/acme-challenge/97utBnIuei3ZUUabXpJAXKPW2H0QhMOHm0PK5qmps0I HTTP/1.1"
+web-server-1          | 2026-10-30T15:57:23+00:00 host=www.lab.test status=200 "GET /.well-known/acme-challenge/97utBnIuei3ZUUabXpJAXKPW2H0QhMOHm0PK5qmps0I HTTP/1.1"
+web-server-1          | 2026-10-30T15:57:23+00:00 host=www.lab.test status=200 "GET /.well-known/acme-challenge/97utBnIuei3ZUUabXpJAXKPW2H0QhMOHm0PK5qmps0I HTTP/1.1"
+pebble-1              | Pebble 2026/10/30 15:56:20 Starting Pebble ACME server
+pebble-1              | Pebble 2026/10/30 15:56:20 Generated new root issuer CN=Pebble Root CA 2e1542 with serial 52dd820868c3c907 and SKI 192d332cf092b825725bb573679353a665740c4a
+pebble-1              | Pebble 2026/10/30 15:56:20 Generated new intermediate issuer CN=Pebble Intermediate CA 20354f with serial 5440361966c781c0 and SKI f5dcb636691786f5dd9a767c4756cac2d5513098
+pebble-1              | Pebble 2026/10/30 15:56:20 Generated issuance chain: Pebble Root CA 2e1542 -> Pebble Intermediate CA 20354f
+pebble-1              | Pebble 2026/10/30 15:56:20 Loaded profile "shortlived" with certificate validity period of 518400 seconds (promote CN=false)
+pebble-1              | Pebble 2026/10/30 15:56:20 Loaded profile "default" with certificate validity period of 7776000 seconds (promote CN=false)
+pebble-1              | Pebble 2026/10/30 15:56:20 Using custom DNS resolver for ACME challenges: 172.31.110.30:5300
+pebble-1              | Pebble 2026/10/30 15:56:20 Disabling random VA sleeps
+pebble-1              | Pebble 2026/10/30 15:56:20 No CAA identities configured, using default [pebble.letsencrypt.org]
+pebble-1              | Pebble 2026/10/30 15:56:20 Configured to reject 0% of good nonces
+pebble-1              | Pebble 2026/10/30 15:56:20 Configured to attempt authz reuse for each identifier 0% of the time
+pebble-1              | Pebble 2026/10/30 15:56:20 Configured to show 3 orders per page
+pebble-1              | Pebble 2026/10/30 15:56:20 Management interface listening on: 0.0.0.0:15000
+pebble-1              | Pebble 2026/10/30 15:56:20 Root CA certificate available at: https://0.0.0.0:15000/roots/0
+pebble-1              | Pebble 2026/10/30 15:56:20 Listening on: 0.0.0.0:14000
+pebble-1              | Pebble 2026/10/30 15:56:20 ACME directory available at: https://0.0.0.0:14000/dir
+pebble-1              | Pebble 2026/10/30 15:57:23 GET /dir -> calling handler()
+pebble-1              | Pebble 2026/10/30 15:57:23 HEAD /nonce-plz -> calling handler()
+pebble-1              | Pebble 2026/10/30 15:57:23 POST /sign-me-up -> calling handler()
+pebble-1              | Pebble 2026/10/30 15:57:23 There are now 1 accounts in memory
+pebble-1              | Pebble 2026/10/30 15:57:23 POST /order-plz -> calling handler()
+pebble-1              | Pebble 2026/10/30 15:57:23 There are now 1 authorizations in the db
+pebble-1              | Pebble 2026/10/30 15:57:23 Added order "NDhtpRP8_Ie_Cv-vy7nieS-ldPm57-o2sakV34FAzhs" to the db
+pebble-1              | Pebble 2026/10/30 15:57:23 There are now 1 orders in the db
+pebble-1              | Pebble 2026/10/30 15:57:23 POST /authZ/ -> calling handler()
+pebble-1              | Pebble 2026/10/30 15:57:23 POST /chalZ/ -> calling handler()
+pebble-1              | Pebble 2026/10/30 15:57:23 Pulled a task from the Tasks queue: &va.vaTask{Identifier:acme.Identifier{Type:"dns", Value:"www.lab.test"}, Challenge:(*core.Challenge)(0xc00012fad0), Account:(*core.Account)(0xc00011db00), AccountURL:"https://pebble:14000/my-account/4af94a3fe166befe", Wildcard:false}
+pebble-1              | Pebble 2026/10/30 15:57:23 Starting 3 validations.
+pebble-1              | Pebble 2026/10/30 15:57:23 Attempting to validate w/ HTTP: http://www.lab.test:80/.well-known/acme-challenge/97utBnIuei3ZUUabXpJAXKPW2H0QhMOHm0PK5qmps0I
+pebble-1              | Pebble 2026/10/30 15:57:23 Attempting to validate w/ HTTP: http://www.lab.test:80/.well-known/acme-challenge/97utBnIuei3ZUUabXpJAXKPW2H0QhMOHm0PK5qmps0I
+pebble-1              | Pebble 2026/10/30 15:57:23 Attempting to validate w/ HTTP: http://www.lab.test:80/.well-known/acme-challenge/97utBnIuei3ZUUabXpJAXKPW2H0QhMOHm0PK5qmps0I
+pebble-1              | Pebble 2026/10/30 15:57:23 authz UoVXEMWm2PIVuXy3igQB3TULoWIFbfKRs_EJb1kV1Zo set VALID by completed challenge ukIwtiCKOT3rWEIs5X47FxlipE_OO5emDCyivZIoiIg
+pebble-1              | Pebble 2026/10/30 15:57:24 POST /authZ/ -> calling handler()
+pebble-1              | Pebble 2026/10/30 15:57:24 POST /finalize-order/ -> calling handler()
+pebble-1              | Pebble 2026/10/30 15:57:24 Order NDhtpRP8_Ie_Cv-vy7nieS-ldPm57-o2sakV34FAzhs is fully authorized. Processing finalization
+pebble-1              | Pebble 2026/10/30 15:57:24 Issued certificate serial 6316433d73a30a3f for order NDhtpRP8_Ie_Cv-vy7nieS-ldPm57-o2sakV34FAzhs
+pebble-1              | Pebble 2026/10/30 15:57:25 POST /my-order/ -> calling handler()
+pebble-1              | Pebble 2026/10/30 15:57:25 POST /certZ/ -> calling handler()
+root-dns-1            | [INFO] 172.31.110.30:32466 - 10479 "NS IN test. udp 33 false 1232" NOERROR qr 70 0.000985207s
+authoritative-dns-1   | [INFO] 172.31.110.30:43386 - 59514 "NS IN www.lab.test. udp 41 false 1232" NOERROR qr,aa 104 0.000435647s
+authoritative-dns-1   | [INFO] 172.31.110.30:20100 - 42957 "NS IN www.lab.test. udp 41 false 1232" NOERROR qr,aa 104 0.000879227s
+authoritative-dns-1   | [INFO] 172.31.110.30:1816 - 53489 "NS IN www.lab.test. udp 41 false 1232" NOERROR qr,aa 104 0.001020992s
+authoritative-dns-1   | [INFO] 172.31.110.30:9134 - 1520 "AAAA IN www.lab.test. udp 41 false 1232" NOERROR qr,aa 104 0.000377756s
+authoritative-dns-1   | [INFO] 172.31.110.30:3668 - 48332 "AAAA IN www.lab.test. udp 41 false 1232" NOERROR qr,aa 104 0.000185687s
+authoritative-dns-1   | [INFO] 172.31.110.30:24030 - 30486 "AAAA IN www.lab.test. udp 41 false 1232" NOERROR qr,aa 104 0.000370263s
+authoritative-dns-1   | [INFO] 172.31.110.30:14762 - 58773 "A IN www.lab.test. udp 41 false 1232" NOERROR qr,aa 91 0.000224255s
+parent-dns-1          | [INFO] 172.31.110.30:31802 - 19847 "NS IN lab.test. udp 37 false 1232" NOERROR qr 86 0.000482367s
+parent-dns-1          | [INFO] 172.31.110.30:63921 - 17270 "NS IN lab.test. udp 37 false 1232" NOERROR qr 86 0.000527447s
+parent-dns-1          | [INFO] 172.31.110.30:10015 - 43730 "NS IN lab.test. udp 37 false 1232" NOERROR qr 86 0.00098758s

@@ -1,0 +1,9 @@
+$ORIGIN valid.test.
+$TTL 30
+@ IN SOA ns.valid.test. hostmaster.test. ( 1 60 30 3600 30 )
+@ IN NS ns.valid.test.
+ns.valid.test. IN A 172.31.100.53
+probe IN A 192.0.2.20
+alias IN CNAME probe.glueless.test.
+escape IN CNAME probe.plain.test.
+*.issuance IN A 172.31.100.20

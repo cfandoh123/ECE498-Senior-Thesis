@@ -1,0 +1,2 @@
+# Store every file byte-for-byte, so the SHA-256 lists in the evidence folders keep verifying
+* -text

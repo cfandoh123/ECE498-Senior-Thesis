@@ -1,0 +1,18 @@
+[
+  {
+    "instance": "i-0e71afe66b16976c6",
+    "status": "Success",
+    "command": "851c924d-bc70-417d-a3a1-9cce063cf1ca",
+    "output": "/opt/ece498-issuance/failover-dns:/etc/coredns /opt/ece498-issuance/tls/server.pem:/certs/server.pem /opt/ece498-issuance/tls/server.key:/certs/server-key.pem \nece498-doq-auth\nece498-failover-dns\nquic: server closed\nmaxprocs: Leaving GOMAXPROCS=2: CPU quota undefined\nquic://lab.test.:853 on 10.49.1.53\nCoreDNS-1.12.0\nlinux/amd64, go1.23.3, 51e11f1\n3040d79e7b5cbf85d6b6803087a62b374f9babf516473c0170860507a1720b2d  failover-dns/lab.test.zone\n\n----------ERROR-------\nRunning timer as unit: ece498-dec4-restore.timer\nWill run service as unit: ece498-dec4-restore.service\n",
+    "start": "2026-12-04T15:48:17.120000+00:00",
+    "end": "2026-12-04T15:48:18.437000+00:00"
+  },
+  {
+    "instance": "i-01852aef7c5448f52",
+    "status": "Success",
+    "command": "851c924d-bc70-417d-a3a1-9cce063cf1ca",
+    "output": "/opt/ece498-issuance/failover-dns:/etc/coredns /opt/ece498-issuance/tls/server.pem:/certs/server.pem /opt/ece498-issuance/tls/server.key:/certs/server-key.pem \nece498-doq-auth\nece498-failover-dns\nquic: server closed\nmaxprocs: Leaving GOMAXPROCS=2: CPU quota undefined\nquic://test.:853 on 10.49.1.41\nCoreDNS-1.12.0\nlinux/amd64, go1.23.3, 51e11f1\n5b3416ee167fd6202085b73e7cf7b18453de22d710b5739f5082237eb9eeaea0  failover-dns/test.zone\n\n----------ERROR-------\nRunning timer as unit: ece498-dec4-restore.timer\nWill run service as unit: ece498-dec4-restore.service\n",
+    "start": "2026-12-04T15:48:17.113000+00:00",
+    "end": "2026-12-04T15:48:18.467000+00:00"
+  }
+]

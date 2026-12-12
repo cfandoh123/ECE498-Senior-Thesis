@@ -1,0 +1,68 @@
+2026-10-16T20:59:32.043186Z  INFO hickory_dns: Hickory DNS 0.27.0-alpha.1 starting...
+2026-10-16T20:59:32.043576Z  INFO hickory_dns: loading configuration from: "/etc/hickory/hickory.toml"
+2026-10-16T20:59:32.043974Z  INFO hickory_server::store::recursor: loading recursor config: .
+2026-10-16T20:59:32.044800Z  INFO hickory_resolver::recursor: loaded authoritative encryption policy path=/etc/hickory/servers.json server_count=6
+2026-10-16T20:59:32.044984Z DEBUG hickory_resolver::recursor::handle: Using cache sizes 1024/4096
+2026-10-16T20:59:32.045249Z  INFO hickory_dns::config: zone successfully loaded: .
+2026-10-16T20:59:32.045291Z  INFO hickory_dns: binding 1 UDP socket(s) to 0.0.0.0:5300
+2026-10-16T20:59:32.045396Z  INFO hickory_dns: listening for UDP on 0.0.0.0:5300
+2026-10-16T20:59:32.045419Z  INFO hickory_dns: binding TCP to 0.0.0.0
+2026-10-16T20:59:32.045479Z  INFO hickory_dns: listening for TCP on 0.0.0.0:5300
+2026-10-16T20:59:32.045520Z  INFO hickory_dns: TLS certificates are not provided
+2026-10-16T20:59:32.045525Z  INFO hickory_dns: TLS related protocols (TLS, HTTPS and QUIC) are disabled
+2026-10-16T20:59:32.045528Z  INFO hickory_dns: TLS protocol is disabled
+2026-10-16T20:59:32.045538Z  INFO hickory_dns: 
+2026-10-16T20:59:32.045553Z  INFO hickory_dns:  Hickory DNS
+2026-10-16T20:59:32.045559Z  INFO hickory_dns: 
+2026-10-16T20:59:32.045561Z  INFO hickory_dns: server starting up, awaiting connections...
+2026-10-16T20:59:34.325227Z DEBUG hickory_resolver::recursor::handle: found zone for query zone=valid.test. query=strict-recovered-20261016t205028z-e7f33c.probes.valid.test. IN AAAA
+2026-10-16T20:59:34.325286Z DEBUG hickory_resolver::recursor::handle: found zone for query zone=valid.test. query=strict-recovered-20261016t205028z-e7f33c.probes.valid.test. IN AAAA
+2026-10-16T20:59:34.325324Z DEBUG hickory_resolver::name_server_pool: querying: strict-recovered-20261016t205028z-e7f33c.probes.valid.test. AAAA
+2026-10-16T20:59:34.325347Z DEBUG hickory_resolver::name_server_pool: querying: strict-recovered-20261016t205028z-e7f33c.probes.valid.test. AAAA
+2026-10-16T20:59:34.325359Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("strict-recovered-20261016t205028z-e7f33c.probes.valid.test."), query_type: AAAA, query_class: IN }]
+2026-10-16T20:59:34.325384Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=strict-recovered-20261016t205028z-e7f33c.probes.valid.test. IN AAAA
+2026-10-16T20:59:34.325387Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("strict-recovered-20261016t205028z-e7f33c.probes.valid.test."), query_type: AAAA, query_class: IN }]
+2026-10-16T20:59:34.325423Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=strict-recovered-20261016t205028z-e7f33c.probes.valid.test. IN AAAA
+2026-10-16T20:59:34.325456Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=34µs ip=172.31.99.53
+2026-10-16T20:59:34.325493Z DEBUG hickory_resolver::name_server: connecting config=NameServerConfig { ip: 172.31.99.53, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: "ns.valid.test" }, bind_addr: None }] }
+2026-10-16T20:59:34.325489Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=34µs ip=172.31.99.53
+2026-10-16T20:59:34.325569Z DEBUG hickory_resolver::name_server: connecting config=NameServerConfig { ip: 172.31.99.53, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: "ns.valid.test" }, bind_addr: None }] }
+2026-10-16T20:59:34.326009Z DEBUG hickory_resolver::recursor::handle: found zone for query zone=valid.test. query=strict-recovered-20261016t205028z-e7f33c.probes.valid.test. IN AAAA
+2026-10-16T20:59:34.326054Z DEBUG hickory_resolver::name_server_pool: querying: strict-recovered-20261016t205028z-e7f33c.probes.valid.test. AAAA
+2026-10-16T20:59:34.326073Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("strict-recovered-20261016t205028z-e7f33c.probes.valid.test."), query_type: AAAA, query_class: IN }]
+2026-10-16T20:59:34.326085Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=strict-recovered-20261016t205028z-e7f33c.probes.valid.test. IN AAAA
+2026-10-16T20:59:34.326107Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=34µs ip=172.31.99.53
+2026-10-16T20:59:34.326117Z DEBUG hickory_resolver::name_server: connecting config=NameServerConfig { ip: 172.31.99.53, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: "ns.valid.test" }, bind_addr: None }] }
+2026-10-16T20:59:34.328186Z DEBUG hickory_resolver::connection_provider: authenticated authoritative DoT connected ip=172.31.99.53 expected_name=ns.valid.test
+2026-10-16T20:59:34.329210Z DEBUG hickory_resolver::connection_provider: authenticated authoritative DoT connected ip=172.31.99.53 expected_name=ns.valid.test
+2026-10-16T20:59:34.329264Z DEBUG hickory_resolver::connection_provider: authenticated authoritative DoT connected ip=172.31.99.53 expected_name=ns.valid.test
+2026-10-16T20:59:34.329488Z  WARN hickory_resolver::recursor::handle: lookup error query=Query { name: Name("strict-recovered-20261016t205028z-e7f33c.probes.valid.test."), query_type: AAAA, query_class: IN } error=DNS error: no records found for Query { name: Name("strict-recovered-20261016t205028z-e7f33c.probes.valid.test."), query_type: AAAA, query_class: IN }
+2026-10-16T20:59:34.329669Z  WARN hickory_resolver::recursor::handle: lookup error query=Query { name: Name("strict-recovered-20261016t205028z-e7f33c.probes.valid.test."), query_type: AAAA, query_class: IN } error=DNS error: no records found for Query { name: Name("strict-recovered-20261016t205028z-e7f33c.probes.valid.test."), query_type: AAAA, query_class: IN }
+2026-10-16T20:59:34.329727Z  INFO hickory_server::server: request:49853 src:tcp://172.31.99.10#45880 QUERY qflags:RD response:NoError rr:0/1/0 rflags:RD,RA
+2026-10-16T20:59:34.329742Z  INFO hickory_server::server: query:strict-recovered-20261016t205028z-e7f33c.probes.valid.test.:AAAA:IN
+2026-10-16T20:59:34.329755Z  INFO hickory_server::server: request:53514 src:tcp://172.31.99.10#45862 QUERY qflags:RD response:NoError rr:0/1/0 rflags:RD,RA
+2026-10-16T20:59:34.329763Z  INFO hickory_server::server: query:strict-recovered-20261016t205028z-e7f33c.probes.valid.test.:AAAA:IN
+2026-10-16T20:59:34.329947Z  WARN hickory_resolver::recursor::handle: lookup error query=Query { name: Name("strict-recovered-20261016t205028z-e7f33c.probes.valid.test."), query_type: AAAA, query_class: IN } error=DNS error: no records found for Query { name: Name("strict-recovered-20261016t205028z-e7f33c.probes.valid.test."), query_type: AAAA, query_class: IN }
+2026-10-16T20:59:34.330030Z  INFO hickory_server::server: request:59954 src:tcp://172.31.99.10#45864 QUERY qflags:RD response:NoError rr:0/1/0 rflags:RD,RA
+2026-10-16T20:59:34.330038Z  INFO hickory_server::server: query:strict-recovered-20261016t205028z-e7f33c.probes.valid.test.:AAAA:IN
+2026-10-16T20:59:34.330528Z DEBUG hickory_resolver::recursor::handle: found zone for query zone=valid.test. query=strict-recovered-20261016t205028z-e7f33c.probes.valid.test. IN A
+2026-10-16T20:59:34.330574Z DEBUG hickory_resolver::name_server_pool: querying: strict-recovered-20261016t205028z-e7f33c.probes.valid.test. A
+2026-10-16T20:59:34.330622Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("strict-recovered-20261016t205028z-e7f33c.probes.valid.test."), query_type: A, query_class: IN }]
+2026-10-16T20:59:34.330666Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=strict-recovered-20261016t205028z-e7f33c.probes.valid.test. IN A
+2026-10-16T20:59:34.330745Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=537.008ms ip=172.31.99.53
+2026-10-16T20:59:34.330768Z DEBUG hickory_resolver::recursor::handle: found zone for query zone=valid.test. query=strict-recovered-20261016t205028z-e7f33c.probes.valid.test. IN A
+2026-10-16T20:59:34.330837Z DEBUG hickory_resolver::name_server_pool: querying: strict-recovered-20261016t205028z-e7f33c.probes.valid.test. A
+2026-10-16T20:59:34.330865Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("strict-recovered-20261016t205028z-e7f33c.probes.valid.test."), query_type: A, query_class: IN }]
+2026-10-16T20:59:34.330880Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=strict-recovered-20261016t205028z-e7f33c.probes.valid.test. IN A
+2026-10-16T20:59:34.330904Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=537.008ms ip=172.31.99.53
+2026-10-16T20:59:34.331103Z DEBUG hickory_resolver::recursor::handle: found zone for query zone=valid.test. query=strict-recovered-20261016t205028z-e7f33c.probes.valid.test. IN A
+2026-10-16T20:59:34.331146Z DEBUG hickory_resolver::name_server_pool: querying: strict-recovered-20261016t205028z-e7f33c.probes.valid.test. A
+2026-10-16T20:59:34.331162Z DEBUG hickory_resolver::name_server_pool: sending request: [Query { name: Name("strict-recovered-20261016t205028z-e7f33c.probes.valid.test."), query_type: A, query_class: IN }]
+2026-10-16T20:59:34.331172Z DEBUG hickory_resolver::name_server_pool: creating new shared lookup query=strict-recovered-20261016t205028z-e7f33c.probes.valid.test. IN A
+2026-10-16T20:59:34.331256Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=537.008ms ip=172.31.99.53
+2026-10-16T20:59:34.331372Z  INFO hickory_server::server: request:50258 src:tcp://172.31.99.10#45882 QUERY qflags:RD response:NoError rr:1/0/0 rflags:RD,RA
+2026-10-16T20:59:34.331402Z  INFO hickory_server::server: query:strict-recovered-20261016t205028z-e7f33c.probes.valid.test.:A:IN
+2026-10-16T20:59:34.331732Z  INFO hickory_server::server: request:52335 src:tcp://172.31.99.10#45884 QUERY qflags:RD response:NoError rr:1/0/0 rflags:RD,RA
+2026-10-16T20:59:34.331757Z  INFO hickory_server::server: query:strict-recovered-20261016t205028z-e7f33c.probes.valid.test.:A:IN
+2026-10-16T20:59:34.331901Z  INFO hickory_server::server: request:21099 src:tcp://172.31.99.10#45910 QUERY qflags:RD response:NoError rr:1/0/0 rflags:RD,RA
+2026-10-16T20:59:34.331967Z  INFO hickory_server::server: query:strict-recovered-20261016t205028z-e7f33c.probes.valid.test.:A:IN

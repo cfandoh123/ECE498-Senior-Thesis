@@ -1,0 +1,13 @@
+{
+  "command": [
+    "docker",
+    "logs",
+    "--since",
+    "2026-10-16T20:59:50.924089895Z",
+    "2b06b6ed7986eeaa346a5f05992b3c500319f8b4d3227c116bad42e1c215c04b"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 0.0581,
+  "stdout": "",
+  "stderr": ""
+}

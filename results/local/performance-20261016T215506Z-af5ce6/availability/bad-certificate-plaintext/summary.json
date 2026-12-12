@@ -1,0 +1,25 @@
+{
+  "scenario": "bad-certificate",
+  "mode": "plaintext",
+  "expected_success": true,
+  "passed": true,
+  "queries": {
+    "attempted": 6,
+    "successful": 6,
+    "success_rate": 1.0,
+    "servfail": 0,
+    "timeouts": 0,
+    "malformed_or_io_errors": 0,
+    "elapsed_seconds": 0.2555426779872505,
+    "achieved_success_qps": 23.479444010128717,
+    "success_p50_ms": 4.608827002812177,
+    "success_p95_ms": 9.767776249645976,
+    "success_p99_ms": 10.77680004746071,
+    "all_outcomes_p50_ms": 4.608827002812177,
+    "scheduled_p95_ms": 10.745372743258486,
+    "send_lag_p95_ms": 1.307751237618504,
+    "generator_cpu_seconds": 0.15368400000000002,
+    "generator_peak_rss_kib": 35652
+  },
+  "finding": null
+}

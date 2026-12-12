@@ -1,0 +1,3 @@
+2026-10-16T20:50:44+00:00 host=baseline-plaintext-20261016t205028z-e7f33c.probes.plaintext.test status=200 "GET /.well-known/acme-challenge/5kX8ndblqp_qOAO6xxFthKAnaIHq12mPKf1yZBxF4H4 HTTP/1.1"
+2026-10-16T20:50:44+00:00 host=baseline-plaintext-20261016t205028z-e7f33c.probes.plaintext.test status=200 "GET /.well-known/acme-challenge/5kX8ndblqp_qOAO6xxFthKAnaIHq12mPKf1yZBxF4H4 HTTP/1.1"
+2026-10-16T20:50:44+00:00 host=baseline-plaintext-20261016t205028z-e7f33c.probes.plaintext.test status=200 "GET /.well-known/acme-challenge/5kX8ndblqp_qOAO6xxFthKAnaIHq12mPKf1yZBxF4H4 HTTP/1.1"

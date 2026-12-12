@@ -1,0 +1,19 @@
+{
+  "command": [
+    "openssl",
+    "verify",
+    "-purpose",
+    "sslserver",
+    "-verify_hostname",
+    "c-20261016t205028z-e7f33c.alias.valid.test",
+    "-CAfile",
+    "/home/ca0977/ece498-acme-lab/auth-dot-fixture/results/issuance-20261016T205028Z-e7f33c/strict-protected-cname/issuing-root.pem",
+    "-untrusted",
+    "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/strict-protected-cname/config/live/c-20261016t205028z-e7f33c.alias.valid.test/chain.pem",
+    "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/strict-protected-cname/config/live/c-20261016t205028z-e7f33c.alias.valid.test/cert.pem"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 0.0057,
+  "stdout": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/strict-protected-cname/config/live/c-20261016t205028z-e7f33c.alias.valid.test/cert.pem: OK\n",
+  "stderr": ""
+}

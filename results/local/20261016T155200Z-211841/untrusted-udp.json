@@ -1,0 +1,26 @@
+{
+  "case": "untrusted-udp",
+  "passed": true,
+  "expected": "plaintext authoritative answer available",
+  "query": {
+    "command": [
+      "dig",
+      "-r",
+      "@127.0.0.1",
+      "-p",
+      "19533",
+      "probe.untrusted.test",
+      "A",
+      "+norecurse",
+      "+time=2",
+      "+tries=1",
+      "+noall",
+      "+answer",
+      "+comments"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.01329,
+    "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 36065\n;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: 0d57936ce1e6cc95 (echoed)\n;; ANSWER SECTION:\nprobe.untrusted.test.\t30\tIN\tA\t192.0.2.20\n\n",
+    "stderr": ""
+  }
+}

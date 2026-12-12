@@ -1,0 +1,37 @@
+{
+  "mode": "opportunistic",
+  "case": "expired",
+  "ip": "172.31.98.56",
+  "qname": "a-20261016t150226z-5c8ea9.probes.expired.test",
+  "expected": "expired",
+  "query": {
+    "command": [
+      "dig",
+      "-r",
+      "@127.0.0.1",
+      "-p",
+      "19541",
+      "a-20261016t150226z-5c8ea9.probes.expired.test",
+      "A",
+      "+tcp",
+      "+time=5",
+      "+tries=1",
+      "+noall",
+      "+answer",
+      "+comments"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.0183,
+    "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 35308\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n",
+    "stderr": ""
+  },
+  "plaintext_packets": 0,
+  "dot_packets": 21,
+  "dns_status": "SERVFAIL",
+  "tls_error_logs": [
+    "2026-10-16T15:02:35.032642Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.56 expected_name=ns.expired.test error=io error: invalid peer certificate: certificate expired: verification time 1792162955 (UNIX), but certificate is not valid after 1791487550 (675405 seconds ago)",
+    "2026-10-16T15:02:35.035118Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.56 expected_name=ns.expired.test error=io error: invalid peer certificate: certificate expired: verification time 1792162955 (UNIX), but certificate is not valid after 1791487550 (675405 seconds ago)",
+    "2026-10-16T15:02:35.037156Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.56 expected_name=ns.expired.test error=io error: invalid peer certificate: certificate expired: verification time 1792162955 (UNIX), but certificate is not valid after 1791487550 (675405 seconds ago)"
+  ],
+  "passed": true
+}

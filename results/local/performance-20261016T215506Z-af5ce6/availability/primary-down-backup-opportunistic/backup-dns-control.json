@@ -1,0 +1,18 @@
+{
+  "command": [
+    "dig",
+    "-r",
+    "@127.0.0.1",
+    "-p",
+    "19957",
+    "control.probes.multi.test",
+    "A",
+    "+tcp",
+    "+noall",
+    "+answer"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 0.0267,
+  "stdout": "control.probes.multi.test. 300\tIN\tA\t192.0.2.20\n",
+  "stderr": ""
+}

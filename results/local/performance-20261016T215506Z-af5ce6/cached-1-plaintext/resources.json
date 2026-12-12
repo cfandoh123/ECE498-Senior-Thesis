@@ -1,0 +1,73 @@
+{
+  "plaintext": {
+    "cpu_seconds": 0.58318,
+    "cpu_percent_one_core": 7.131178147236902,
+    "cpu_ms_per_1000_attempts": 364.4875,
+    "measurement_window_seconds": 8.177891337996698,
+    "working_set_baseline_mib": 2.6640625,
+    "working_set_mean_mib": 2.6539601293103448,
+    "working_set_sampled_peak_mib": 2.6640625,
+    "working_set_end_mib": 2.65234375,
+    "throttle_ms": 0.0,
+    "rx_bytes": 141188,
+    "tx_bytes": 211368
+  },
+  "root": {
+    "cpu_seconds": 0.001706,
+    "cpu_percent_one_core": 0.020870224720314457,
+    "cpu_ms_per_1000_attempts": 1.06625,
+    "measurement_window_seconds": 8.174325015002978,
+    "working_set_baseline_mib": 10.3125,
+    "working_set_mean_mib": 10.064655172413794,
+    "working_set_sampled_peak_mib": 10.3125,
+    "working_set_end_mib": 10.03515625,
+    "throttle_ms": 0.0,
+    "rx_bytes": 84,
+    "tx_bytes": 84
+  },
+  "parent": {
+    "cpu_seconds": 0.001614,
+    "cpu_percent_one_core": 0.019745447361772094,
+    "cpu_ms_per_1000_attempts": 1.00875,
+    "measurement_window_seconds": 8.174036123004043,
+    "working_set_baseline_mib": 9.65234375,
+    "working_set_mean_mib": 9.749461206896552,
+    "working_set_sampled_peak_mib": 9.90234375,
+    "working_set_end_mib": 9.703125,
+    "throttle_ms": 0.0,
+    "rx_bytes": 84,
+    "tx_bytes": 84
+  },
+  "leaf": {
+    "cpu_seconds": 0.001301,
+    "cpu_percent_one_core": 0.015901008710038623,
+    "cpu_ms_per_1000_attempts": 0.813125,
+    "measurement_window_seconds": 8.18187087199476,
+    "working_set_baseline_mib": 9.87890625,
+    "working_set_mean_mib": 9.715247844827585,
+    "working_set_sampled_peak_mib": 9.87890625,
+    "working_set_end_mib": 9.703125,
+    "throttle_ms": 0.0,
+    "rx_bytes": 84,
+    "tx_bytes": 84
+  },
+  "secondary": {
+    "cpu_seconds": 0.001239,
+    "cpu_percent_one_core": 0.015134819979604667,
+    "cpu_ms_per_1000_attempts": 0.774375,
+    "measurement_window_seconds": 8.186420464000548,
+    "working_set_baseline_mib": 10.3046875,
+    "working_set_mean_mib": 10.235183189655173,
+    "working_set_sampled_peak_mib": 10.33984375,
+    "working_set_end_mib": 10.33984375,
+    "throttle_ms": 0.0,
+    "rx_bytes": 42,
+    "tx_bytes": 42
+  },
+  "authorities_combined": {
+    "cpu_seconds": 0.005860000000000001,
+    "cpu_ms_per_1000_attempts": 3.6625,
+    "working_set_mean_mib": 39.7645474137931,
+    "working_set_sampled_peak_mib": 40.18359375
+  }
+}

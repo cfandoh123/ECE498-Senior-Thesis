@@ -1,0 +1,14 @@
+{
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/compose.json",
+    "restart",
+    "hickory"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 0.79191,
+  "stdout": "",
+  "stderr": " Container ece498-auth-fixture-hickory-1 Restarting \n Container ece498-auth-fixture-hickory-1 Started \n"
+}

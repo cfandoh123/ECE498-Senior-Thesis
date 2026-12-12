@@ -1,0 +1,33 @@
+{
+  "command": [
+    "env",
+    "TZ=UTC",
+    "REQUESTS_CA_BUNDLE=/home/ca0977/ece498-acme-lab/pebble/test/certs/pebble.minica.pem",
+    "certbot",
+    "certonly",
+    "--non-interactive",
+    "--agree-tos",
+    "--register-unsafely-without-email",
+    "--server",
+    "https://localhost:19810/dir",
+    "--preferred-challenges",
+    "http",
+    "--webroot",
+    "-w",
+    "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/webroot",
+    "--config-dir",
+    "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/clients/20261016T214245Z-0048b3/wrong-parent/config",
+    "--work-dir",
+    "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/clients/20261016T214245Z-0048b3/wrong-parent/work",
+    "--logs-dir",
+    "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/clients/20261016T214245Z-0048b3/wrong-parent/logs",
+    "--cert-name",
+    "wrong-parent-20261016t214245z-0048b3.issuance.valid.test",
+    "-d",
+    "wrong-parent-20261016t214245z-0048b3.issuance.valid.test"
+  ],
+  "returncode": 1,
+  "elapsed_seconds": 1.425,
+  "stdout": "Account registered.\nRequesting a certificate for wrong-parent-20261016t214245z-0048b3.issuance.valid.test\n\nCertbot failed to authenticate some domains (authenticator: webroot). The Certificate Authority reported these problems:\n  Domain: wrong-parent-20261016t214245z-0048b3.issuance.valid.test\n  Type:   connection\n  Detail: Get \"http://wrong-parent-20261016t214245z-0048b3.issuance.valid.test:80/.well-known/acme-challenge/Qi0m_BaPWVYz6k3EcqePQPb-v2ORSY2mbB2hitfeIGY\": could not resolve URL \"http://wrong-parent-20261016t214245z-0048b3.issuance.valid.test:80/.well-known/acme-challenge/Qi0m_BaPWVYz6k3EcqePQPb-v2ORSY2mbB2hitfeIGY\"\n\nHint: The Certificate Authority failed to download the temporary challenge files created by Certbot. Ensure that the listed domains serve their content from the provided --webroot-path/-w and that files created there can be downloaded from the internet.\n\n",
+  "stderr": "Saving debug log to /home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/clients/20261016T214245Z-0048b3/wrong-parent/logs/letsencrypt.log\nSome challenges have failed.\nAsk for help or search for solutions at https://community.letsencrypt.org. See the logfile /home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/clients/20261016T214245Z-0048b3/wrong-parent/logs/letsencrypt.log or re-run Certbot with -v for more details.\n"
+}

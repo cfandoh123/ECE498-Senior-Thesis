@@ -1,0 +1,12 @@
+{
+  "command": [
+    "tcpdump",
+    "-nn",
+    "-r",
+    "/home/ca0977/ece498-acme-lab/auth-dot-fixture/results/enforcement-20261016T155347Z-4ec3b7/strict-opportunistic-unlisted-sibling.pcap"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 0.0035,
+  "stdout": "11:54:20.556280 eth0  Out IP 172.31.98.35.57276 > 172.31.98.60.853: Flags [S], seq 2360273459, win 64240, options [mss 1460,sackOK,TS val 1789006081 ecr 0,nop,wscale 10], length 0\n11:54:20.556446 eth0  In  IP 172.31.98.60.853 > 172.31.98.35.57276: Flags [S.], seq 1138922715, ack 2360273460, win 65160, options [mss 1460,sackOK,TS val 1613780879 ecr 1789006081,nop,wscale 10], length 0\n11:54:20.556473 eth0  Out IP 172.31.98.35.57276 > 172.31.98.60.853: Flags [.], ack 1, win 63, options [nop,nop,TS val 1789006081 ecr 1613780879], length 0\n11:54:20.556942 eth0  Out IP 172.31.98.35.57276 > 172.31.98.60.853: Flags [P.], seq 1:241, ack 1, win 63, options [nop,nop,TS val 1789006082 ecr 1613780879], length 240\n11:54:20.556979 eth0  In  IP 172.31.98.60.853 > 172.31.98.35.57276: Flags [.], ack 241, win 64, options [nop,nop,TS val 1613780880 ecr 1789006082], length 0\n11:54:22.556832 eth0  Out IP 172.31.98.35.57276 > 172.31.98.60.853: Flags [F.], seq 241, ack 1, win 63, options [nop,nop,TS val 1789008082 ecr 1613780880], length 0\n11:54:22.600028 eth0  In  IP 172.31.98.60.853 > 172.31.98.35.57276: Flags [.], ack 242, win 64, options [nop,nop,TS val 1613782923 ecr 1789008082], length 0\n",
+  "stderr": "reading from file /home/ca0977/ece498-acme-lab/auth-dot-fixture/results/enforcement-20261016T155347Z-4ec3b7/strict-opportunistic-unlisted-sibling.pcap, link-type LINUX_SLL2 (Linux cooked v2), snapshot length 262144\nWarning: interface names might be incorrect\n"
+}

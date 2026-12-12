@@ -1,0 +1,6 @@
+$ORIGIN badname.test.
+$TTL 30
+@ IN SOA ns.wrong-name.test. hostmaster.test. ( 1 60 30 3600 30 )
+@ IN NS ns.wrong-name.test.
+ns.wrong-name.test. IN A 172.31.100.54
+probe IN A 192.0.2.20

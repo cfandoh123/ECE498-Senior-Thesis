@@ -1,0 +1,11 @@
+{
+  "command": [
+    "docker",
+    "wait",
+    "ece498-dot-capture-20261016t155200z-211841"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 0.09178,
+  "stdout": "0\n",
+  "stderr": ""
+}

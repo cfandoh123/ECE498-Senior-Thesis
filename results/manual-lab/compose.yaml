@@ -1,0 +1,171 @@
+name: authenticated-dns
+
+services:
+  authoritative-dns:
+    image: coredns/coredns:latest
+    pull_policy: never
+    user: "0:0"
+
+    command:
+      - "-conf"
+      - "/etc/coredns/Corefile"
+
+    volumes:
+      - ./dns-servers/authoritative:/etc/coredns:ro
+      - ./certificates/dns-authoritative:/certs:ro
+
+    ports:
+      - "127.0.0.1:1053:53/udp"
+      - "127.0.0.1:1053:53/tcp"
+
+    networks:
+      lab-network:
+        ipv4_address: 172.31.110.53
+
+  dns-client:
+    build:
+      context: ./client
+
+    image: my-dns-lab-client:local
+
+    depends_on:
+      - authoritative-dns
+
+    networks:
+      lab-network:
+        ipv4_address: 172.31.110.5
+
+    volumes:
+      - ./certificates/pebble-api/pebble.minica.pem:/etc/pebble-api-ca.pem:ro
+      - ./web-server/html:/var/www/acme:rw
+      - ./certificates/certbot-state:/etc/letsencrypt:rw
+      - ./certificates/dns-ca/ca.pem:/etc/dns-lab-ca.pem:ro
+
+  root-dns:
+    image: coredns/coredns:latest
+    pull_policy: never
+    user: "0:0"
+
+    command:
+      - "-conf"
+      - "/etc/coredns/Corefile"
+
+    volumes:
+      - ./dns-servers/root:/etc/coredns:ro
+      - ./certificates/dns-root:/certs:ro
+
+    ports:
+      - "127.0.0.1:1054:53/udp"
+      - "127.0.0.1:1054:53/tcp"
+
+    networks:
+      lab-network:
+        ipv4_address: 172.31.110.40
+
+  parent-dns:
+    image: coredns/coredns:latest
+    pull_policy: never
+    user: "0:0"
+
+    command:
+      - "-conf"
+      - "/etc/coredns/Corefile"
+
+    volumes:
+      - ./dns-servers/parent:/etc/coredns:ro
+      - ./certificates/dns-parent:/certs:ro
+
+    ports:
+      - "127.0.0.1:1055:53/udp"
+      - "127.0.0.1:1055:53/tcp"
+
+    networks:
+      lab-network:
+        ipv4_address: 172.31.110.41
+
+  recursive-resolver:
+    build:
+      context: ./recursive-resolver
+
+    image: authenticated-dns-hickory:local
+
+    command:
+      - "--config"
+      - "/etc/hickory/hickory.toml"
+      - "--workers"
+      - "2"
+
+    environment:
+      RUST_LOG: "info,hickory_resolver=debug"
+
+    volumes:
+      - ./recursive-resolver:/etc/hickory:ro
+
+    ports:
+      - "127.0.0.1:1056:5300/udp"
+      - "127.0.0.1:1056:5300/tcp"
+
+    depends_on:
+      - root-dns
+      - parent-dns
+      - authoritative-dns
+
+    networks:
+      lab-network:
+        ipv4_address: 172.31.110.30
+
+
+  web-server:
+    image: nginx:stable-alpine
+    pull_policy: never
+
+    volumes:
+      - ./web-server/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./web-server/html:/usr/share/nginx/html:ro
+
+    ports:
+      - "127.0.0.1:8080:80"
+
+    networks:
+      lab-network:
+        ipv4_address: 172.31.110.20
+
+  pebble:
+    image: ghcr.io/letsencrypt/pebble:latest
+    pull_policy: never
+
+    command:
+      - "-config"
+      - "/etc/pebble/pebble.json"
+      - "-dnsserver"
+      - "172.31.110.30:5300"
+
+    environment:
+      PEBBLE_VA_NOSLEEP: "1"
+      PEBBLE_VA_ALWAYS_VALID: "0"
+      PEBBLE_AUTHZREUSE: "0"
+      PEBBLE_WFE_NONCEREJECT: "0"
+
+    volumes:
+      - ./certificate-authority/pebble.json:/etc/pebble/pebble.json:ro
+      - ./certificates/pebble-api/localhost:/test/certs/localhost:ro
+
+    ports:
+      - "127.0.0.1:14000:14000"
+      - "127.0.0.1:15000:15000"
+
+    depends_on:
+      - recursive-resolver
+      - web-server
+
+    networks:
+      lab-network:
+        ipv4_address: 172.31.110.10
+
+networks:
+  lab-network:
+    driver: bridge
+
+    ipam:
+      config:
+        - subnet: 172.31.110.0/24

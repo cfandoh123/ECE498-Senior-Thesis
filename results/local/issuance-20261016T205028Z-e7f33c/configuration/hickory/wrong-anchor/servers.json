@@ -1,0 +1,91 @@
+{
+  "servers": [
+    {
+      "name": "ns.valid.test",
+      "address": "172.31.99.53",
+      "protocol": "dot",
+      "trust_anchor": "-----BEGIN CERTIFICATE-----\nMIIDHzCCAgegAwIBAgIUZOFxdwqk0CLu/e8tcL5z2zK+YMgwDQYJKoZIhvcNAQEL\nBQAwJjEkMCIGA1UEAwwbRUNFNDk4IEZpeHR1cmUgVW50cnVzdGVkIENBMB4XDTI2\nMDkwOTE5MjU1MFoXDTI3MTAwOTE5MjU1MFowJjEkMCIGA1UEAwwbRUNFNDk4IEZp\neHR1cmUgVW50cnVzdGVkIENBMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKC\nAQEApTaOeJbLajoJ2reKzvTO9MYou3RteTpvH/BgJSc9Q3noF1h1qNYe7Fdc0WuR\nSYikwTQclRgc1t3wdCWFPs49+2o5kfYp5zFP78Aj+jRTRYByX3Xryj/YVCUeJXGi\nJrmHYhnd5H6xf7+Tn9L2Msgw6eZAPUkHYOQwXisq0MzdbSpqMPbZb/AFO+nRAl/u\nIPK31V+LE6emeBdUJ1TnHuCh1qhRxbwg0JJY1TEeE8D/nHMLNetCALtUsOaX6U7S\nLP63NSWV9bNXRmHWvX2xd8edbJQ33UwKpmM3Oj6mZtLYfxeTBkyDRuTZMtPZs53i\nFeE/tKNwUqwM3+AwLHjXIocMfwIDAQABo0UwQzASBgNVHRMBAf8ECDAGAQH/AgEA\nMA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUPXpwwfZYIl+eHoxCBAqFfWhiKWcw\nDQYJKoZIhvcNAQELBQADggEBADKgtNnUUNhWWwHm1EvjRpGg7ZfKSHue3we93lyu\ngtHFWtH5t277FaZc17AqFiv86yxpi5EEiz10ONmZgI0jxqMu7hlPtDI+/ROcWmp3\n3J19g3/zw4xt8R+RXLAZaD4fATHyH9hV2HmjsKe47g4zNenIyC0Bdtr9gijydcHt\n/rZyLqX+UJtMjcO68Nk/vPZh4vGB1p2oW4wcHUIQJ/KrVoX7NisHf4XOBt47v+zP\nVXWtjV9T+mLz4PygixzKyIOX+WpZijnMEkCXayf90rDTicGAFitR6aeqKCfil1d1\nGTzpAYZvljMsqyGNRQiz2Dc6V0iYzM69PsiTDKmnlZQTgrU=\n-----END CERTIFICATE-----\n"
+    },
+    {
+      "name": "ns.wrong-name.test",
+      "address": "172.31.99.54",
+      "protocol": "dot",
+      "trust_anchor": "-----BEGIN CERTIFICATE-----\nMIIDHzCCAgegAwIBAgIUZOFxdwqk0CLu/e8tcL5z2zK+YMgwDQYJKoZIhvcNAQEL\nBQAwJjEkMCIGA1UEAwwbRUNFNDk4IEZpeHR1cmUgVW50cnVzdGVkIENBMB4XDTI2\nMDkwOTE5MjU1MFoXDTI3MTAwOTE5MjU1MFowJjEkMCIGA1UEAwwbRUNFNDk4IEZp\neHR1cmUgVW50cnVzdGVkIENBMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKC\nAQEApTaOeJbLajoJ2reKzvTO9MYou3RteTpvH/BgJSc9Q3noF1h1qNYe7Fdc0WuR\nSYikwTQclRgc1t3wdCWFPs49+2o5kfYp5zFP78Aj+jRTRYByX3Xryj/YVCUeJXGi\nJrmHYhnd5H6xf7+Tn9L2Msgw6eZAPUkHYOQwXisq0MzdbSpqMPbZb/AFO+nRAl/u\nIPK31V+LE6emeBdUJ1TnHuCh1qhRxbwg0JJY1TEeE8D/nHMLNetCALtUsOaX6U7S\nLP63NSWV9bNXRmHWvX2xd8edbJQ33UwKpmM3Oj6mZtLYfxeTBkyDRuTZMtPZs53i\nFeE/tKNwUqwM3+AwLHjXIocMfwIDAQABo0UwQzASBgNVHRMBAf8ECDAGAQH/AgEA\nMA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUPXpwwfZYIl+eHoxCBAqFfWhiKWcw\nDQYJKoZIhvcNAQELBQADggEBADKgtNnUUNhWWwHm1EvjRpGg7ZfKSHue3we93lyu\ngtHFWtH5t277FaZc17AqFiv86yxpi5EEiz10ONmZgI0jxqMu7hlPtDI+/ROcWmp3\n3J19g3/zw4xt8R+RXLAZaD4fATHyH9hV2HmjsKe47g4zNenIyC0Bdtr9gijydcHt\n/rZyLqX+UJtMjcO68Nk/vPZh4vGB1p2oW4wcHUIQJ/KrVoX7NisHf4XOBt47v+zP\nVXWtjV9T+mLz4PygixzKyIOX+WpZijnMEkCXayf90rDTicGAFitR6aeqKCfil1d1\nGTzpAYZvljMsqyGNRQiz2Dc6V0iYzM69PsiTDKmnlZQTgrU=\n-----END CERTIFICATE-----\n"
+    },
+    {
+      "name": "ns.untrusted.test",
+      "address": "172.31.99.55",
+      "protocol": "dot",
+      "trust_anchor": "-----BEGIN CERTIFICATE-----\nMIIDHzCCAgegAwIBAgIUZOFxdwqk0CLu/e8tcL5z2zK+YMgwDQYJKoZIhvcNAQEL\nBQAwJjEkMCIGA1UEAwwbRUNFNDk4IEZpeHR1cmUgVW50cnVzdGVkIENBMB4XDTI2\nMDkwOTE5MjU1MFoXDTI3MTAwOTE5MjU1MFowJjEkMCIGA1UEAwwbRUNFNDk4IEZp\neHR1cmUgVW50cnVzdGVkIENBMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKC\nAQEApTaOeJbLajoJ2reKzvTO9MYou3RteTpvH/BgJSc9Q3noF1h1qNYe7Fdc0WuR\nSYikwTQclRgc1t3wdCWFPs49+2o5kfYp5zFP78Aj+jRTRYByX3Xryj/YVCUeJXGi\nJrmHYhnd5H6xf7+Tn9L2Msgw6eZAPUkHYOQwXisq0MzdbSpqMPbZb/AFO+nRAl/u\nIPK31V+LE6emeBdUJ1TnHuCh1qhRxbwg0JJY1TEeE8D/nHMLNetCALtUsOaX6U7S\nLP63NSWV9bNXRmHWvX2xd8edbJQ33UwKpmM3Oj6mZtLYfxeTBkyDRuTZMtPZs53i\nFeE/tKNwUqwM3+AwLHjXIocMfwIDAQABo0UwQzASBgNVHRMBAf8ECDAGAQH/AgEA\nMA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUPXpwwfZYIl+eHoxCBAqFfWhiKWcw\nDQYJKoZIhvcNAQELBQADggEBADKgtNnUUNhWWwHm1EvjRpGg7ZfKSHue3we93lyu\ngtHFWtH5t277FaZc17AqFiv86yxpi5EEiz10ONmZgI0jxqMu7hlPtDI+/ROcWmp3\n3J19g3/zw4xt8R+RXLAZaD4fATHyH9hV2HmjsKe47g4zNenIyC0Bdtr9gijydcHt\n/rZyLqX+UJtMjcO68Nk/vPZh4vGB1p2oW4wcHUIQJ/KrVoX7NisHf4XOBt47v+zP\nVXWtjV9T+mLz4PygixzKyIOX+WpZijnMEkCXayf90rDTicGAFitR6aeqKCfil1d1\nGTzpAYZvljMsqyGNRQiz2Dc6V0iYzM69PsiTDKmnlZQTgrU=\n-----END CERTIFICATE-----\n"
+    },
+    {
+      "name": "ns.expired.test",
+      "address": "172.31.99.56",
+      "protocol": "dot",
+      "trust_anchor": "-----BEGIN CERTIFICATE-----\nMIIDHzCCAgegAwIBAgIUZOFxdwqk0CLu/e8tcL5z2zK+YMgwDQYJKoZIhvcNAQEL\nBQAwJjEkMCIGA1UEAwwbRUNFNDk4IEZpeHR1cmUgVW50cnVzdGVkIENBMB4XDTI2\nMDkwOTE5MjU1MFoXDTI3MTAwOTE5MjU1MFowJjEkMCIGA1UEAwwbRUNFNDk4IEZp\neHR1cmUgVW50cnVzdGVkIENBMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKC\nAQEApTaOeJbLajoJ2reKzvTO9MYou3RteTpvH/BgJSc9Q3noF1h1qNYe7Fdc0WuR\nSYikwTQclRgc1t3wdCWFPs49+2o5kfYp5zFP78Aj+jRTRYByX3Xryj/YVCUeJXGi\nJrmHYhnd5H6xf7+Tn9L2Msgw6eZAPUkHYOQwXisq0MzdbSpqMPbZb/AFO+nRAl/u\nIPK31V+LE6emeBdUJ1TnHuCh1qhRxbwg0JJY1TEeE8D/nHMLNetCALtUsOaX6U7S\nLP63NSWV9bNXRmHWvX2xd8edbJQ33UwKpmM3Oj6mZtLYfxeTBkyDRuTZMtPZs53i\nFeE/tKNwUqwM3+AwLHjXIocMfwIDAQABo0UwQzASBgNVHRMBAf8ECDAGAQH/AgEA\nMA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUPXpwwfZYIl+eHoxCBAqFfWhiKWcw\nDQYJKoZIhvcNAQELBQADggEBADKgtNnUUNhWWwHm1EvjRpGg7ZfKSHue3we93lyu\ngtHFWtH5t277FaZc17AqFiv86yxpi5EEiz10ONmZgI0jxqMu7hlPtDI+/ROcWmp3\n3J19g3/zw4xt8R+RXLAZaD4fATHyH9hV2HmjsKe47g4zNenIyC0Bdtr9gijydcHt\n/rZyLqX+UJtMjcO68Nk/vPZh4vGB1p2oW4wcHUIQJ/KrVoX7NisHf4XOBt47v+zP\nVXWtjV9T+mLz4PygixzKyIOX+WpZijnMEkCXayf90rDTicGAFitR6aeqKCfil1d1\nGTzpAYZvljMsqyGNRQiz2Dc6V0iYzM69PsiTDKmnlZQTgrU=\n-----END CERTIFICATE-----\n"
+    },
+    {
+      "name": "ns.secondary.test",
+      "address": "172.31.99.57",
+      "protocol": "dot",
+      "trust_anchor": "-----BEGIN CERTIFICATE-----\nMIIDHzCCAgegAwIBAgIUZOFxdwqk0CLu/e8tcL5z2zK+YMgwDQYJKoZIhvcNAQEL\nBQAwJjEkMCIGA1UEAwwbRUNFNDk4IEZpeHR1cmUgVW50cnVzdGVkIENBMB4XDTI2\nMDkwOTE5MjU1MFoXDTI3MTAwOTE5MjU1MFowJjEkMCIGA1UEAwwbRUNFNDk4IEZp\neHR1cmUgVW50cnVzdGVkIENBMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKC\nAQEApTaOeJbLajoJ2reKzvTO9MYou3RteTpvH/BgJSc9Q3noF1h1qNYe7Fdc0WuR\nSYikwTQclRgc1t3wdCWFPs49+2o5kfYp5zFP78Aj+jRTRYByX3Xryj/YVCUeJXGi\nJrmHYhnd5H6xf7+Tn9L2Msgw6eZAPUkHYOQwXisq0MzdbSpqMPbZb/AFO+nRAl/u\nIPK31V+LE6emeBdUJ1TnHuCh1qhRxbwg0JJY1TEeE8D/nHMLNetCALtUsOaX6U7S\nLP63NSWV9bNXRmHWvX2xd8edbJQ33UwKpmM3Oj6mZtLYfxeTBkyDRuTZMtPZs53i\nFeE/tKNwUqwM3+AwLHjXIocMfwIDAQABo0UwQzASBgNVHRMBAf8ECDAGAQH/AgEA\nMA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUPXpwwfZYIl+eHoxCBAqFfWhiKWcw\nDQYJKoZIhvcNAQELBQADggEBADKgtNnUUNhWWwHm1EvjRpGg7ZfKSHue3we93lyu\ngtHFWtH5t277FaZc17AqFiv86yxpi5EEiz10ONmZgI0jxqMu7hlPtDI+/ROcWmp3\n3J19g3/zw4xt8R+RXLAZaD4fATHyH9hV2HmjsKe47g4zNenIyC0Bdtr9gijydcHt\n/rZyLqX+UJtMjcO68Nk/vPZh4vGB1p2oW4wcHUIQJ/KrVoX7NisHf4XOBt47v+zP\nVXWtjV9T+mLz4PygixzKyIOX+WpZijnMEkCXayf90rDTicGAFitR6aeqKCfil1d1\nGTzpAYZvljMsqyGNRQiz2Dc6V0iYzM69PsiTDKmnlZQTgrU=\n-----END CERTIFICATE-----\n"
+    },
+    {
+      "name": "ns.plaintext.test",
+      "address": "172.31.99.58",
+      "protocol": "dot",
+      "trust_anchor": "-----BEGIN CERTIFICATE-----\nMIIDHzCCAgegAwIBAgIUZOFxdwqk0CLu/e8tcL5z2zK+YMgwDQYJKoZIhvcNAQEL\nBQAwJjEkMCIGA1UEAwwbRUNFNDk4IEZpeHR1cmUgVW50cnVzdGVkIENBMB4XDTI2\nMDkwOTE5MjU1MFoXDTI3MTAwOTE5MjU1MFowJjEkMCIGA1UEAwwbRUNFNDk4IEZp\neHR1cmUgVW50cnVzdGVkIENBMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKC\nAQEApTaOeJbLajoJ2reKzvTO9MYou3RteTpvH/BgJSc9Q3noF1h1qNYe7Fdc0WuR\nSYikwTQclRgc1t3wdCWFPs49+2o5kfYp5zFP78Aj+jRTRYByX3Xryj/YVCUeJXGi\nJrmHYhnd5H6xf7+Tn9L2Msgw6eZAPUkHYOQwXisq0MzdbSpqMPbZb/AFO+nRAl/u\nIPK31V+LE6emeBdUJ1TnHuCh1qhRxbwg0JJY1TEeE8D/nHMLNetCALtUsOaX6U7S\nLP63NSWV9bNXRmHWvX2xd8edbJQ33UwKpmM3Oj6mZtLYfxeTBkyDRuTZMtPZs53i\nFeE/tKNwUqwM3+AwLHjXIocMfwIDAQABo0UwQzASBgNVHRMBAf8ECDAGAQH/AgEA\nMA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUPXpwwfZYIl+eHoxCBAqFfWhiKWcw\nDQYJKoZIhvcNAQELBQADggEBADKgtNnUUNhWWwHm1EvjRpGg7ZfKSHue3we93lyu\ngtHFWtH5t277FaZc17AqFiv86yxpi5EEiz10ONmZgI0jxqMu7hlPtDI+/ROcWmp3\n3J19g3/zw4xt8R+RXLAZaD4fATHyH9hV2HmjsKe47g4zNenIyC0Bdtr9gijydcHt\n/rZyLqX+UJtMjcO68Nk/vPZh4vGB1p2oW4wcHUIQJ/KrVoX7NisHf4XOBt47v+zP\nVXWtjV9T+mLz4PygixzKyIOX+WpZijnMEkCXayf90rDTicGAFitR6aeqKCfil1d1\nGTzpAYZvljMsqyGNRQiz2Dc6V0iYzM69PsiTDKmnlZQTgrU=\n-----END CERTIFICATE-----\n"
+    }
+  ],
+  "zones": [
+    {
+      "name": "valid.test",
+      "servers": [
+        "ns.valid.test"
+      ]
+    },
+    {
+      "name": "wrong-name.test",
+      "servers": [
+        "ns.wrong-name.test"
+      ]
+    },
+    {
+      "name": "untrusted.test",
+      "servers": [
+        "ns.untrusted.test"
+      ]
+    },
+    {
+      "name": "expired.test",
+      "servers": [
+        "ns.expired.test"
+      ]
+    },
+    {
+      "name": "secondary.test",
+      "servers": [
+        "ns.secondary.test"
+      ]
+    },
+    {
+      "name": "plaintext.test",
+      "servers": [
+        "ns.plaintext.test"
+      ]
+    },
+    {
+      "name": "multi.test",
+      "servers": [
+        "ns.valid.test",
+        "ns.secondary.test"
+      ]
+    },
+    {
+      "name": "mixed.test",
+      "servers": [
+        "ns.valid.test"
+      ]
+    }
+  ]
+}

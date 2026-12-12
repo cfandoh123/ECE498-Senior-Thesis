@@ -1,0 +1,10 @@
+[
+  {
+    "instance": "i-02088f85b84e4db2f",
+    "status": "Success",
+    "command": "1d45c26d-a3ac-450c-b055-9910eefd3a01",
+    "output": "[INFO] 10.49.1.10:41811 - 0 \"NS IN www.lab.test. udp 41 false 1232\" NOERROR qr,aa 104 0.000657768s\n[INFO] 10.49.1.10:45680 - 0 \"NS IN www.lab.test. udp 41 false 1232\" NOERROR qr,aa 104 0.000650069s\n[INFO] 10.49.1.10:60945 - 0 \"NS IN www.lab.test. udp 41 false 1232\" NOERROR qr,aa 104 0.000050982s\n[INFO] 10.49.1.10:45680 - 0 \"AAAA IN www.lab.test. udp 41 false 1232\" NOERROR qr,aa 104 0.000056485s\n[INFO] 10.49.1.10:45680 - 0 \"AAAA IN www.lab.test. udp 41 false 1232\" NOERROR qr,aa 104 0.000026447s\n[INFO] 10.49.1.10:41811 - 0 \"AAAA IN www.lab.test. udp 41 false 1232\" NOERROR qr,aa 104 0.000068423s\n[INFO] 10.49.1.10:60945 - 0 \"A IN www.lab.test. udp 41 false 1232\" NOERROR qr,aa 125 0.000071385s\nece498-dec4-backup\n",
+    "start": "2026-12-04T15:50:27.978000+00:00",
+    "end": "2026-12-04T15:50:28.099000+00:00"
+  }
+]

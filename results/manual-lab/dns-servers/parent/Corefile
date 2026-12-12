@@ -1,0 +1,15 @@
+test:53 {
+    errors
+    log
+
+    file /etc/coredns/test.zone test
+}
+
+tls://test:853 {
+    errors
+    log
+
+    tls /certs/server.pem /certs/server-key.pem
+
+    file /etc/coredns/test.zone test
+}

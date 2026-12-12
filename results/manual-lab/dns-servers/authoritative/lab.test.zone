@@ -1,0 +1,15 @@
+$ORIGIN lab.test.
+$TTL 30
+
+@ IN SOA ns.lab.test. hostmaster.lab.test. (
+    1       ; Serial number
+    60      ; Refresh interval
+    30      ; Retry interval
+    3600    ; Expiry interval
+    30      ; Negative-cache TTL
+)
+
+@   IN NS ns.lab.test.
+
+ns  IN A 172.31.110.53
+www IN A 172.31.110.20

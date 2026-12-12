@@ -1,0 +1,14 @@
+{
+  "command": [
+    "curl",
+    "--noproxy",
+    "*",
+    "--fail",
+    "--silent",
+    "http://127.0.0.1:19880/health.txt"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 0.0241,
+  "stdout": "referral-issuance-ready\n",
+  "stderr": ""
+}

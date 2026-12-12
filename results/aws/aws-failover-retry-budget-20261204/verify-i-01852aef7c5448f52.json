@@ -1,0 +1,22 @@
+{
+    "CommandId": "60f22586-d87f-4b82-a9a5-aa1704bd93df",
+    "InstanceId": "i-01852aef7c5448f52",
+    "Comment": "ECE498 retry budget verify",
+    "DocumentName": "AWS-RunShellScript",
+    "DocumentVersion": "$DEFAULT",
+    "PluginName": "aws:runShellScript",
+    "ResponseCode": 0,
+    "ExecutionStartDateTime": "2026-12-04T17:01:16.717Z",
+    "ExecutionElapsedTime": "PT45.5S",
+    "ExecutionEndDateTime": "2026-12-04T17:02:01.717Z",
+    "Status": "Success",
+    "StatusDetails": "Success",
+    "StandardOutputContent": "ip-10-49-1-41 2026-12-04T17:02:02Z\n/ece498-failover-dns false\n/ece498-doq-auth true\n/ece498-dns true\nudp   UNCONN 0      0           10.49.1.41:853        0.0.0.0:*          \ntcp   LISTEN 0      4096        10.49.1.41:853        0.0.0.0:*          \nactive\n",
+    "StandardOutputUrl": "",
+    "StandardErrorContent": "",
+    "StandardErrorUrl": "",
+    "CloudWatchOutputConfig": {
+        "CloudWatchLogGroupName": "",
+        "CloudWatchOutputEnabled": false
+    }
+}

@@ -1,0 +1,405 @@
+2026-10-16 21:42:59,102:DEBUG:certbot._internal.main:certbot version: 4.0.0
+2026-10-16 21:42:59,102:DEBUG:certbot._internal.main:Location of certbot entry point: /usr/bin/certbot
+2026-10-16 21:42:59,102:DEBUG:certbot._internal.main:Arguments: ['--non-interactive', '--agree-tos', '--register-unsafely-without-email', '--server', 'https://localhost:19810/dir', '--preferred-challenges', 'http', '--webroot', '-w', '/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/webroot', '--config-dir', '/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/clients/20261016T214245Z-0048b3/glueless/config', '--work-dir', '/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/clients/20261016T214245Z-0048b3/glueless/work', '--logs-dir', '/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/clients/20261016T214245Z-0048b3/glueless/logs', '--cert-name', 'glueless-20261016t214245z-0048b3.issuance.glueless.test', '-d', 'glueless-20261016t214245z-0048b3.issuance.glueless.test']
+2026-10-16 21:42:59,103:DEBUG:certbot._internal.main:Discovered plugins: PluginsRegistry(PluginEntryPoint#manual,PluginEntryPoint#null,PluginEntryPoint#standalone,PluginEntryPoint#webroot)
+2026-10-16 21:42:59,107:DEBUG:certbot._internal.log:Root logging level set at 30
+2026-10-16 21:42:59,110:DEBUG:certbot._internal.plugins.selection:Requested authenticator webroot and installer None
+2026-10-16 21:42:59,111:DEBUG:certbot._internal.plugins.selection:Single candidate plugin: * webroot
+Description: Saves the necessary validation files to a .well-known/acme-challenge/ directory within the nominated webroot path. A separate HTTP server must be running and serving files from the webroot path. HTTP challenge only (wildcards not supported).
+Interfaces: Authenticator, Plugin
+Entry point: EntryPoint(name='webroot', value='certbot._internal.plugins.webroot:Authenticator', group='certbot.plugins')
+Initialized: <certbot._internal.plugins.webroot.Authenticator object at 0x7c81d612eba0>
+Prep: True
+2026-10-16 21:42:59,111:DEBUG:certbot._internal.plugins.selection:Selected authenticator <certbot._internal.plugins.webroot.Authenticator object at 0x7c81d612eba0> and installer None
+2026-10-16 21:42:59,111:INFO:certbot._internal.plugins.selection:Plugins selected: Authenticator webroot, Installer None
+2026-10-16 21:42:59,132:DEBUG:acme.client:Sending GET request to https://localhost:19810/dir.
+2026-10-16 21:42:59,134:DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): localhost:19810
+2026-10-16 21:42:59,140:DEBUG:urllib3.connectionpool:https://localhost:19810 "GET /dir HTTP/1.1" 200 716
+2026-10-16 21:42:59,141:DEBUG:acme.client:Received response:
+HTTP 200
+Cache-Control: public, max-age=0, no-cache
+Content-Type: application/json; charset=utf-8
+Date: Fri, 16 Oct 2026 21:42:59 GMT
+Content-Length: 716
+
+{
+   "keyChange": "https://localhost:19810/rollover-account-key",
+   "meta": {
+      "caaIdentities": [
+         "pebble.letsencrypt.org"
+      ],
+      "externalAccountRequired": false,
+      "profiles": {
+         "default": "The profile you know and love",
+         "shortlived": "A short-lived cert profile, without actual enforcement"
+      },
+      "termsOfService": "data:text/plain,Do%20what%20thou%20wilt"
+   },
+   "newAccount": "https://localhost:19810/sign-me-up",
+   "newNonce": "https://localhost:19810/nonce-plz",
+   "newOrder": "https://localhost:19810/order-plz",
+   "renewalInfo": "https://localhost:19810/draft-ietf-acme-ari-03/renewalInfo",
+   "revokeCert": "https://localhost:19810/revoke-cert"
+}
+2026-10-16 21:42:59,141:DEBUG:acme.client:Requesting fresh nonce
+2026-10-16 21:42:59,141:DEBUG:acme.client:Sending HEAD request to https://localhost:19810/nonce-plz.
+2026-10-16 21:42:59,142:DEBUG:urllib3.connectionpool:https://localhost:19810 "HEAD /nonce-plz HTTP/1.1" 200 0
+2026-10-16 21:42:59,143:DEBUG:acme.client:Received response:
+HTTP 200
+Cache-Control: public, max-age=0, no-cache
+Link: <https://localhost:19810/dir>;rel="index"
+Replay-Nonce: jZ-0cfee4drUa4e_MNf4AA
+Date: Fri, 16 Oct 2026 21:42:59 GMT
+
+
+2026-10-16 21:42:59,143:DEBUG:acme.client:Storing nonce: jZ-0cfee4drUa4e_MNf4AA
+2026-10-16 21:42:59,143:DEBUG:acme.client:JWS payload:
+b'{\n  "termsOfServiceAgreed": true\n}'
+2026-10-16 21:42:59,144:DEBUG:acme.client:Sending POST request to https://localhost:19810/sign-me-up:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAiandrIjogeyJuIjogInNYV0l2NFF1bTh5US1OLWtOcHA5TFk2eHNjVlhKMW5MdkRWYVNfMzdoOHVkRlVQREFqSEF6M2VGZl9SQVpFWUJEVUlUcXRKVWlCNHpxWW1qNFRDOHNlX1hVV2w2cXFpNUd3c04tamJHbzlPNUlkUGF1VkR5R1pfbFlvSmlhMFl6TU5Ecm9vMF92alBZVmxOZEhESTlIZTNlLXhiZU1weEVpSHNQZ0tnQVJybkRyR2VNbGhjaGEyV3JONHEwYmdfMnJYcWVZMEdQZHJJRXhiai1NbTk0c191clBicklYeDUtZkRmMmJSR1JndDRhalJ6UEFFYXJFbzdZZUYwUmxpVkZrcDJqQ0hZM0VQbVFTeTdyY2JSMlF5RVlyRXNfR0Z0RWpWQV9QUmZsT2sydHVyOTdqcnpvei01NVZ2YW1rQVZuLWdGU3NCNFB6MGlhc1hnRThjbEtKUSIsICJlIjogIkFRQUIiLCAia3R5IjogIlJTQSJ9LCAibm9uY2UiOiAialotMGNmZWU0ZHJVYTRlX01OZjRBQSIsICJ1cmwiOiAiaHR0cHM6Ly9sb2NhbGhvc3Q6MTk4MTAvc2lnbi1tZS11cCJ9",
+  "signature": "Yus5hSdyYas7xUNxLD4zDMvPlLAgte0PKMvZKLTcOuDNrkwm4v-6otWSaTz-ji8V1j0k0RuuTZgXrzfQ5KZCRE0XJyR1Eo1YMmvWxdpLAj135Ey0R6xVx3YSpnK_PIgAZQpcH37C4Z8U2-AYWNxpk8qYprih8knodBhRg74-k9lIKrAyXPDjQFk0K4l47jfUkniQbx4y3A92eUZ8UacY5hl6V3TGy6CCUqWmSfw2qcL_eAvjmsB67lt9qfSHETWacBIStQAqWoLd1fytOauSr1NGVe2Xa9Ihi3cui6dKMrDFnMp3T9Mk9OTlBrnQeHQlZbIalhK_is_5VFXAtQLZJg",
+  "payload": "ewogICJ0ZXJtc09mU2VydmljZUFncmVlZCI6IHRydWUKfQ"
+}
+2026-10-16 21:42:59,147:DEBUG:urllib3.connectionpool:https://localhost:19810 "POST /sign-me-up HTTP/1.1" 201 506
+2026-10-16 21:42:59,147:DEBUG:acme.client:Received response:
+HTTP 201
+Cache-Control: public, max-age=0, no-cache
+Content-Type: application/json; charset=utf-8
+Link: <https://localhost:19810/dir>;rel="index"
+Location: https://localhost:19810/my-account/2536f9b86024bf11
+Replay-Nonce: 7LSjIBRx_m3f6kkD_-Jijg
+Date: Fri, 16 Oct 2026 21:42:59 GMT
+Content-Length: 506
+
+{
+   "status": "valid",
+   "orders": "https://localhost:19810/list-orderz/2536f9b86024bf11",
+   "key": {
+      "kty": "RSA",
+      "n": "sXWIv4Qum8yQ-N-kNpp9LY6xscVXJ1nLvDVaS_37h8udFUPDAjHAz3eFf_RAZEYBDUITqtJUiB4zqYmj4TC8se_XUWl6qqi5GwsN-jbGo9O5IdPauVDyGZ_lYoJia0YzMNDroo0_vjPYVlNdHDI9He3e-xbeMpxEiHsPgKgARrnDrGeMlhcha2WrN4q0bg_2rXqeY0GPdrIExbj-Mm94s_urPbrIXx5-fDf2bRGRgt4ajRzPAEarEo7YeF0RliVFkp2jCHY3EPmQSy7rcbR2QyEYrEs_GFtEjVA_PRflOk2tur97jrzoz-55VvamkAVn-gFSsB4Pz0iasXgE8clKJQ",
+      "e": "AQAB"
+   }
+}
+2026-10-16 21:42:59,147:DEBUG:acme.client:Storing nonce: 7LSjIBRx_m3f6kkD_-Jijg
+2026-10-16 21:42:59,148:DEBUG:certbot._internal.display.obj:Notifying user: Account registered.
+2026-10-16 21:42:59,148:DEBUG:certbot._internal.main:Picked account: <Account(RegistrationResource(body=Registration(key=JWKRSA(key=<ComparableRSAKey(<cryptography.hazmat.bindings._rust.openssl.rsa.RSAPublicKey object at 0x7c81d3d26630>)>), contact=(), agreement=None, status='valid', terms_of_service_agreed=None, only_return_existing=None, external_account_binding=None), uri='https://localhost:19810/my-account/2536f9b86024bf11', new_authzr_uri=None, terms_of_service=None), ed6743d480659003cdb5949d5000db58, Meta(creation_dt=datetime.datetime(2026, 10, 16, 21, 42, 59, tzinfo=<UTC>), creation_host='TL-Dell7650-004.localdomain', register_to_eff=None))>
+2026-10-16 21:42:59,149:DEBUG:certbot._internal.display.obj:Notifying user: Requesting a certificate for glueless-20261016t214245z-0048b3.issuance.glueless.test
+2026-10-16 21:42:59,150:DEBUG:acme.client:JWS payload:
+b'{\n  "identifiers": [\n    {\n      "type": "dns",\n      "value": "glueless-20261016t214245z-0048b3.issuance.glueless.test"\n    }\n  ]\n}'
+2026-10-16 21:42:59,151:DEBUG:acme.client:Sending POST request to https://localhost:19810/order-plz:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vbG9jYWxob3N0OjE5ODEwL215LWFjY291bnQvMjUzNmY5Yjg2MDI0YmYxMSIsICJub25jZSI6ICI3TFNqSUJSeF9tM2Y2a2tEXy1KaWpnIiwgInVybCI6ICJodHRwczovL2xvY2FsaG9zdDoxOTgxMC9vcmRlci1wbHoifQ",
+  "signature": "VxqjsNxSd2b77F5KORqJX9Nf1vdaywkA9QzsowfTFOk8QF9qP5_bWCUg0rqLQrG9Fn4jlB9KRvnkANsuiX5QMUraf2GaQ-KgnfkED3DyOnOmB5EMdZh_7zog4_iDtxjAYNZVSMIJbpYrv81me6bstkPR_hKNEjxTZ2E6yOL-OL73XoiM9pu5NXlREdVBAXWt-_tVwFahSR9j4-85vyPaIRrbq-apQpZSe6q-EijpE5Dwj2vZEXglu9doZriXVvbVy-spsiX2BgNC4Jn9g-WlX90ww9mIH1uLXIQqa3MF4oA3c6s5LgHQw8qQRaVg6Rtx76aZRp2piOOnqWF3eN1S6w",
+  "payload": "ewogICJpZGVudGlmaWVycyI6IFsKICAgIHsKICAgICAgInR5cGUiOiAiZG5zIiwKICAgICAgInZhbHVlIjogImdsdWVsZXNzLTIwMjYxMDE2dDIxNDI0NXotMDA0OGIzLmlzc3VhbmNlLmdsdWVsZXNzLnRlc3QiCiAgICB9CiAgXQp9"
+}
+2026-10-16 21:42:59,153:DEBUG:urllib3.connectionpool:https://localhost:19810 "POST /order-plz HTTP/1.1" 201 446
+2026-10-16 21:42:59,153:DEBUG:acme.client:Received response:
+HTTP 201
+Cache-Control: public, max-age=0, no-cache
+Content-Type: application/json; charset=utf-8
+Link: <https://localhost:19810/dir>;rel="index"
+Location: https://localhost:19810/my-order/pl6WfcfUsDvRkRiz3brfwFHD9KCWan_aT1XQSGZTqXQ
+Replay-Nonce: ADQ4xA6HjRsUojL16XkMcA
+Date: Fri, 16 Oct 2026 21:42:59 GMT
+Content-Length: 446
+
+{
+   "status": "pending",
+   "expires": "2026-10-17T21:42:59Z",
+   "identifiers": [
+      {
+         "type": "dns",
+         "value": "glueless-20261016t214245z-0048b3.issuance.glueless.test"
+      }
+   ],
+   "profile": "shortlived",
+   "finalize": "https://localhost:19810/finalize-order/pl6WfcfUsDvRkRiz3brfwFHD9KCWan_aT1XQSGZTqXQ",
+   "authorizations": [
+      "https://localhost:19810/authZ/2XL2e9VxSRmnD-c_UoXvOHyT2rC7HFZKTkdU8-AqK6k"
+   ]
+}
+2026-10-16 21:42:59,153:DEBUG:acme.client:Storing nonce: ADQ4xA6HjRsUojL16XkMcA
+2026-10-16 21:42:59,154:DEBUG:acme.client:JWS payload:
+b''
+2026-10-16 21:42:59,155:DEBUG:acme.client:Sending POST request to https://localhost:19810/authZ/2XL2e9VxSRmnD-c_UoXvOHyT2rC7HFZKTkdU8-AqK6k:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vbG9jYWxob3N0OjE5ODEwL215LWFjY291bnQvMjUzNmY5Yjg2MDI0YmYxMSIsICJub25jZSI6ICJBRFE0eEE2SGpSc1VvakwxNlhrTWNBIiwgInVybCI6ICJodHRwczovL2xvY2FsaG9zdDoxOTgxMC9hdXRoWi8yWEwyZTlWeFNSbW5ELWNfVW9Ydk9IeVQyckM3SEZaS1RrZFU4LUFxSzZrIn0",
+  "signature": "oL0pmXfjym_Bz-_m96kQmUeNhKPQWiy693cuTFMmDkactIQLsM64SXSkkSc-2eLNLiejExPyg0auHkEK1Ckc6fVOLWTfr88578Hirt7rRQSjEACfpi8swkut6vH5UZlQLXY2WT61VNMEUwF4koDvTJ0eGt6CA44vC7Gc_VAnlYGS-ZyBhOzlGhJPzkpaLiOtdzIWkk439r7OqPrOoZxRz1m42czGnu-3SBNIsdffB3UbDI38m7pYtwjutLCehCfzQDBj9qQv1wsWwOosnxqjWo7LKV_wyPYSW9trISjBbSyBOQVwrj7vuD2nh6aMvGJFfttB8PEXtZYACRcAjkYFtQ",
+  "payload": ""
+}
+2026-10-16 21:42:59,156:DEBUG:urllib3.connectionpool:https://localhost:19810 "POST /authZ/2XL2e9VxSRmnD-c_UoXvOHyT2rC7HFZKTkdU8-AqK6k HTTP/1.1" 200 1480
+2026-10-16 21:42:59,156:DEBUG:acme.client:Received response:
+HTTP 200
+Cache-Control: public, max-age=0, no-cache
+Content-Type: application/json; charset=utf-8
+Link: <https://localhost:19810/dir>;rel="index"
+Replay-Nonce: aPYYqBxLcJ8RSuXeb_bIPA
+Date: Fri, 16 Oct 2026 21:42:59 GMT
+Content-Length: 1480
+
+{
+   "status": "pending",
+   "identifier": {
+      "type": "dns",
+      "value": "glueless-20261016t214245z-0048b3.issuance.glueless.test"
+   },
+   "challenges": [
+      {
+         "type": "dns-persist-01",
+         "url": "https://localhost:19810/chalZ/At0AE2X48Z1tTTTM8z9XfYEDBv6iOXwPkPgVDtgMNN0",
+         "status": "pending",
+         "accounturi": "https://localhost:19810/my-account/2536f9b86024bf11",
+         "issuer-domain-names": [
+            "pebble.letsencrypt.org"
+         ]
+      },
+      {
+         "type": "dns-01",
+         "url": "https://localhost:19810/chalZ/oMiLthvVW-6ky6Ey2pzlx-RZqvbdxF8mPxEPpnubjVU",
+         "token": "HScSpInZgDLyXDApf4HQLGNWq6LuWnwxasx2grQc0LA",
+         "status": "pending"
+      },
+      {
+         "type": "tls-alpn-01",
+         "url": "https://localhost:19810/chalZ/Qdw1sF2IquIRi9Kxap4fRTMwkgOm8tmM4wXCZd1kS4o",
+         "token": "jzI6wI--p_aMl_79rH1EFfHPdq7whKbO8iih1EJz2Cc",
+         "status": "pending"
+      },
+      {
+         "type": "dns-account-01",
+         "url": "https://localhost:19810/chalZ/vQJBxdIPzlg4FJhij6xNTTD3DWYiXBIPZUdEx7JJWag",
+         "token": "2P9R734gAZkg21xW9VRK0MEqcVpFf3VPZlrEuxeroJM",
+         "status": "pending"
+      },
+      {
+         "type": "http-01",
+         "url": "https://localhost:19810/chalZ/xFEw5WV_Wa30OVuWc91Ku29PC5GEItnjOW8lgwiyaj4",
+         "token": "NpvDyctS0INs8FDTG-PXoxdUUUy3rFzXQpyBMhyzdQE",
+         "status": "pending"
+      }
+   ],
+   "expires": "2026-10-16T22:42:59Z"
+}
+2026-10-16 21:42:59,156:DEBUG:acme.client:Storing nonce: aPYYqBxLcJ8RSuXeb_bIPA
+2026-10-16 21:42:59,157:DEBUG:acme.challenges:dns-persist-01 was not recognized, full message: {'type': 'dns-persist-01', 'url': 'https://localhost:19810/chalZ/At0AE2X48Z1tTTTM8z9XfYEDBv6iOXwPkPgVDtgMNN0', 'status': 'pending', 'accounturi': 'https://localhost:19810/my-account/2536f9b86024bf11', 'issuer-domain-names': ['pebble.letsencrypt.org']}
+2026-10-16 21:42:59,157:DEBUG:acme.challenges:dns-account-01 was not recognized, full message: {'type': 'dns-account-01', 'url': 'https://localhost:19810/chalZ/vQJBxdIPzlg4FJhij6xNTTD3DWYiXBIPZUdEx7JJWag', 'token': '2P9R734gAZkg21xW9VRK0MEqcVpFf3VPZlrEuxeroJM', 'status': 'pending'}
+2026-10-16 21:42:59,157:INFO:certbot._internal.auth_handler:Performing the following challenges:
+2026-10-16 21:42:59,157:INFO:certbot._internal.auth_handler:http-01 challenge for glueless-20261016t214245z-0048b3.issuance.glueless.test
+2026-10-16 21:42:59,157:INFO:certbot._internal.plugins.webroot:Using the webroot path /home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/webroot for all unmatched domains.
+2026-10-16 21:42:59,157:DEBUG:certbot._internal.plugins.webroot:Creating root challenges validation dir at /home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/webroot/.well-known/acme-challenge
+2026-10-16 21:42:59,158:DEBUG:certbot._internal.plugins.webroot:Attempting to save validation to /home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/webroot/.well-known/acme-challenge/NpvDyctS0INs8FDTG-PXoxdUUUy3rFzXQpyBMhyzdQE
+2026-10-16 21:42:59,158:DEBUG:acme.client:JWS payload:
+b'{}'
+2026-10-16 21:42:59,159:DEBUG:acme.client:Sending POST request to https://localhost:19810/chalZ/xFEw5WV_Wa30OVuWc91Ku29PC5GEItnjOW8lgwiyaj4:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vbG9jYWxob3N0OjE5ODEwL215LWFjY291bnQvMjUzNmY5Yjg2MDI0YmYxMSIsICJub25jZSI6ICJhUFlZcUJ4TGNKOFJTdVhlYl9iSVBBIiwgInVybCI6ICJodHRwczovL2xvY2FsaG9zdDoxOTgxMC9jaGFsWi94RkV3NVdWX1dhMzBPVnVXYzkxS3UyOVBDNUdFSXRuak9XOGxnd2l5YWo0In0",
+  "signature": "ak3bkq5Q4z7wFYZGdLml6tI8Wj8qP0do1YeuWaHK3BKgnZrMzKlb5oZPNffBH41XHj6Py37FXuEh_RrlXO8tGRdXeBVbxYuqFOWrBli-fTt5BqAr1mN7bKNMcC-Znkt8Bs6WG6skmOCaDQjdJ9OhVYCNvzJGOzBoVj-WA6l-hxXekOrpBx6Tx0zE3wDadLLuHBfUTXWbeRck846fOjMdLIboX8L_nuGiRfcdfIS7NYGQNwbpZ2lftJfu2V3WICVb3A-GovOhV4zhGL2ohfBqN2eS1J7AzbiBHdLYJoS1K6LEkT8fig6HN29XGEQakpDWWdqyQ8RudzzEq6esxZYRUw",
+  "payload": "e30"
+}
+2026-10-16 21:42:59,160:DEBUG:urllib3.connectionpool:https://localhost:19810 "POST /chalZ/xFEw5WV_Wa30OVuWc91Ku29PC5GEItnjOW8lgwiyaj4 HTTP/1.1" 200 197
+2026-10-16 21:42:59,160:DEBUG:acme.client:Received response:
+HTTP 200
+Cache-Control: public, max-age=0, no-cache
+Content-Type: application/json; charset=utf-8
+Link: <https://localhost:19810/dir>;rel="index", <https://localhost:19810/authZ/2XL2e9VxSRmnD-c_UoXvOHyT2rC7HFZKTkdU8-AqK6k>;rel="up"
+Replay-Nonce: iaoEwXn-0mJ-RMLDXGm2lg
+Date: Fri, 16 Oct 2026 21:42:59 GMT
+Content-Length: 197
+
+{
+   "type": "http-01",
+   "url": "https://localhost:19810/chalZ/xFEw5WV_Wa30OVuWc91Ku29PC5GEItnjOW8lgwiyaj4",
+   "token": "NpvDyctS0INs8FDTG-PXoxdUUUy3rFzXQpyBMhyzdQE",
+   "status": "processing"
+}
+2026-10-16 21:42:59,161:DEBUG:acme.client:Storing nonce: iaoEwXn-0mJ-RMLDXGm2lg
+2026-10-16 21:42:59,161:INFO:certbot._internal.auth_handler:Waiting for verification...
+2026-10-16 21:43:00,161:DEBUG:acme.client:JWS payload:
+b''
+2026-10-16 21:43:00,164:DEBUG:acme.client:Sending POST request to https://localhost:19810/authZ/2XL2e9VxSRmnD-c_UoXvOHyT2rC7HFZKTkdU8-AqK6k:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vbG9jYWxob3N0OjE5ODEwL215LWFjY291bnQvMjUzNmY5Yjg2MDI0YmYxMSIsICJub25jZSI6ICJpYW9Fd1huLTBtSi1STUxEWEdtMmxnIiwgInVybCI6ICJodHRwczovL2xvY2FsaG9zdDoxOTgxMC9hdXRoWi8yWEwyZTlWeFNSbW5ELWNfVW9Ydk9IeVQyckM3SEZaS1RrZFU4LUFxSzZrIn0",
+  "signature": "GSUOQJCtPgGVTbC0evXGdFKONmCP0mKC_lcg32fs6lgqNS9C2IQtVH5tqelQu8CXwo10lEbq8ISG8ay3kC3pi6Mx13DbtAKrs4LjFerJG-oa6I-iGCEU8NW4etVGpgO-8cIOtjP6yDeLJ7THVA-3M9YSN-KBkiPXWVN0dEj92KTy_oabqF9qPV3atDAW3m9h59PQplzJXB5ZOnjeo7hccg9o9ZOq4bAiW_AWB41QW8Onp_hYq2bJANtSKmfcIVU-Vvk0XkIPhj7X_nvx1tfp-wacynP7V1NdFlKtmRt3k8j87pG9q-PjekH4AWiUoIQTG8a0e2cskgGhAC-gHPtnDg",
+  "payload": ""
+}
+2026-10-16 21:43:00,170:DEBUG:urllib3.connectionpool:https://localhost:19810 "POST /authZ/2XL2e9VxSRmnD-c_UoXvOHyT2rC7HFZKTkdU8-AqK6k HTTP/1.1" 200 481
+2026-10-16 21:43:00,171:DEBUG:acme.client:Received response:
+HTTP 200
+Cache-Control: public, max-age=0, no-cache
+Content-Type: application/json; charset=utf-8
+Link: <https://localhost:19810/dir>;rel="index"
+Replay-Nonce: 0ph_lNFLSyI6tbXB6k7_kg
+Date: Fri, 16 Oct 2026 21:43:00 GMT
+Content-Length: 481
+
+{
+   "status": "valid",
+   "identifier": {
+      "type": "dns",
+      "value": "glueless-20261016t214245z-0048b3.issuance.glueless.test"
+   },
+   "challenges": [
+      {
+         "type": "http-01",
+         "url": "https://localhost:19810/chalZ/xFEw5WV_Wa30OVuWc91Ku29PC5GEItnjOW8lgwiyaj4",
+         "token": "NpvDyctS0INs8FDTG-PXoxdUUUy3rFzXQpyBMhyzdQE",
+         "status": "valid",
+         "validated": "2026-10-16T21:42:59Z"
+      }
+   ],
+   "expires": "2026-10-16T22:42:59Z"
+}
+2026-10-16 21:43:00,171:DEBUG:acme.client:Storing nonce: 0ph_lNFLSyI6tbXB6k7_kg
+2026-10-16 21:43:00,172:DEBUG:certbot._internal.error_handler:Calling registered functions
+2026-10-16 21:43:00,172:INFO:certbot._internal.auth_handler:Cleaning up challenges
+2026-10-16 21:43:00,172:DEBUG:certbot._internal.plugins.webroot:Removing /home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/webroot/.well-known/acme-challenge/NpvDyctS0INs8FDTG-PXoxdUUUy3rFzXQpyBMhyzdQE
+2026-10-16 21:43:00,173:DEBUG:certbot._internal.plugins.webroot:All challenges cleaned up
+2026-10-16 21:43:00,173:DEBUG:certbot._internal.client:CSR: CSR(file=None, data=b'-----BEGIN CERTIFICATE REQUEST-----\nMIIBEDCBtwIBADAAMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEl1y4m6S1y936\ncwdoBQiKHrKsT9pOPzEnqWRQBlSEf5GQ3v7/KZiA3Ur9UWhlRp6/DbkB9HVpL5OP\n0NS35NhSaaBVMFMGCSqGSIb3DQEJDjFGMEQwQgYDVR0RBDswOYI3Z2x1ZWxlc3Mt\nMjAyNjEwMTZ0MjE0MjQ1ei0wMDQ4YjMuaXNzdWFuY2UuZ2x1ZWxlc3MudGVzdDAK\nBggqhkjOPQQDAgNIADBFAiEA528pe925TXZfljMFRbDYCbTG9r3y0l9nhlcoCQBC\nMgQCIGvobizKXNsl0Fi/MacTeYF6Z5BHQVoieAKVcKpLkojX\n-----END CERTIFICATE REQUEST-----\n', form='pem')
+2026-10-16 21:43:00,175:DEBUG:certbot._internal.client:Will poll for certificate issuance until 2026-10-16 21:44:30.175057
+2026-10-16 21:43:00,175:DEBUG:acme.client:JWS payload:
+b'{\n  "csr": "MIIBEDCBtwIBADAAMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEl1y4m6S1y936cwdoBQiKHrKsT9pOPzEnqWRQBlSEf5GQ3v7_KZiA3Ur9UWhlRp6_DbkB9HVpL5OP0NS35NhSaaBVMFMGCSqGSIb3DQEJDjFGMEQwQgYDVR0RBDswOYI3Z2x1ZWxlc3MtMjAyNjEwMTZ0MjE0MjQ1ei0wMDQ4YjMuaXNzdWFuY2UuZ2x1ZWxlc3MudGVzdDAKBggqhkjOPQQDAgNIADBFAiEA528pe925TXZfljMFRbDYCbTG9r3y0l9nhlcoCQBCMgQCIGvobizKXNsl0Fi_MacTeYF6Z5BHQVoieAKVcKpLkojX"\n}'
+2026-10-16 21:43:00,178:DEBUG:acme.client:Sending POST request to https://localhost:19810/finalize-order/pl6WfcfUsDvRkRiz3brfwFHD9KCWan_aT1XQSGZTqXQ:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vbG9jYWxob3N0OjE5ODEwL215LWFjY291bnQvMjUzNmY5Yjg2MDI0YmYxMSIsICJub25jZSI6ICIwcGhfbE5GTFN5STZ0YlhCNms3X2tnIiwgInVybCI6ICJodHRwczovL2xvY2FsaG9zdDoxOTgxMC9maW5hbGl6ZS1vcmRlci9wbDZXZmNmVXNEdlJrUml6M2JyZndGSEQ5S0NXYW5fYVQxWFFTR1pUcVhRIn0",
+  "signature": "sSjLhAAODho2h7gVN_EHv_ZJGn03AkWEy2aTjQHLUF_Nee-IFknn3_1zUs4mbiiqkz3tt00eU1NITGRvA64wptvOK9aTWQv1iEQLVqnYzUnEFbNtbSVYoUr_-FAuGkn0F2pqwT8HOd5U8NWq0CdSQgb278loEwkXyiqjutI_XFEMDF21vGg2Xu5tgFdu42cjIxxl4s-g49RoNz37DQV7ftrW2GvP8brEjsux_akfd94WBtbmumilAx3FQ9GMy5pPU0cA9sJZOcLTs50Py8eXVVLOvvWOhRzCANSlFJXq-lK-oEl8Pz84NDSmBC3LAPhRVw12XqOo7Ot7seCyUcxaXQ",
+  "payload": "ewogICJjc3IiOiAiTUlJQkVEQ0J0d0lCQURBQU1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRWwxeTRtNlMxeTkzNmN3ZG9CUWlLSHJLc1Q5cE9QekVucVdSUUJsU0VmNUdRM3Y3X0taaUEzVXI5VVdobFJwNl9EYmtCOUhWcEw1T1AwTlMzNU5oU2FhQlZNRk1HQ1NxR1NJYjNEUUVKRGpGR01FUXdRZ1lEVlIwUkJEc3dPWUkzWjJ4MVpXeGxjM010TWpBeU5qRXdNVFowTWpFME1qUTFlaTB3TURRNFlqTXVhWE56ZFdGdVkyVXVaMngxWld4bGMzTXVkR1Z6ZERBS0JnZ3Foa2pPUFFRREFnTklBREJGQWlFQTUyOHBlOTI1VFhaZmxqTUZSYkRZQ2JURzlyM3kwbDluaGxjb0NRQkNNZ1FDSUd2b2JpektYTnNsMEZpX01hY1RlWUY2WjVCSFFWb2llQUtWY0twTGtvalgiCn0"
+}
+2026-10-16 21:43:00,182:DEBUG:urllib3.connectionpool:https://localhost:19810 "POST /finalize-order/pl6WfcfUsDvRkRiz3brfwFHD9KCWan_aT1XQSGZTqXQ HTTP/1.1" 200 449
+2026-10-16 21:43:00,183:DEBUG:acme.client:Received response:
+HTTP 200
+Cache-Control: public, max-age=0, no-cache
+Content-Type: application/json; charset=utf-8
+Link: <https://localhost:19810/dir>;rel="index"
+Replay-Nonce: XhbqP0UMI1RvNeGwTQmS5g
+Retry-After: 5
+Date: Fri, 16 Oct 2026 21:43:00 GMT
+Content-Length: 449
+
+{
+   "status": "processing",
+   "expires": "2026-10-17T21:42:59Z",
+   "identifiers": [
+      {
+         "type": "dns",
+         "value": "glueless-20261016t214245z-0048b3.issuance.glueless.test"
+      }
+   ],
+   "profile": "shortlived",
+   "finalize": "https://localhost:19810/finalize-order/pl6WfcfUsDvRkRiz3brfwFHD9KCWan_aT1XQSGZTqXQ",
+   "authorizations": [
+      "https://localhost:19810/authZ/2XL2e9VxSRmnD-c_UoXvOHyT2rC7HFZKTkdU8-AqK6k"
+   ]
+}
+2026-10-16 21:43:00,183:DEBUG:acme.client:Storing nonce: XhbqP0UMI1RvNeGwTQmS5g
+2026-10-16 21:43:01,184:DEBUG:acme.client:JWS payload:
+b''
+2026-10-16 21:43:01,187:DEBUG:acme.client:Sending POST request to https://localhost:19810/my-order/pl6WfcfUsDvRkRiz3brfwFHD9KCWan_aT1XQSGZTqXQ:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vbG9jYWxob3N0OjE5ODEwL215LWFjY291bnQvMjUzNmY5Yjg2MDI0YmYxMSIsICJub25jZSI6ICJYaGJxUDBVTUkxUnZOZUd3VFFtUzVnIiwgInVybCI6ICJodHRwczovL2xvY2FsaG9zdDoxOTgxMC9teS1vcmRlci9wbDZXZmNmVXNEdlJrUml6M2JyZndGSEQ5S0NXYW5fYVQxWFFTR1pUcVhRIn0",
+  "signature": "DrO3-FYUrLOcpQn5pH8bezFzBIVmEb0P0Qo-1NMRrdZ_t_I7AVTfZRhJK125OVjytZQojmT8NX1r79Pl4sw-aYvi3jjRYar_yH8lRrnujEtRa-uyiGSzM61RrKYRMBckeJSUXa_J2J_k2ylAbBOU2kH-vvJb7-pnYTWZRbd-1PRgocc5lbnIyE7ZvBjKkW24fNB4BOCiUMYY0IiUGyzsNs_f4AEjy64hTj4ZwYSk64JyTLNl9_yYwtO8ogeI9PnhUk9fiqrxc418tolYe_DMFiT3Lhg_WqcRN9sejU3oVX0dCGgMzSyvqEM6ZIGijkidAwia7KVNjpKhoCdkUZzpsQ",
+  "payload": ""
+}
+2026-10-16 21:43:01,190:DEBUG:urllib3.connectionpool:https://localhost:19810 "POST /my-order/pl6WfcfUsDvRkRiz3brfwFHD9KCWan_aT1XQSGZTqXQ HTTP/1.1" 200 512
+2026-10-16 21:43:01,191:DEBUG:acme.client:Received response:
+HTTP 200
+Cache-Control: public, max-age=0, no-cache
+Content-Type: application/json; charset=utf-8
+Link: <https://localhost:19810/dir>;rel="index"
+Replay-Nonce: -rGF9wHdUs_3LoX9T7tgCA
+Date: Fri, 16 Oct 2026 21:43:01 GMT
+Content-Length: 512
+
+{
+   "status": "valid",
+   "expires": "2026-10-17T21:42:59Z",
+   "identifiers": [
+      {
+         "type": "dns",
+         "value": "glueless-20261016t214245z-0048b3.issuance.glueless.test"
+      }
+   ],
+   "profile": "shortlived",
+   "finalize": "https://localhost:19810/finalize-order/pl6WfcfUsDvRkRiz3brfwFHD9KCWan_aT1XQSGZTqXQ",
+   "authorizations": [
+      "https://localhost:19810/authZ/2XL2e9VxSRmnD-c_UoXvOHyT2rC7HFZKTkdU8-AqK6k"
+   ],
+   "certificate": "https://localhost:19810/certZ/2eee98e2b3553494"
+}
+2026-10-16 21:43:01,191:DEBUG:acme.client:Storing nonce: -rGF9wHdUs_3LoX9T7tgCA
+2026-10-16 21:43:01,191:DEBUG:acme.client:JWS payload:
+b''
+2026-10-16 21:43:01,193:DEBUG:acme.client:Sending POST request to https://localhost:19810/certZ/2eee98e2b3553494:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vbG9jYWxob3N0OjE5ODEwL215LWFjY291bnQvMjUzNmY5Yjg2MDI0YmYxMSIsICJub25jZSI6ICItckdGOXdIZFVzXzNMb1g5VDd0Z0NBIiwgInVybCI6ICJodHRwczovL2xvY2FsaG9zdDoxOTgxMC9jZXJ0Wi8yZWVlOThlMmIzNTUzNDk0In0",
+  "signature": "aNCUQTwXPx_6FtkAB6x0HaKbpI2PPPvW6uLh2R6mNMuiiPaLC29FPGyXLTlty6L4DLMKrmAaWWwcYYQz1wr7mtzgQSwgoDFwhhUTJbpJu979RFVI0VVQjpPtFczRJa0Sr5uxe5thDDy5iwfAN_29kP8haq70R-v0lbV6YJRgS7rGT4M78OdSu4ctgU5b3jJ9_8LunGLY_NomRAkuSRllV_HCOyye3e5aGJq70tT9pHd2-ooEm_fPYjrvOLUU4vlsCmx-32aasWt59YitfFxh3D_OsAL4-t8dJLdpL0wpdCNPlpRmoo2E1kdY3kwGs0rTUPtS1xT5CmOH4i4no4jYQg",
+  "payload": ""
+}
+2026-10-16 21:43:01,195:DEBUG:urllib3.connectionpool:https://localhost:19810 "POST /certZ/2eee98e2b3553494 HTTP/1.1" 200 1320
+2026-10-16 21:43:01,195:DEBUG:acme.client:Received response:
+HTTP 200
+Cache-Control: public, max-age=0, no-cache
+Content-Type: application/pem-certificate-chain; charset=utf-8
+Link: <https://localhost:19810/dir>;rel="index"
+Replay-Nonce: aQF2YZ-NUXB2WJ9X1yOBZg
+Date: Fri, 16 Oct 2026 21:43:01 GMT
+Content-Length: 1320
+
+-----BEGIN CERTIFICATE-----
+MIIBvDCCAWOgAwIBAgIILu6Y4rNVNJQwCgYIKoZIzj0EAwIwKDEmMCQGA1UEAxMd
+UGViYmxlIEludGVybWVkaWF0ZSBDQSA1Y2E4NjAwHhcNMjYxMDE2MjE0MzAwWhcN
+MjYxMDIyMjE0MjU5WjAAMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEl1y4m6S1
+y936cwdoBQiKHrKsT9pOPzEnqWRQBlSEf5GQ3v7/KZiA3Ur9UWhlRp6/DbkB9HVp
+L5OP0NS35NhSaaOBnjCBmzAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYB
+BQUHAwEwDAYDVR0TAQH/BAIwADAfBgNVHSMEGDAWgBQLr+SjowTG5fUka24W/l0Q
+JK2vojBFBgNVHREBAf8EOzA5gjdnbHVlbGVzcy0yMDI2MTAxNnQyMTQyNDV6LTAw
+NDhiMy5pc3N1YW5jZS5nbHVlbGVzcy50ZXN0MAoGCCqGSM49BAMCA0cAMEQCIFZY
+KNHM4vL2SjCLznPkEvB2SZLhu/SJcMVDebiHWE23AiB4InKIhwsjPDXpfdzfxGbc
+kBLLWKs+9Or20UXcnmC2JQ==
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+MIIBuDCCAV6gAwIBAgIId1DAfZ/xDIwwCgYIKoZIzj0EAwIwIDEeMBwGA1UEAxMV
+UGViYmxlIFJvb3QgQ0EgM2E0ZWQ0MCAXDTI2MTAxNjIxNDI1N1oYDzIwNTYxMDE2
+MjE0MjU3WjAoMSYwJAYDVQQDEx1QZWJibGUgSW50ZXJtZWRpYXRlIENBIDVjYTg2
+MDBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABBqYbiZQZImRerlH93nkUywSNsuX
+bvwrFWVdUwlVAUbhY/y6TETY8EvJmt19z05fqPxdSyIi/cXlhcqnRVHj6lejeDB2
+MA4GA1UdDwEB/wQEAwIChDATBgNVHSUEDDAKBggrBgEFBQcDATAPBgNVHRMBAf8E
+BTADAQH/MB0GA1UdDgQWBBQLr+SjowTG5fUka24W/l0QJK2vojAfBgNVHSMEGDAW
+gBRCGzbPTbyxxkX0LzC10Dcuf/jRDTAKBggqhkjOPQQDAgNIADBFAiEA5Is+owng
+5eFBPU/M5AMZNFrKl1eTTedkDAIOQPGcY6kCIDjywy7JHbQrZtTbBkEMzhi5UTli
+3PE3U4Y7PfBLnCbe
+-----END CERTIFICATE-----
+
+2026-10-16 21:43:01,196:DEBUG:acme.client:Storing nonce: aQF2YZ-NUXB2WJ9X1yOBZg
+2026-10-16 21:43:01,196:INFO:certbot._internal.client:Non-standard path(s), might not work with crontab installed by your operating system package manager
+2026-10-16 21:43:01,197:DEBUG:certbot._internal.storage:Creating directory /home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/clients/20261016T214245Z-0048b3/glueless/config/archive.
+2026-10-16 21:43:01,197:DEBUG:certbot._internal.storage:Creating directory /home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/clients/20261016T214245Z-0048b3/glueless/config/live.
+2026-10-16 21:43:01,197:DEBUG:certbot._internal.storage:Writing README to /home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/clients/20261016T214245Z-0048b3/glueless/config/live/README.
+2026-10-16 21:43:01,198:DEBUG:certbot._internal.storage:Creating directory /home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/clients/20261016T214245Z-0048b3/glueless/config/archive/glueless-20261016t214245z-0048b3.issuance.glueless.test.
+2026-10-16 21:43:01,198:DEBUG:certbot._internal.storage:Creating directory /home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/clients/20261016T214245Z-0048b3/glueless/config/live/glueless-20261016t214245z-0048b3.issuance.glueless.test.
+2026-10-16 21:43:01,199:DEBUG:certbot._internal.storage:Writing certificate to /home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/clients/20261016T214245Z-0048b3/glueless/config/live/glueless-20261016t214245z-0048b3.issuance.glueless.test/cert.pem.
+2026-10-16 21:43:01,199:DEBUG:certbot._internal.storage:Writing private key to /home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/clients/20261016T214245Z-0048b3/glueless/config/live/glueless-20261016t214245z-0048b3.issuance.glueless.test/privkey.pem.
+2026-10-16 21:43:01,199:DEBUG:certbot._internal.storage:Writing chain to /home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/clients/20261016T214245Z-0048b3/glueless/config/live/glueless-20261016t214245z-0048b3.issuance.glueless.test/chain.pem.
+2026-10-16 21:43:01,199:DEBUG:certbot._internal.storage:Writing full chain to /home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/clients/20261016T214245Z-0048b3/glueless/config/live/glueless-20261016t214245z-0048b3.issuance.glueless.test/fullchain.pem.
+2026-10-16 21:43:01,199:DEBUG:certbot._internal.storage:Writing README to /home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/clients/20261016T214245Z-0048b3/glueless/config/live/glueless-20261016t214245z-0048b3.issuance.glueless.test/README.
+2026-10-16 21:43:01,213:DEBUG:certbot.configuration:Var account=ed6743d480659003cdb5949d5000db58 (set by user).
+2026-10-16 21:43:01,213:DEBUG:certbot.configuration:Var pref_challs=['http-01'] (set by user).
+2026-10-16 21:43:01,213:DEBUG:certbot.configuration:Var config_dir=/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/clients/20261016T214245Z-0048b3/glueless/config (set by user).
+2026-10-16 21:43:01,213:DEBUG:certbot.configuration:Var work_dir=/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/clients/20261016T214245Z-0048b3/glueless/work (set by user).
+2026-10-16 21:43:01,213:DEBUG:certbot.configuration:Var logs_dir=/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/clients/20261016T214245Z-0048b3/glueless/logs (set by user).
+2026-10-16 21:43:01,213:DEBUG:certbot.configuration:Var server=https://localhost:19810/dir (set by user).
+2026-10-16 21:43:01,213:DEBUG:certbot._internal.plugins.selection:Requested authenticator webroot and installer None
+2026-10-16 21:43:01,213:DEBUG:certbot._internal.plugins.selection:Requested authenticator webroot and installer None
+2026-10-16 21:43:01,213:DEBUG:certbot.configuration:Var webroot_path=['/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/webroot'] (set by user).
+2026-10-16 21:43:01,213:DEBUG:certbot.configuration:Var webroot_map={'glueless-20261016t214245z-0048b3.issuance.glueless.test': '/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/webroot'} (set by user).
+2026-10-16 21:43:01,214:DEBUG:certbot._internal.storage:Writing new config /home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/clients/20261016T214245Z-0048b3/glueless/config/renewal/glueless-20261016t214245z-0048b3.issuance.glueless.test.conf.
+2026-10-16 21:43:01,216:DEBUG:certbot._internal.display.obj:Notifying user: 
+Successfully received certificate.
+Certificate is saved at: /home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/clients/20261016T214245Z-0048b3/glueless/config/live/glueless-20261016t214245z-0048b3.issuance.glueless.test/fullchain.pem
+Key is saved at:         /home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/clients/20261016T214245Z-0048b3/glueless/config/live/glueless-20261016t214245z-0048b3.issuance.glueless.test/privkey.pem
+This certificate expires on 2026-10-22.
+These files will be updated when the certificate renews.
+Certbot has set up a scheduled task to automatically renew this certificate in the background.
+2026-10-16 21:43:01,217:DEBUG:certbot._internal.display.obj:Notifying user: If you like Certbot, please consider supporting our work by:
+ * Donating to ISRG / Let's Encrypt:   https://letsencrypt.org/donate
+ * Donating to EFF:                    https://eff.org/donate-le

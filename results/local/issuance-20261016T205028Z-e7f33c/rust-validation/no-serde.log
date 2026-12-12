@@ -1,0 +1,28 @@
+    Checking hickory-resolver v0.27.0-alpha.1 (/home/ca0977/ece498-acme-lab/hickory-dns/crates/resolver)
+warning: unused import: `std::collections::HashMap`
+  --> crates/resolver/src/recursor/mod.rs:10:5
+   |
+10 | use std::collections::HashMap;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `info`
+  --> crates/resolver/src/recursor/mod.rs:33:15
+   |
+33 | use tracing::{info, warn};
+   |               ^^^^
+
+warning: method `with_required_authentication` is never used
+   --> crates/resolver/src/name_server_pool.rs:118:19
+    |
+ 67 | impl<P: ConnectionProvider> NameServerPool<P> {
+    | --------------------------------------------- method in this implementation
+...
+118 |     pub(crate) fn with_required_authentication(mut self) -> Self {
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `hickory-resolver` (lib) generated 3 warnings (run `cargo fix --lib -p hickory-resolver` to apply 2 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.97s

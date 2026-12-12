@@ -1,0 +1,22 @@
+{
+    "CommandId": "a3f0253b-cab3-4753-8c92-4938e85d25b0",
+    "InstanceId": "i-0341ebaee4f783a99",
+    "Comment": "ECE498 retry budget handoff",
+    "DocumentName": "AWS-RunShellScript",
+    "DocumentVersion": "$DEFAULT",
+    "PluginName": "aws:runShellScript",
+    "ResponseCode": 0,
+    "ExecutionStartDateTime": "2026-12-04T17:00:55.907Z",
+    "ExecutionElapsedTime": "PT50.658S",
+    "ExecutionEndDateTime": "2026-12-04T17:01:45.907Z",
+    "Status": "Success",
+    "StatusDetails": "Success",
+    "StandardOutputContent": "active\nea2bdb302874cc545152cb15816896f5584384b4cdc2319be5e24aa0278bedf6  /proc/13606/exe\nbefore PID=13606 2026-12-04T17:01:37.009868114Z\n\n; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> @127.0.0.1 -p 5304 before.lab.test. A +tries=1 +time=6\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 55795\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; QUESTION SECTION:\n;before.lab.test.\t\tIN\tA\n\n;; ANSWER SECTION:\nbefore.lab.test.\t30\tIN\tA\t10.49.1.20\n\n;; Query time: 320 msec\n;; SERVER: 127.0.0.1#5304(127.0.0.1) (UDP)\n;; WHEN: Fri Dec 04 17:01:37 UTC 2026\n;; MSG SIZE  rcvd: 75\n\nafter PID=13606 2026-12-04T17:01:44.010109201Z\n\n; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> @127.0.0.1 -p 5304 after.lab.test. A +tries=1 +time=6\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 33844\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; QUESTION SECTION:\n;after.lab.test.\t\t\tIN\tA\n\n;; ANSWER SECTION:\nafter.lab.test.\t\t30\tIN\tA\t10.49.1.20\n\n;; Query time: 2510 msec\n;; SERVER: 127.0.0.1#5304(127.0.0.1) (UDP)\n;; WHEN: Fri Dec 04 17:01:46 UTC 2026\n;; MSG SIZE  rcvd: 73\n\n",
+    "StandardOutputUrl": "",
+    "StandardErrorContent": "Running as unit: ece498-retry-1796403697.service; invocation ID: 7733137128f5470bbdb8bb0bcf555974\n",
+    "StandardErrorUrl": "",
+    "CloudWatchOutputConfig": {
+        "CloudWatchLogGroupName": "",
+        "CloudWatchOutputEnabled": false
+    }
+}

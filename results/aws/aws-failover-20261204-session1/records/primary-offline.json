@@ -1,0 +1,10 @@
+[
+  {
+    "instance": "i-0e71afe66b16976c6",
+    "status": "Success",
+    "command": "8174c1c3-17b7-44b2-be17-7274eceb9099",
+    "output": "ece498-failover-dns\nPrimary DoQ listener stopped: 2026-12-04T15:49:17Z\nDoT running=true\n",
+    "start": "2026-12-04T15:49:17.630000+00:00",
+    "end": "2026-12-04T15:49:17.761000+00:00"
+  }
+]

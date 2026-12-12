@@ -1,0 +1,10 @@
+{
+  "CommandId": "426adc40-5c2a-4654-a29e-ad2117248f15",
+  "InstanceId": "i-0ffcd44d7f3c72048",
+  "Status": "Failed",
+  "ExecutionStartDateTime": "2026-12-04T07:32:48.493Z",
+  "ExecutionEndDateTime": "2026-12-04T07:32:49.493Z",
+  "ResponseCode": 1,
+  "StandardOutputContent": "Fresh order directory: /opt/ece498-issuance/order-AVdXUWVM\n2026-12-04T07:32:48Z\nAccount registered.\nRequesting a certificate for www.lab.test\n\nCertbot failed to authenticate some domains (authenticator: webroot). The Certificate Authority reported these problems:\n  Domain: www.lab.test\n  Type:   unauthorized\n  Detail: Non-200 status code from HTTP: http://www.lab.test:80/.well-known/acme-challenge/wAprgKUc5CgEEdFAZ9w7T-d2YbSPAQ_0M61ClhCKB0o returned 404\n\nHint: The Certificate Authority failed to download the temporary challenge files created by Certbot. Ensure that the listed domains serve their content from the provided --webroot-path/-w and that files created there can be downloaded from the internet.\n\n",
+  "StandardErrorContent": "Saving debug log to /opt/ece498-issuance/order-AVdXUWVM/logs/letsencrypt.log\nSome challenges have failed.\nAsk for help or search for solutions at https://community.letsencrypt.org. See the logfile /opt/ece498-issuance/order-AVdXUWVM/logs/letsencrypt.log or re-run Certbot with -v for more details.\nfailed to run commands: exit status 1"
+}

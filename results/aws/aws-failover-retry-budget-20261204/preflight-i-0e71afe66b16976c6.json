@@ -1,0 +1,22 @@
+{
+    "CommandId": "21b4c777-0e8d-4502-a1ec-6c4fa871c0ef",
+    "InstanceId": "i-0e71afe66b16976c6",
+    "Comment": "ECE498 retry budget preflight",
+    "DocumentName": "AWS-RunShellScript",
+    "DocumentVersion": "$DEFAULT",
+    "PluginName": "aws:runShellScript",
+    "ResponseCode": 0,
+    "ExecutionStartDateTime": "2026-12-04T16:59:47.618Z",
+    "ExecutionElapsedTime": "PT0.052S",
+    "ExecutionEndDateTime": "2026-12-04T16:59:47.618Z",
+    "Status": "Success",
+    "StatusDetails": "Success",
+    "StandardOutputContent": "ip-10-49-1-53\nFri Dec  4 16:59:47 UTC 2026\nece498-failover-dns exited\nece498-doq-auth running\nece498-dns running\nSat 2026-12-05 07:19:52 UTC       14h -                                   - ece498-lab-stop.timer          ece498-lab-stop.service\nudp   UNCONN 0      0           10.49.1.53:853        0.0.0.0:*          \ntcp   LISTEN 0      4096        10.49.1.53:853        0.0.0.0:*          \n",
+    "StandardOutputUrl": "",
+    "StandardErrorContent": "",
+    "StandardErrorUrl": "",
+    "CloudWatchOutputConfig": {
+        "CloudWatchLogGroupName": "",
+        "CloudWatchOutputEnabled": false
+    }
+}

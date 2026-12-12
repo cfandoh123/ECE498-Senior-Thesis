@@ -1,0 +1,10 @@
+{
+  "CommandId": "3877cd70-88a3-4b92-b12c-b43f58d2958d",
+  "InstanceId": "i-0341ebaee4f783a99",
+  "Status": "Success",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-12-04T12:58:36.088Z",
+  "ExecutionEndDateTime": "2026-12-04T12:58:36.088Z",
+  "StandardOutputContent": "active\n2026-12-04T12:58:36Z\nactive\n",
+  "StandardErrorContent": "Running as unit: ece498-doq-proof-capture.service; invocation ID: eae8cd68ed2f4704a213e33d84b0bcc5\n"
+}

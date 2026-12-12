@@ -1,0 +1,7 @@
+authoritative-dns-1  | maxprocs: Leaving GOMAXPROCS=14: CPU quota undefined
+authoritative-dns-1  | lab.test.:53
+authoritative-dns-1  | CoreDNS-1.14.7
+authoritative-dns-1  | linux/amd64, go1.26.6, 427fc80
+authoritative-dns-1  | [INFO] 172.31.110.5:37994 - 59852 "A IN www.lab.test. udp 53 false 1232" NOERROR qr,aa 91 0.000948109s
+authoritative-dns-1  | [INFO] 172.31.110.5:47028 - 31644 "A IN www.lab.test. tcp 53 false 65535" NOERROR qr,aa 91 0.000281306s
+authoritative-dns-1  | [INFO] 172.31.110.5:52042 - 9308 "A IN www.lab.test. udp 53 false 1232" NOERROR qr,aa 91 0.000176924s

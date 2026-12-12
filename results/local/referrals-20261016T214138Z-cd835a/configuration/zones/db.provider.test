@@ -1,0 +1,7 @@
+$ORIGIN provider.test.
+$TTL 30
+@ IN SOA ns.secondary.test. hostmaster.test. ( 1 60 30 3600 30 )
+@ IN NS ns.secondary.test.
+ns.secondary.test. IN A 172.31.100.57
+probe IN A 192.0.2.20
+ns.glueless IN A 172.31.100.60

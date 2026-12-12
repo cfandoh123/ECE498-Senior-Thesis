@@ -1,0 +1,17 @@
+.:53 {
+    bind 10.49.1.40
+    errors
+    log
+
+    file /etc/coredns/root.zone .
+}
+
+tls://.:853 {
+    bind 10.49.1.40
+    errors
+    log
+
+    tls /certs/server.pem /certs/server-key.pem
+
+    file /etc/coredns/root.zone .
+}

@@ -1,0 +1,22 @@
+{
+    "CommandId": "a3f0253b-cab3-4753-8c92-4938e85d25b0",
+    "InstanceId": "i-02088f85b84e4db2f",
+    "Comment": "ECE498 retry budget handoff",
+    "DocumentName": "AWS-RunShellScript",
+    "DocumentVersion": "$DEFAULT",
+    "PluginName": "aws:runShellScript",
+    "ResponseCode": 0,
+    "ExecutionStartDateTime": "2026-12-04T17:00:55.902Z",
+    "ExecutionElapsedTime": "PT59.218S",
+    "ExecutionEndDateTime": "2026-12-04T17:01:54.902Z",
+    "Status": "Success",
+    "StatusDetails": "Success",
+    "StandardOutputContent": "ece498-dec4-backup\n2026-12-04T17:01:39.144843906Z\nUNCONN 0      0           10.49.1.54:853       0.0.0.0:*          \n[INFO] 10.49.1.10:41858 - 0 \"NS IN after.lab.test. udp 43 false 1232\" NOERROR qr,aa 106 0.000105531s\n[INFO] 10.49.1.10:41858 - 0 \"A IN after.lab.test. udp 43 false 1232\" NOERROR qr,aa 129 0.000070653s\nece498-dec4-backup\n",
+    "StandardOutputUrl": "",
+    "StandardErrorContent": "",
+    "StandardErrorUrl": "",
+    "CloudWatchOutputConfig": {
+        "CloudWatchLogGroupName": "",
+        "CloudWatchOutputEnabled": false
+    }
+}

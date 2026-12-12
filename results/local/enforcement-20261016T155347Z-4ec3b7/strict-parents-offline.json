@@ -1,0 +1,35 @@
+{
+  "mode": "strict",
+  "case": "parents-offline",
+  "qname": "a-20261016t155347z-4ec3b7.probes.valid.test",
+  "expected": "NOERROR",
+  "dns_status": "NOERROR",
+  "passed": true,
+  "outbound_port53": 0,
+  "unlisted_sibling_packets": 0,
+  "dot_packets": {
+    "172.31.98.60": 8
+  },
+  "query": {
+    "command": [
+      "dig",
+      "-r",
+      "@127.0.0.1",
+      "-p",
+      "19543",
+      "a-20261016t155347z-4ec3b7.probes.valid.test",
+      "A",
+      "+tcp",
+      "+time=5",
+      "+tries=1",
+      "+noall",
+      "+answer",
+      "+comments"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.0193,
+    "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 52081\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; ANSWER SECTION:\na-20261016t155347z-4ec3b7.probes.valid.test. 30\tIN A 192.0.2.20\n\n",
+    "stderr": ""
+  },
+  "resolver_service": "hickory-enforcement"
+}

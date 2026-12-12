@@ -1,0 +1,27 @@
+{
+  "case": "secondary",
+  "qname": "b-20261016t150226z-75d882.probes.secondary.test",
+  "ip": "172.31.98.57",
+  "answer_received": true,
+  "query": {
+    "command": [
+      "dig",
+      "-r",
+      "@127.0.0.1",
+      "-p",
+      "19530",
+      "b-20261016t150226z-75d882.probes.secondary.test",
+      "A",
+      "+tcp",
+      "+time=3",
+      "+tries=1",
+      "+noall",
+      "+answer",
+      "+comments"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.0132,
+    "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 55974\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; ANSWER SECTION:\nb-20261016t150226z-75d882.probes.secondary.test. 30 IN A 192.0.2.20\n\n",
+    "stderr": ""
+  }
+}

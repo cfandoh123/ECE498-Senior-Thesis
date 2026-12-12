@@ -1,0 +1,10 @@
+{
+  "CommandId": "aed89963-462d-4762-a81b-306c0b731df9",
+  "InstanceId": "i-0341ebaee4f783a99",
+  "Status": "Success",
+  "ExecutionStartDateTime": "2026-12-04T07:34:49.089Z",
+  "ExecutionEndDateTime": "2026-12-04T07:34:50.089Z",
+  "ResponseCode": 0,
+  "StandardOutputContent": "active\n\n; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> @127.0.0.1 -p 5301 www.lab.test. A +time=10 +tries=1\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 45917\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; QUESTION SECTION:\n;www.lab.test.\t\t\tIN\tA\n\n;; Query time: 3 msec\n;; SERVER: 127.0.0.1#5301(127.0.0.1) (UDP)\n;; WHEN: Fri Dec 04 07:34:50 UTC 2026\n;; MSG SIZE  rcvd: 41\n\n2026-12-04T07:34:50.152377Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=10.49.1.40 expected_name=a.root error=io error: invalid peer certificate: UnknownIssuer\n2026-12-04T07:34:50.152417Z DEBUG hickory_resolver::name_server: failed to establish connection to name server config=NameServerConfig { ip: 10.49.1.40, trust_negative_responses: true, connections: [ConnectionConfig { port: 853, protocol: Tls { server_name: \"a.root\" }, bind_addr: None }] } protocol=Some(Tls) err=required authenticated transport to 10.49.1.40 failed: io error: invalid peer certificate: UnknownIssuer\n2026-12-04T07:34:50.152488Z  WARN hickory_resolver::recursor::handle: lookup error query=Query { name: Name(\"test.\"), query_type: NS, query_class: IN } error=required authenticated transport to 10.49.1.40 failed: io error: invalid peer certificate: UnknownIssuer\nOriginal resolver: 10.49.1.20\n",
+  "StandardErrorContent": "Running as unit: ece498-trust-control.service; invocation ID: 88888167f19045d08e5d39da8e281d86\n"
+}

@@ -1,0 +1,99 @@
+{
+  "settings": {
+    "port": 19942,
+    "count": 6,
+    "rate": 20.0,
+    "concurrency": 32,
+    "timeout": 12.0,
+    "prefix": "availability-all-down",
+    "zone": "valid.test",
+    "unique": true,
+    "output": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/results/performance-20261016T215506Z-af5ce6/availability/all-down-authenticated/queries.json"
+  },
+  "summary": {
+    "attempted": 6,
+    "successful": 0,
+    "success_rate": 0.0,
+    "servfail": 6,
+    "timeouts": 0,
+    "malformed_or_io_errors": 0,
+    "elapsed_seconds": 0.32046588898811024,
+    "achieved_success_qps": 0.0,
+    "success_p50_ms": null,
+    "success_p95_ms": null,
+    "success_p99_ms": null,
+    "all_outcomes_p50_ms": 194.3431120016612,
+    "scheduled_p95_ms": 307.77257974477834,
+    "send_lag_p95_ms": 1.0894054939853959,
+    "generator_cpu_seconds": 0.146696,
+    "generator_peak_rss_kib": 35652
+  },
+  "samples": [
+    {
+      "index": 0,
+      "name": "availability-all-down-0.probes.valid.test",
+      "rcode": 2,
+      "success": false,
+      "service_ms": 319.7130020125769,
+      "scheduled_ms": 320.3802829957567,
+      "send_lag_ms": 0.6672809831798077,
+      "error": null,
+      "offset_seconds": 0.0006672809831798077
+    },
+    {
+      "index": 1,
+      "name": "availability-all-down-1.probes.valid.test",
+      "rcode": 2,
+      "success": false,
+      "service_ms": 269.1380190080963,
+      "scheduled_ms": 269.9494699918432,
+      "send_lag_ms": 0.8114509837469086,
+      "error": null,
+      "offset_seconds": 0.05081145098665729
+    },
+    {
+      "index": 2,
+      "name": "availability-all-down-2.probes.valid.test",
+      "rcode": 2,
+      "success": false,
+      "service_ms": 219.36542900220957,
+      "scheduled_ms": 220.31377398525365,
+      "send_lag_ms": 0.9483449830440804,
+      "error": null,
+      "offset_seconds": 0.10094834498886485
+    },
+    {
+      "index": 3,
+      "name": "availability-all-down-3.probes.valid.test",
+      "rcode": 2,
+      "success": false,
+      "service_ms": 169.32079500111286,
+      "scheduled_ms": 170.34876700199675,
+      "send_lag_ms": 1.0279720008838922,
+      "error": null,
+      "offset_seconds": 0.15102797199506313
+    },
+    {
+      "index": 4,
+      "name": "availability-all-down-4.probes.valid.test",
+      "rcode": 2,
+      "success": false,
+      "service_ms": 119.22774200502317,
+      "scheduled_ms": 120.26680899725761,
+      "send_lag_ms": 1.0390669922344387,
+      "error": null,
+      "offset_seconds": 0.20103906698932406
+    },
+    {
+      "index": 5,
+      "name": "availability-all-down-5.probes.valid.test",
+      "rcode": 2,
+      "success": false,
+      "service_ms": 68.96526699711103,
+      "scheduled_ms": 70.07145199168008,
+      "send_lag_ms": 1.1061849945690483,
+      "error": null,
+      "offset_seconds": 0.25110618499456905
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "mode": "strict-opportunistic",
+  "case": "protected-cname",
+  "qname": "alias.valid.test",
+  "expected": "NOERROR",
+  "dns_status": "NOERROR",
+  "passed": true,
+  "outbound_port53": 0,
+  "unlisted_sibling_packets": 0,
+  "dot_packets": {
+    "172.31.98.60": 8,
+    "172.31.98.61": 8
+  },
+  "query": {
+    "command": [
+      "dig",
+      "-r",
+      "@127.0.0.1",
+      "-p",
+      "19544",
+      "alias.valid.test",
+      "A",
+      "+tcp",
+      "+time=5",
+      "+tries=1",
+      "+noall",
+      "+answer",
+      "+comments"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.0227,
+    "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 39\n;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; ANSWER SECTION:\nalias.valid.test.\t30\tIN\tCNAME\tprobe.secondary.test.\nprobe.secondary.test.\t30\tIN\tA\t192.0.2.20\n\n",
+    "stderr": ""
+  },
+  "resolver_service": "hickory-enforcement-opportunistic"
+}

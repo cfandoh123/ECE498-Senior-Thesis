@@ -1,0 +1,11 @@
+wrong-name.test:53 {
+    errors
+    log
+    file /zones/db.wrong-name.test wrong-name.test
+}
+tls://wrong-name.test:853 {
+    errors
+    log
+    tls /certs/server.crt /certs/server.key
+    file /zones/db.wrong-name.test wrong-name.test
+}

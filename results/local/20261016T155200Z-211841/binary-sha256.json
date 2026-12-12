@@ -1,0 +1,15 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--entrypoint",
+    "sha256sum",
+    "sha256:71fdfcbfed312d246fb96cb9e519c589c77ea743cc9cf3ae1ae5e8dc1800457e",
+    "/usr/local/bin/hickory-dns"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 1.24643,
+  "stdout": "07cb33f1cd216d4f5208256e6de71ddacc07b3ae7d09102494ff9f6aadac0a4f  /usr/local/bin/hickory-dns\n",
+  "stderr": ""
+}

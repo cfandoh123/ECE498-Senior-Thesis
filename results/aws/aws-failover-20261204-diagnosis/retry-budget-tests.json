@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-04",
+  "environment": "Local WSL Ubuntu, resolver library tests",
+  "base_commit": "cd9c3c3374df4efcbbb25d5f28ee5116bcbf241b",
+  "patched_file": "crates/resolver/src/name_server_pool.rs",
+  "patched_git_blob": "066ed699b6ae0b81a76ca60d81fe1a3722dff49f",
+  "before": {
+    "command": "cargo test --offline --locked -p hickory-resolver --lib --features recursor,serde,toml,dnssec-ring,quic-ring stalled_reused_connection_leaves_budget_for_backup",
+    "code": "Original retry logic with the new regression test",
+    "output_excerpt": [
+      "test name_server_pool::tests::stalled_reused_connection_leaves_budget_for_backup ... FAILED",
+      "backup should answer within the lookup budget: Timeout",
+      "test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 211 filtered out; finished in 1.12s"
+    ]
+  },
+  "after": {
+    "command": "cargo test --offline --locked -p hickory-resolver --lib --features recursor,serde,toml,dnssec-ring,quic-ring",
+    "exit_code": 0,
+    "output_excerpt": [
+      "test recursor::handle::security_tests::stalled_approved_connections_obey_the_pool_deadline ... ok",
+      "test recursor::tests::authenticated_dot::configured_timeout_bounds_a_real_stalled_tls_handshake ... ok",
+      "test recursor::tests::authenticated_doq::stalled_doq_handshake_is_a_bounded_security_failure ... ok",
+      "test name_server_pool::tests::stalled_reused_connection_leaves_budget_for_backup ... ok",
+      "test name_server_pool::tests::stalled_batches_share_one_lookup_deadline ... ok",
+      "test name_server_pool::tests::test_connect_timeout_leaves_budget_for_remaining_servers ... ok",
+      "test result: ok. 208 passed; 0 failed; 5 ignored; 0 measured; 0 filtered out; finished in 1.61s"
+    ]
+  },
+  "scope": "The new regressions use mock TCP authorities to exercise the shared pool. The AWS DoQ handoff was not rerun."
+}

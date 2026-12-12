@@ -1,0 +1,10 @@
+{
+  "CommandId": "01310976-08c4-4604-8814-744b9dae604d",
+  "InstanceId": "i-0341ebaee4f783a99",
+  "Status": "Success",
+  "ExecutionStartDateTime": "2026-12-04T07:32:28.869Z",
+  "ExecutionEndDateTime": "2026-12-04T07:32:28.869Z",
+  "ResponseCode": 0,
+  "StandardOutputContent": "active\nactive\n2026-12-04T07:32:28Z\nInterface enp39s0\n",
+  "StandardErrorContent": "Running as unit: ece498-issuance-capture.service; invocation ID: 4a84eb06b3ae45c1a6d3091de393f27d\n"
+}

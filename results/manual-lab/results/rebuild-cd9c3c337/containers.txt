@@ -1,0 +1,8 @@
+NAME                                     IMAGE                               COMMAND                  SERVICE              CREATED         STATUS         PORTS
+authenticated-dns-authoritative-dns-1    coredns/coredns:latest              "/coredns -conf /etc…"   authoritative-dns    10 days ago     Up 2 minutes   127.0.0.1:1053->53/tcp, 127.0.0.1:1053->53/udp
+authenticated-dns-dns-client-1           my-dns-lab-client:local             "sleep infinity"         dns-client           2 minutes ago   Up 2 minutes   
+authenticated-dns-parent-dns-1           coredns/coredns:latest              "/coredns -conf /etc…"   parent-dns           10 days ago     Up 2 minutes   127.0.0.1:1055->53/tcp, 127.0.0.1:1055->53/udp
+authenticated-dns-pebble-1               ghcr.io/letsencrypt/pebble:latest   "/app -config /etc/p…"   pebble               2 minutes ago   Up 2 minutes   127.0.0.1:14000->14000/tcp, 127.0.0.1:15000->15000/tcp
+authenticated-dns-recursive-resolver-1   authenticated-dns-hickory:local     "/usr/local/bin/hick…"   recursive-resolver   3 minutes ago   Up 3 seconds   127.0.0.1:1056->5300/tcp, 127.0.0.1:1056->5300/udp
+authenticated-dns-root-dns-1             coredns/coredns:latest              "/coredns -conf /etc…"   root-dns             10 days ago     Up 2 minutes   127.0.0.1:1054->53/tcp, 127.0.0.1:1054->53/udp
+authenticated-dns-web-server-1           nginx:stable-alpine                 "/docker-entrypoint.…"   web-server           10 days ago     Up 2 minutes   127.0.0.1:8080->80/tcp

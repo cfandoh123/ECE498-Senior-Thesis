@@ -1,0 +1,6 @@
+$ORIGIN badprovider.test.
+$TTL 30
+@ IN SOA ns.bad-provider.test. hostmaster.test. ( 1 60 30 3600 30 )
+@ IN NS ns.bad-provider.test.
+ns.bad-provider.test. IN A 172.31.100.61
+probe IN A 192.0.2.20

@@ -1,0 +1,14 @@
+{
+  "prepared_utc": "2026-10-16T15:02:25.021801+00:00",
+  "image": "ece498-hickory:authenticated-dot-5daa41b28438",
+  "image_id": "sha256:2b4beffe2e560c948a3d63aa8d0d63e0c063ac7c3a7c0fb6b4f46f588b24129c",
+  "binary_sha256": "5daa41b28438f0f27a028b54e1396beaee9484705db581f1d3ff6df78430150c",
+  "source_commit": "c8dcdf866aa76dc21adeadb56f9428e366bf09bb",
+  "source_status": " M crates/net/src/tls.rs\n M crates/resolver/src/connection_provider.rs\n M crates/resolver/src/name_server_pool.rs\n M crates/resolver/src/recursor/handle.rs\n M crates/resolver/src/recursor/mod.rs\n M crates/resolver/src/recursor/tests.rs\n M crates/resolver/src/resolver.rs\n?? crates/resolver/src/recursor/tests/\n?? tests/test-data/authenticated-dot/\n",
+  "source_patch_sha256": "77ce82fecd555b26e14206a709b796a60b143fd2f08f7cdcade28b98e49a24de",
+  "build_features": [
+    "recursor",
+    "tls-ring"
+  ],
+  "baseline_image": "sha256:71fdfcbfed312d246fb96cb9e519c589c77ea743cc9cf3ae1ae5e8dc1800457e"
+}

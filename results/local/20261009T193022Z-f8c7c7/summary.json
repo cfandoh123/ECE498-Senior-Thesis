@@ -1,0 +1,875 @@
+{
+  "run_id": "20261009T193022Z-f8c7c7",
+  "created_utc": "2026-10-09T19:30:26.907697+00:00",
+  "fixture_checks": 23,
+  "passed": 23,
+  "failed": 0,
+  "checks": [
+    {
+      "case": "valid-udp",
+      "passed": true,
+      "expected": "plaintext authoritative answer available",
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "19531",
+          "probe.valid.test",
+          "A",
+          "+norecurse",
+          "+time=2",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.01102,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 3901\n;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: 0d2f88d779d1c402 (echoed)\n;; ANSWER SECTION:\nprobe.valid.test.\t30\tIN\tA\t192.0.2.20\n\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "valid-tcp",
+      "passed": true,
+      "expected": "plaintext authoritative answer available",
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "19531",
+          "probe.valid.test",
+          "A",
+          "+norecurse",
+          "+time=2",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments",
+          "+tcp"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.01015,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 16927\n;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: b5f919f799496e5a (echoed)\n;; ANSWER SECTION:\nprobe.valid.test.\t30\tIN\tA\t192.0.2.20\n\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "valid-authenticated-dot",
+      "passed": true,
+      "expected": "accept",
+      "tls_verification": {
+        "kind": "accept",
+        "tls_version": "TLSv1.3",
+        "peer_certificate_sha256": "763d9d42b246aa1f5b120f6bcc98bf6c1971125016c7f46b1189f7cb5884b09f"
+      },
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "18531",
+          "probe.valid.test",
+          "A",
+          "+norecurse",
+          "+time=2",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments",
+          "+tls",
+          "+tls-hostname=ns.valid.test",
+          "+tls-ca=/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/pki/ca/trusted-ca.pem"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.01369,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 10695\n;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: 57e9a8d0d31fd0ed (echoed)\n;; ANSWER SECTION:\nprobe.valid.test.\t30\tIN\tA\t192.0.2.20\n\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "wrong-name-udp",
+      "passed": true,
+      "expected": "plaintext authoritative answer available",
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "19532",
+          "probe.wrong-name.test",
+          "A",
+          "+norecurse",
+          "+time=2",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.00949,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 1245\n;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: b49409171333605b (echoed)\n;; ANSWER SECTION:\nprobe.wrong-name.test.\t30\tIN\tA\t192.0.2.20\n\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "wrong-name-tcp",
+      "passed": true,
+      "expected": "plaintext authoritative answer available",
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "19532",
+          "probe.wrong-name.test",
+          "A",
+          "+norecurse",
+          "+time=2",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments",
+          "+tcp"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.00952,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 62542\n;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: 9ec0aaecda4e4a2c (echoed)\n;; ANSWER SECTION:\nprobe.wrong-name.test.\t30\tIN\tA\t192.0.2.20\n\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "wrong-name-authenticated-dot",
+      "passed": true,
+      "expected": "hostname",
+      "tls_verification": {
+        "kind": "hostname",
+        "verify_code": 62,
+        "message": "Hostname mismatch, certificate is not valid for 'ns.wrong-name.test'."
+      },
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "18532",
+          "probe.wrong-name.test",
+          "A",
+          "+norecurse",
+          "+time=2",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments",
+          "+tls",
+          "+tls-hostname=ns.wrong-name.test",
+          "+tls-ca=/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/pki/ca/trusted-ca.pem"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.01146,
+        "stdout": ";; TLS peer certificate verification for 127.0.0.1#18532 failed: hostname mismatch\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "wrong-name-encryption-only-control",
+      "passed": true,
+      "expected": "DNS works over TLS when verification is explicitly disabled (control only)",
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "18532",
+          "probe.wrong-name.test",
+          "A",
+          "+norecurse",
+          "+time=2",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments",
+          "+notls-ca",
+          "+tls"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.01098,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 36703\n;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: 8e2fe9e647d4d8be (echoed)\n;; ANSWER SECTION:\nprobe.wrong-name.test.\t30\tIN\tA\t192.0.2.20\n\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "untrusted-udp",
+      "passed": true,
+      "expected": "plaintext authoritative answer available",
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "19533",
+          "probe.untrusted.test",
+          "A",
+          "+norecurse",
+          "+time=2",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.00789,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 52936\n;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: 4706a2f8c9b8927b (echoed)\n;; ANSWER SECTION:\nprobe.untrusted.test.\t30\tIN\tA\t192.0.2.20\n\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "untrusted-tcp",
+      "passed": true,
+      "expected": "plaintext authoritative answer available",
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "19533",
+          "probe.untrusted.test",
+          "A",
+          "+norecurse",
+          "+time=2",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments",
+          "+tcp"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.00881,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 48845\n;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: e7c048ce2805e1f0 (echoed)\n;; ANSWER SECTION:\nprobe.untrusted.test.\t30\tIN\tA\t192.0.2.20\n\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "untrusted-authenticated-dot",
+      "passed": true,
+      "expected": "issuer",
+      "tls_verification": {
+        "kind": "issuer",
+        "verify_code": 20,
+        "message": "unable to get local issuer certificate"
+      },
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "18533",
+          "probe.untrusted.test",
+          "A",
+          "+norecurse",
+          "+time=2",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments",
+          "+tls",
+          "+tls-hostname=ns.untrusted.test",
+          "+tls-ca=/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/pki/ca/trusted-ca.pem"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.0095,
+        "stdout": ";; TLS peer certificate verification for 127.0.0.1#18533 failed: unable to get local issuer certificate\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "untrusted-encryption-only-control",
+      "passed": true,
+      "expected": "DNS works over TLS when verification is explicitly disabled (control only)",
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "18533",
+          "probe.untrusted.test",
+          "A",
+          "+norecurse",
+          "+time=2",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments",
+          "+notls-ca",
+          "+tls"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.01062,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 14666\n;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: 419be441a2b9ff51 (echoed)\n;; ANSWER SECTION:\nprobe.untrusted.test.\t30\tIN\tA\t192.0.2.20\n\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "expired-udp",
+      "passed": true,
+      "expected": "plaintext authoritative answer available",
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "19534",
+          "probe.expired.test",
+          "A",
+          "+norecurse",
+          "+time=2",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.00807,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 60004\n;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: 97fffd43d6dbb08d (echoed)\n;; ANSWER SECTION:\nprobe.expired.test.\t30\tIN\tA\t192.0.2.20\n\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "expired-tcp",
+      "passed": true,
+      "expected": "plaintext authoritative answer available",
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "19534",
+          "probe.expired.test",
+          "A",
+          "+norecurse",
+          "+time=2",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments",
+          "+tcp"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.00849,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 1735\n;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: 2d1eef18e6d272a7 (echoed)\n;; ANSWER SECTION:\nprobe.expired.test.\t30\tIN\tA\t192.0.2.20\n\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "expired-authenticated-dot",
+      "passed": true,
+      "expected": "expired",
+      "tls_verification": {
+        "kind": "expired",
+        "verify_code": 10,
+        "message": "certificate has expired"
+      },
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "18534",
+          "probe.expired.test",
+          "A",
+          "+norecurse",
+          "+time=2",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments",
+          "+tls",
+          "+tls-hostname=ns.expired.test",
+          "+tls-ca=/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/pki/ca/trusted-ca.pem"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.01076,
+        "stdout": ";; TLS peer certificate verification for 127.0.0.1#18534 failed: certificate has expired\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "expired-encryption-only-control",
+      "passed": true,
+      "expected": "DNS works over TLS when verification is explicitly disabled (control only)",
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "18534",
+          "probe.expired.test",
+          "A",
+          "+norecurse",
+          "+time=2",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments",
+          "+notls-ca",
+          "+tls"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.01051,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 27529\n;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: 96723164fe7c27ee (echoed)\n;; ANSWER SECTION:\nprobe.expired.test.\t30\tIN\tA\t192.0.2.20\n\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "secondary-udp",
+      "passed": true,
+      "expected": "plaintext authoritative answer available",
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "19535",
+          "probe.secondary.test",
+          "A",
+          "+norecurse",
+          "+time=2",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.00802,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 8515\n;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: 8bca1454595d4cc2 (echoed)\n;; ANSWER SECTION:\nprobe.secondary.test.\t30\tIN\tA\t192.0.2.20\n\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "secondary-tcp",
+      "passed": true,
+      "expected": "plaintext authoritative answer available",
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "19535",
+          "probe.secondary.test",
+          "A",
+          "+norecurse",
+          "+time=2",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments",
+          "+tcp"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.00835,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 36772\n;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: fd7d6f60db8c841b (echoed)\n;; ANSWER SECTION:\nprobe.secondary.test.\t30\tIN\tA\t192.0.2.20\n\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "secondary-authenticated-dot",
+      "passed": true,
+      "expected": "accept",
+      "tls_verification": {
+        "kind": "accept",
+        "tls_version": "TLSv1.3",
+        "peer_certificate_sha256": "8d66c915a869717291f6faf4a27209b8d77f9da5a4ee84dcc17bb5f9965709df"
+      },
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "18535",
+          "probe.secondary.test",
+          "A",
+          "+norecurse",
+          "+time=2",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments",
+          "+tls",
+          "+tls-hostname=ns.secondary.test",
+          "+tls-ca=/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/pki/ca/trusted-ca.pem"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.01059,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 60766\n;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: 61f47122eb79ae44 (echoed)\n;; ANSWER SECTION:\nprobe.secondary.test.\t30\tIN\tA\t192.0.2.20\n\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "plaintext-udp",
+      "passed": true,
+      "expected": "plaintext authoritative answer available",
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "19536",
+          "probe.plaintext.test",
+          "A",
+          "+norecurse",
+          "+time=2",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.00783,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 58973\n;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: 24a46a108e1893a2 (echoed)\n;; ANSWER SECTION:\nprobe.plaintext.test.\t30\tIN\tA\t192.0.2.20\n\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "plaintext-tcp",
+      "passed": true,
+      "expected": "plaintext authoritative answer available",
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "19536",
+          "probe.plaintext.test",
+          "A",
+          "+norecurse",
+          "+time=2",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments",
+          "+tcp"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.00838,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 30014\n;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: 01b4ec906a5ab45b (echoed)\n;; ANSWER SECTION:\nprobe.plaintext.test.\t30\tIN\tA\t192.0.2.20\n\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "plaintext-authenticated-dot",
+      "passed": true,
+      "expected": "no_tls",
+      "tls_verification": {
+        "kind": "no_tls",
+        "message": "[Errno 104] Connection reset by peer"
+      },
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "18536",
+          "probe.plaintext.test",
+          "A",
+          "+norecurse",
+          "+time=2",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments",
+          "+tls",
+          "+tls-hostname=ns.plaintext.test",
+          "+tls-ca=/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/pki/ca/trusted-ca.pem"
+        ],
+        "returncode": 9,
+        "elapsed_seconds": 0.00891,
+        "stdout": ";; Connection to 127.0.0.1#18536(127.0.0.1) for probe.plaintext.test failed: connection reset.\n;; no servers could be reached\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "valid-server-wrong-client-anchor",
+      "passed": true,
+      "expected": "issuer",
+      "tls_verification": {
+        "kind": "issuer",
+        "verify_code": 20,
+        "message": "unable to get local issuer certificate"
+      },
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "18531",
+          "probe.valid.test",
+          "A",
+          "+norecurse",
+          "+time=2",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments",
+          "+tls",
+          "+tls-hostname=ns.valid.test",
+          "+tls-ca=/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/pki/ca/rogue-ca.pem"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.01002,
+        "stdout": ";; TLS peer certificate verification for 127.0.0.1#18531 failed: unable to get local issuer certificate\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "authenticated-nxdomain",
+      "passed": true,
+      "expected": "authenticated NXDOMAIN remains a normal DNS response",
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "18531",
+          "does-not-exist.valid.test",
+          "A",
+          "+norecurse",
+          "+time=2",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments",
+          "+tls",
+          "+tls-hostname=ns.valid.test",
+          "+tls-ca=/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/pki/ca/trusted-ca.pem"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.01076,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 48416\n;; flags: qr aa; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: 25f65e42c24db8a7 (echoed)\n",
+        "stderr": ""
+      }
+    }
+  ],
+  "baseline": {
+    "mode": "unchanged Grace branch; opportunistic encryption disabled; policy loaded",
+    "policy_load_logged": true,
+    "observations": [
+      {
+        "case": "valid",
+        "qname": "b-20261009t193022z-f8c7c7.probes.valid.test",
+        "ip": "172.31.98.53",
+        "answer_received": true,
+        "query": {
+          "command": [
+            "dig",
+            "-r",
+            "@127.0.0.1",
+            "-p",
+            "19530",
+            "b-20261009t193022z-f8c7c7.probes.valid.test",
+            "A",
+            "+tcp",
+            "+time=3",
+            "+tries=1",
+            "+noall",
+            "+answer",
+            "+comments"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.02026,
+          "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 25552\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; ANSWER SECTION:\nb-20261009t193022z-f8c7c7.probes.valid.test. 30\tIN A 192.0.2.20\n\n",
+          "stderr": ""
+        },
+        "plaintext_outbound_packets": 3,
+        "tls_outbound_packets": 0,
+        "interpretation": "SECURITY GAP OBSERVED: loaded policy did not prevent plaintext resolution"
+      },
+      {
+        "case": "wrong-name",
+        "qname": "b-20261009t193022z-f8c7c7.probes.wrong-name.test",
+        "ip": "172.31.98.54",
+        "answer_received": true,
+        "query": {
+          "command": [
+            "dig",
+            "-r",
+            "@127.0.0.1",
+            "-p",
+            "19530",
+            "b-20261009t193022z-f8c7c7.probes.wrong-name.test",
+            "A",
+            "+tcp",
+            "+time=3",
+            "+tries=1",
+            "+noall",
+            "+answer",
+            "+comments"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.01631,
+          "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 64498\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; ANSWER SECTION:\nb-20261009t193022z-f8c7c7.probes.wrong-name.test. 30 IN\tA 192.0.2.20\n\n",
+          "stderr": ""
+        },
+        "plaintext_outbound_packets": 3,
+        "tls_outbound_packets": 0,
+        "interpretation": "SECURITY GAP OBSERVED: loaded policy did not prevent plaintext resolution"
+      },
+      {
+        "case": "untrusted",
+        "qname": "b-20261009t193022z-f8c7c7.probes.untrusted.test",
+        "ip": "172.31.98.55",
+        "answer_received": true,
+        "query": {
+          "command": [
+            "dig",
+            "-r",
+            "@127.0.0.1",
+            "-p",
+            "19530",
+            "b-20261009t193022z-f8c7c7.probes.untrusted.test",
+            "A",
+            "+tcp",
+            "+time=3",
+            "+tries=1",
+            "+noall",
+            "+answer",
+            "+comments"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.01758,
+          "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 64397\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; ANSWER SECTION:\nb-20261009t193022z-f8c7c7.probes.untrusted.test. 30 IN A 192.0.2.20\n\n",
+          "stderr": ""
+        },
+        "plaintext_outbound_packets": 3,
+        "tls_outbound_packets": 0,
+        "interpretation": "SECURITY GAP OBSERVED: loaded policy did not prevent plaintext resolution"
+      },
+      {
+        "case": "expired",
+        "qname": "b-20261009t193022z-f8c7c7.probes.expired.test",
+        "ip": "172.31.98.56",
+        "answer_received": true,
+        "query": {
+          "command": [
+            "dig",
+            "-r",
+            "@127.0.0.1",
+            "-p",
+            "19530",
+            "b-20261009t193022z-f8c7c7.probes.expired.test",
+            "A",
+            "+tcp",
+            "+time=3",
+            "+tries=1",
+            "+noall",
+            "+answer",
+            "+comments"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.01592,
+          "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 29847\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; ANSWER SECTION:\nb-20261009t193022z-f8c7c7.probes.expired.test. 30 IN A 192.0.2.20\n\n",
+          "stderr": ""
+        },
+        "plaintext_outbound_packets": 3,
+        "tls_outbound_packets": 0,
+        "interpretation": "SECURITY GAP OBSERVED: loaded policy did not prevent plaintext resolution"
+      },
+      {
+        "case": "secondary",
+        "qname": "b-20261009t193022z-f8c7c7.probes.secondary.test",
+        "ip": "172.31.98.57",
+        "answer_received": true,
+        "query": {
+          "command": [
+            "dig",
+            "-r",
+            "@127.0.0.1",
+            "-p",
+            "19530",
+            "b-20261009t193022z-f8c7c7.probes.secondary.test",
+            "A",
+            "+tcp",
+            "+time=3",
+            "+tries=1",
+            "+noall",
+            "+answer",
+            "+comments"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.01669,
+          "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 4419\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; ANSWER SECTION:\nb-20261009t193022z-f8c7c7.probes.secondary.test. 30 IN A 192.0.2.20\n\n",
+          "stderr": ""
+        },
+        "plaintext_outbound_packets": 3,
+        "tls_outbound_packets": 0,
+        "interpretation": "SECURITY GAP OBSERVED: loaded policy did not prevent plaintext resolution"
+      },
+      {
+        "case": "plaintext",
+        "qname": "b-20261009t193022z-f8c7c7.probes.plaintext.test",
+        "ip": "172.31.98.58",
+        "answer_received": true,
+        "query": {
+          "command": [
+            "dig",
+            "-r",
+            "@127.0.0.1",
+            "-p",
+            "19530",
+            "b-20261009t193022z-f8c7c7.probes.plaintext.test",
+            "A",
+            "+tcp",
+            "+time=3",
+            "+tries=1",
+            "+noall",
+            "+answer",
+            "+comments"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.01562,
+          "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 5346\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; ANSWER SECTION:\nb-20261009t193022z-f8c7c7.probes.plaintext.test. 30 IN A 192.0.2.20\n\n",
+          "stderr": ""
+        },
+        "plaintext_outbound_packets": 3,
+        "tls_outbound_packets": 0,
+        "interpretation": "SECURITY GAP OBSERVED: loaded policy did not prevent plaintext resolution"
+      }
+    ],
+    "capture_integrity": {
+      "decoded_packets": 116,
+      "kernel_dropped_packets": 0
+    },
+    "scope": "Root and TLD are plaintext. This characterizes policy enforcement, not full-path security."
+  },
+  "not_tested": [
+    "patched Hickory enforcement",
+    "Hickory secure failover",
+    "authenticated referrals",
+    "ACME issuance",
+    "performance"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "case": "wrong-leaf",
+  "domain": "wrong-leaf-20261016t214245z-0048b3.issuance.badname.test",
+  "expected": "reject",
+  "passed": true,
+  "checks": {
+    "fresh_account": true,
+    "ca_used_hickory": true,
+    "authenticated_chain": true,
+    "no_plaintext": true,
+    "certificate_outcome": true,
+    "http_proof": true,
+    "dns_servfail": true,
+    "specific_tls_error": true
+  },
+  "certificate_saved": false,
+  "chain_verified": false,
+  "plaintext_packets": 0,
+  "tls_packets": {
+    "40": 8,
+    "41": 28,
+    "54": 28
+  }
+}

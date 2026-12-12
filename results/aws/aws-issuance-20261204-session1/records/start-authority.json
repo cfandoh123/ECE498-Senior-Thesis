@@ -1,0 +1,10 @@
+{
+  "CommandId": "67f5b599-9473-4ac6-9094-abbf4236339d",
+  "InstanceId": "i-0e71afe66b16976c6",
+  "Status": "Success",
+  "ExecutionStartDateTime": "2026-12-04T07:30:57.266Z",
+  "ExecutionEndDateTime": "2026-12-04T07:30:58.266Z",
+  "ResponseCode": 0,
+  "StandardOutputContent": "tls/server.pem: OK\nsubject=CN = ns.lab.test\nissuer=CN = ECE498 private dns-ca\nsha256 Fingerprint=FA:D9:7A:E9:D2:78:0D:38:0E:78:2A:AE:EC:1F:06:C8:16:48:E4:80:49:A3:07:7F:E3:00:ED:1B:8E:43:6A:0F\nX509v3 Subject Alternative Name: \n    DNS:ns.lab.test, IP Address:10.49.1.53\n0d69a9e16b76aa92944478a9bb18eaa6494c2a8e20a7f582687ebadf8010f428\ntrue sha256:40384aa1f5ea6bfdc77997d243aec73da05f27aed0c5e9d65bfa98933c519d97\nmaxprocs: Leaving GOMAXPROCS=2: CPU quota undefined\nlab.test.:53 on 10.49.1.53\ntls://lab.test.:853 on 10.49.1.53\nCoreDNS-1.12.0\nlinux/amd64, go1.23.3, 51e11f1\nLISTEN 0      4096      10.49.1.53:853        0.0.0.0:*          \n5de76fcdd17f55a8ebfb16961050118c3af97e30c18144c85fc9ed87c526c64a  dns/Corefile\n90b800c4210936e7deb277b60a1c885568a9fb33522f03f37f5fd09aacad5a3d  dns/lab.test.zone\n",
+  "StandardErrorContent": ""
+}

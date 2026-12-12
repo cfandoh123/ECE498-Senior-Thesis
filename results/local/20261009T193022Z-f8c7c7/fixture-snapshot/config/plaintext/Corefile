@@ -1,0 +1,10 @@
+plaintext.test:53 {
+    errors
+    log
+    file /zones/db.plaintext.test plaintext.test
+}
+mixed.test:53 {
+    errors
+    log
+    file /zones/db.mixed.test mixed.test
+}

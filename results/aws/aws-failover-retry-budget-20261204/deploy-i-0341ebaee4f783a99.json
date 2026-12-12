@@ -1,0 +1,22 @@
+{
+    "CommandId": "c882e3f0-160f-44fc-968b-11fab8aec4e2",
+    "InstanceId": "i-0341ebaee4f783a99",
+    "Comment": "ECE498 retry budget deploy",
+    "DocumentName": "AWS-RunShellScript",
+    "DocumentVersion": "$DEFAULT",
+    "PluginName": "aws:runShellScript",
+    "ResponseCode": 0,
+    "ExecutionStartDateTime": "2026-12-04T17:00:27.056Z",
+    "ExecutionElapsedTime": "PT0.153S",
+    "ExecutionEndDateTime": "2026-12-04T17:00:27.056Z",
+    "Status": "Success",
+    "StatusDetails": "Success",
+    "StandardOutputContent": "ece498-hickory-doq: OK\nece498-hickory-doq-retry-066ed699: OK\nece498-hickory-doq-prev-5f49b61f: OK\nea2bdb302874cc545152cb15816896f5584384b4cdc2319be5e24aa0278bedf6  ece498-hickory-doq\nExecStart={ path=/usr/local/bin/ece498-hickory ; argv[]=/usr/local/bin/ece498-hickory --config /etc/ece498-hickory/hickory.toml --workers 2 ; ignore_errors=no ; start_time=[Fri 2026-12-04 07:33:39 UTC] ; stop_time=[n/a] ; pid=6230 ; code=(null) ; status=0/0 }\nlisten_addrs_ipv4 = [\"127.0.0.1\"]\nlisten_addrs_ipv6 = []\nlisten_port = 5304\n\ndisable_tls = true\ndisable_quic = true\ndrop_privileges = false\n\ndirectory = \"/etc/ece498-failover\"\n\n[[zones]]\nzone = \".\"\nzone_type = \"External\"\n\n[zones.stores]\ntype = \"recursor\"\nroots = \"root.hints\"\nforced_encrypted_authoritatives = \"servers.json\"\nconnect_timeout_ms = 300\n\ndnssec_policy = \"SecurityUnaware\"\nopportunistic_encryption = \"disabled\"\n\nallow_server = [\"10.49.1.40/32\", \"10.49.1.41/32\", \"10.49.1.53/32\", \"10.49.1.54/32\"]\n\nns_cache_size = 1024\nresponse_cache_size = 4096\nrecursion_limit = 24\nns_recursion_limit = 24\n25b20db8f566f5edd3a0a308176576e646a46f8320cc37eb62511666b47cd95c  /etc/ece498-failover/hickory.toml\n64486de014f975700558bafa49b650d5ba9380beef4cb036f1fe1345a805ccd1  /etc/ece498-failover/servers.json\n4659dd5f1e105448cc3221d8edd175cd51ae9c9ff44ab8309bdc29bac41c6090  /etc/ece498-failover/root.hints\n",
+    "StandardOutputUrl": "",
+    "StandardErrorContent": "",
+    "StandardErrorUrl": "",
+    "CloudWatchOutputConfig": {
+        "CloudWatchLogGroupName": "",
+        "CloudWatchOutputEnabled": false
+    }
+}

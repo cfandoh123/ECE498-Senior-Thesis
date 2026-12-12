@@ -1,0 +1,15 @@
+.:53 {
+    errors
+    log
+
+    file /etc/coredns/root.zone .
+}
+
+tls://.:853 {
+    errors
+    log
+
+    tls /certs/server.pem /certs/server-key.pem
+
+    file /etc/coredns/root.zone .
+}

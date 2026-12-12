@@ -1,0 +1,17 @@
+{
+  "commit": "cd9c3c3374df4efcbbb25d5f28ee5116bcbf241b",
+  "source": "/home/ca0977/ece498-retest-20261030T124335Z/hickory-dns",
+  "features": "recursor,quic-ring",
+  "binary_sha256": "b2a3fb3130e15ac562798e698767a61264d34a150fe97bbef017628748432e0b",
+  "previous_image": "sha256:686ee4b182f8785001a7ea8836db31ed2be1b83dad04add0b0b168bbcc15678b",
+  "image": "sha256:0043392e4398be126699b00d5c7a13d4400d04a5aab9e57ac33cc9c5144c08da",
+  "remote_commit": "cd9c3c3374df4efcbbb25d5f28ee5116bcbf241b",
+  "lookup": "NOERROR www.lab.test A 172.31.110.20",
+  "outgoing_plaintext_packets": 0,
+  "capture_kernel_drops": 0,
+  "authenticated_dot_servers": [
+    "a.root",
+    "ns.test",
+    "ns.lab.test"
+  ]
+}

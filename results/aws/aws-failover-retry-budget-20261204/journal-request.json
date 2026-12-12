@@ -1,0 +1,15 @@
+{
+  "DocumentName": "AWS-RunShellScript",
+  "InstanceIds": [
+    "i-0341ebaee4f783a99"
+  ],
+  "Comment": "ECE498 retry budget journal",
+  "Parameters": {
+    "commands": [
+      "set -eu\ncd /opt/ece498-issuance/retry-run-1796403697\ngzip -nc resolver.log | base64 -w0"
+    ],
+    "executionTimeout": [
+      "1800"
+    ]
+  }
+}

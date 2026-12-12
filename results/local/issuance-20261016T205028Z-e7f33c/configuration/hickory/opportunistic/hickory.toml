@@ -1,0 +1,23 @@
+listen_addrs_ipv4 = ["0.0.0.0"]
+listen_addrs_ipv6 = []
+listen_port = 5300
+disable_tls = true
+drop_privileges = false
+directory = "/etc/hickory"
+
+[[zones]]
+zone = "."
+zone_type = "External"
+[zones.stores]
+type = "recursor"
+roots = "root.hints"
+forced_encrypted_authoritatives = "servers.json"
+dnssec_policy = "SecurityUnaware"
+opportunistic_encryption = { enabled = { max_concurrent_probes = 0 } }
+allow_server = ["172.31.99.59/32", "172.31.99.40/32", "172.31.99.41/32", "172.31.99.53/32", "172.31.99.54/32", "172.31.99.55/32", "172.31.99.56/32", "172.31.99.57/32", "172.31.99.58/32"]
+ns_cache_size = 1024
+response_cache_size = 4096
+recursion_limit = 24
+ns_recursion_limit = 24
+
+connect_timeout_ms = 500

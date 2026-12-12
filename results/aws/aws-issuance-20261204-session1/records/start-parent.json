@@ -1,0 +1,10 @@
+{
+  "CommandId": "d8c1eed0-48c5-454d-989e-d9bc037e81be",
+  "InstanceId": "i-01852aef7c5448f52",
+  "Status": "Success",
+  "ExecutionStartDateTime": "2026-12-04T07:30:53.941Z",
+  "ExecutionEndDateTime": "2026-12-04T07:30:54.941Z",
+  "ResponseCode": 0,
+  "StandardOutputContent": "tls/server.pem: OK\nsubject=CN = ns.test\nissuer=CN = ECE498 private dns-ca\nsha256 Fingerprint=66:47:80:AF:60:0D:59:70:5D:99:87:FE:DA:2C:DA:A8:A8:76:6A:30:18:C8:42:1F:4A:09:22:7A:F0:4F:A3:CB\nX509v3 Subject Alternative Name: \n    DNS:ns.test, IP Address:10.49.1.41\n96e620b0ed024fa4f3e5b9475cf28301eda1b3b61f18604180cda99bf255c5dc\ntrue sha256:40384aa1f5ea6bfdc77997d243aec73da05f27aed0c5e9d65bfa98933c519d97\nmaxprocs: Leaving GOMAXPROCS=2: CPU quota undefined\ntest.:53 on 10.49.1.41\ntls://test.:853 on 10.49.1.41\nCoreDNS-1.12.0\nlinux/amd64, go1.23.3, 51e11f1\nLISTEN 0      4096      10.49.1.41:853        0.0.0.0:*          \ne013ca87dd2ca35588d2e9a1401dcf8e5ff4d1992d4c570c44e60345308eed26  dns/Corefile\n4cb89b1ac3a64184fb4eb1847e00c01db129c018f567407f59b53b03f88201d8  dns/test.zone\n",
+  "StandardErrorContent": ""
+}

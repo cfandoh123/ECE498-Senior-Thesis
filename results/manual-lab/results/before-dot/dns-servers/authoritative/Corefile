@@ -1,0 +1,6 @@
+lab.test:53 {
+    errors
+    log
+
+    file /etc/coredns/lab.test.zone lab.test
+}

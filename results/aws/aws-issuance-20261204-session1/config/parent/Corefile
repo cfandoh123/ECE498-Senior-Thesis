@@ -1,0 +1,17 @@
+test:53 {
+    bind 10.49.1.41
+    errors
+    log
+
+    file /etc/coredns/test.zone test
+}
+
+tls://test:853 {
+    bind 10.49.1.41
+    errors
+    log
+
+    tls /certs/server.pem /certs/server-key.pem
+
+    file /etc/coredns/test.zone test
+}

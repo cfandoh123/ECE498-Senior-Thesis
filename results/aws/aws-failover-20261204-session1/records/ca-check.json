@@ -1,0 +1,10 @@
+[
+  {
+    "instance": "i-0341ebaee4f783a99",
+    "status": "Success",
+    "command": "0f77df58-89f0-4356-9ca3-518e467f6905",
+    "output": "{\n  \"pebble\": {\n    \"listenAddress\": \"10.49.1.10:14002\",\n    \"managementListenAddress\": \"127.0.0.1:15002\",\n    \"certificate\": \"/certs/api.pem\",\n    \"privateKey\": \"/certs/api.key\",\n    \"httpPort\": 80,\n    \"tlsPort\": 5001,\n    \"ocspResponderURL\": \"\",\n    \"externalAccountBindingRequired\": false,\n    \"domainBlocklist\": [\n      \"blocked-domain.example\"\nsubject=CN = Pebble Root CA 066346\nsha256 Fingerprint=E9:C1:D2:5C:A7:D3:B6:D6:BC:E8:89:2A:A3:40:ED:29:C0:78:75:23:F2:03:F8:19:CE:4B:E8:BE:DC:33:92:C0\n-----BEGIN CERTIFICATE-----\nMIIBjzCCATWgAwIBAgIIFID7EWWIgogwCgYIKoZIzj0EAwIwIDEeMBwGA1UEAxMV\nUGViYmxlIFJvb3QgQ0EgMDY2MzQ2MCAXDTI2MTIwNDEzMDU1N1oYDzIwNTYxMjA0\nMTMwNTU3WjAgMR4wHAYDVQQDExVQZWJibGUgUm9vdCBDQSAwNjYzNDYwWTATBgcq\nhkjOPQIBBggqhkjOPQMBBwNCAAQ4xxGcB5yBJWdPGzzvsbUFraHD8ODhabHvcRTA\ndKbechHzV/1Yfte7JHqE3BvaQIECcm0b9OCtK3EDidBu6xspo1cwVTAOBgNVHQ8B\nAf8EBAMCAoQwEwYDVR0lBAwwCgYIKwYBBQUHAwEwDwYDVR0TAQH/BAUwAwEB/zAd\nBgNVHQ4EFgQU9p/qYSgpK2VRE7jE9e9XNo40QXcwCgYIKoZIzj0EAwIDSAAwRQIg\nMx+Y0/vPccrfJJFLeguqEnyDgte3/Ef2hB+tflBlKFUCIQC4HlRj9np2YSsSCrBC\nSkTdHw4Xdpu4RcNqz+kHW17YDQ==\n-----END CERTIFICATE-----\n5f49b61f4ef314473f918f0e1f6b5a4b1e79f015362e2f44079edc8ca4804d19  /usr/local/bin/ece498-hickory-doq\ncd9c3c3374df4efcbbb25d5f28ee5116bcbf241b\nLISTEN 0      4096      10.49.1.10:14000      0.0.0.0:*          \nLISTEN 0      4096      10.49.1.10:14002      0.0.0.0:*          \n",
+    "start": "2026-12-04T15:47:36.501000+00:00",
+    "end": "2026-12-04T15:47:36.557000+00:00"
+  }
+]

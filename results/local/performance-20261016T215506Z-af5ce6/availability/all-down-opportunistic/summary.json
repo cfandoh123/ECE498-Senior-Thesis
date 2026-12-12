@@ -1,0 +1,25 @@
+{
+  "scenario": "all-down",
+  "mode": "opportunistic",
+  "expected_success": false,
+  "passed": true,
+  "queries": {
+    "attempted": 6,
+    "successful": 0,
+    "success_rate": 0.0,
+    "servfail": 6,
+    "timeouts": 0,
+    "malformed_or_io_errors": 0,
+    "elapsed_seconds": 5.016550878994167,
+    "achieved_success_qps": 0.0,
+    "success_p50_ms": null,
+    "success_p95_ms": null,
+    "success_p99_ms": null,
+    "all_outcomes_p50_ms": 4890.12752599956,
+    "scheduled_p95_ms": 5003.81927424678,
+    "send_lag_p95_ms": 1.485771750594722,
+    "generator_cpu_seconds": 0.14054,
+    "generator_peak_rss_kib": 35652
+  },
+  "finding": null
+}

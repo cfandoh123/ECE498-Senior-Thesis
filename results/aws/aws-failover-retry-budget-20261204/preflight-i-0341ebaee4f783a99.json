@@ -1,0 +1,22 @@
+{
+    "CommandId": "21b4c777-0e8d-4502-a1ec-6c4fa871c0ef",
+    "InstanceId": "i-0341ebaee4f783a99",
+    "Comment": "ECE498 retry budget preflight",
+    "DocumentName": "AWS-RunShellScript",
+    "DocumentVersion": "$DEFAULT",
+    "PluginName": "aws:runShellScript",
+    "ResponseCode": 0,
+    "ExecutionStartDateTime": "2026-12-04T16:59:47.605Z",
+    "ExecutionElapsedTime": "PT0.043S",
+    "ExecutionEndDateTime": "2026-12-04T16:59:47.605Z",
+    "Status": "Success",
+    "StatusDetails": "Success",
+    "StandardOutputContent": "ip-10-49-1-10\nFri Dec  4 16:59:47 UTC 2026\nece498-failover-ca running\nece498-doq-proof-ca exited\nece498-pebble running\nSat 2026-12-05 07:03:02 UTC       14h -                                      - ece498-lab-stop.timer          ece498-lab-stop.service\nFilesystem      Size  Used Avail Use% Mounted on\n/dev/root        38G  6.0G   32G  16% /\n-rwxr-xr-x 1 root root 29753400 Dec  4 07:45 /usr/local/bin/ece498-hickory-doq\n-rwxr-xr-x 1 root root 31779600 Dec  4 16:59 /usr/local/bin/ece498-hickory-doq-retry-066ed699\n\n/etc/ece498-failover/:\ntotal 12\n-rw-r--r-- 1 root root  602 Dec  4 13:04 hickory.toml\n-rw-r--r-- 1 root root   50 Dec  4 13:04 root.hints\n-rw-r--r-- 1 root root 3129 Dec  4 13:04 servers.json\n  UNIT                    LOAD   ACTIVE   SUB     DESCRIPTION\n  ece498-hickory.service  loaded active   running ECE498 authenticated DNS thesis resolver\n  ece498-lab-stop.service loaded inactive dead    Stop the ECE 498 resolver after its first lab session\n  ece498-lab-stop.timer   loaded active   waiting End the 24-hour ECE 498 lab session\n\nLegend: LOAD   → Reflects whether the unit definition was properly loaded.\n        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.\n        SUB    → The low-level unit activation state, values depend on unit type.\n\n3 loaded units listed.\nTo show all installed unit files use 'systemctl list-unit-files'.\n",
+    "StandardOutputUrl": "",
+    "StandardErrorContent": "",
+    "StandardErrorUrl": "",
+    "CloudWatchOutputConfig": {
+        "CloudWatchLogGroupName": "",
+        "CloudWatchOutputEnabled": false
+    }
+}

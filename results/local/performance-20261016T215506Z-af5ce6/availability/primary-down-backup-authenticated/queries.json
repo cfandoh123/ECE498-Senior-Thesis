@@ -1,0 +1,99 @@
+{
+  "settings": {
+    "port": 19942,
+    "count": 6,
+    "rate": 20.0,
+    "concurrency": 32,
+    "timeout": 12.0,
+    "prefix": "availability-primary-down-backup",
+    "zone": "multi.test",
+    "unique": true,
+    "output": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/results/performance-20261016T215506Z-af5ce6/availability/primary-down-backup-authenticated/queries.json"
+  },
+  "summary": {
+    "attempted": 6,
+    "successful": 0,
+    "success_rate": 0.0,
+    "servfail": 6,
+    "timeouts": 0,
+    "malformed_or_io_errors": 0,
+    "elapsed_seconds": 0.3213313640007982,
+    "achieved_success_qps": 0.0,
+    "success_p50_ms": null,
+    "success_p95_ms": null,
+    "success_p99_ms": null,
+    "all_outcomes_p50_ms": 194.68525099364342,
+    "scheduled_p95_ms": 308.71696398753556,
+    "send_lag_p95_ms": 1.5538722473138478,
+    "generator_cpu_seconds": 0.1484,
+    "generator_peak_rss_kib": 35652
+  },
+  "samples": [
+    {
+      "index": 0,
+      "name": "availability-primary-down-backup-0.probes.multi.test",
+      "rcode": 2,
+      "success": false,
+      "service_ms": 320.25581899506506,
+      "scheduled_ms": 321.20834798843134,
+      "send_lag_ms": 0.9525289933662862,
+      "error": null,
+      "offset_seconds": 0.0009525289933662862
+    },
+    {
+      "index": 1,
+      "name": "availability-primary-down-backup-1.probes.multi.test",
+      "rcode": 2,
+      "success": false,
+      "service_ms": 270.13949799584225,
+      "scheduled_ms": 271.24281198484823,
+      "send_lag_ms": 1.1033139890059829,
+      "error": null,
+      "offset_seconds": 0.051103313991916366
+    },
+    {
+      "index": 2,
+      "name": "availability-primary-down-backup-2.probes.multi.test",
+      "rcode": 2,
+      "success": false,
+      "service_ms": 219.62418899056502,
+      "scheduled_ms": 220.89146498183254,
+      "send_lag_ms": 1.2672759912675247,
+      "error": null,
+      "offset_seconds": 0.10126727599708829
+    },
+    {
+      "index": 3,
+      "name": "availability-primary-down-backup-3.probes.multi.test",
+      "rcode": 2,
+      "success": false,
+      "service_ms": 169.74631299672183,
+      "scheduled_ms": 171.1063800030388,
+      "send_lag_ms": 1.3600670063169673,
+      "error": null,
+      "offset_seconds": 0.1513600670004962
+    },
+    {
+      "index": 4,
+      "name": "availability-primary-down-backup-4.probes.multi.test",
+      "rcode": 2,
+      "success": false,
+      "service_ms": 119.65283101017121,
+      "scheduled_ms": 121.27130500448402,
+      "send_lag_ms": 1.618473994312808,
+      "error": null,
+      "offset_seconds": 0.20161847399140242
+    },
+    {
+      "index": 5,
+      "name": "availability-primary-down-backup-5.probes.multi.test",
+      "rcode": 2,
+      "success": false,
+      "service_ms": 70.24828900466673,
+      "scheduled_ms": 71.01869100006297,
+      "send_lag_ms": 0.7704019953962415,
+      "error": null,
+      "offset_seconds": 0.25077040199539624
+    }
+  ]
+}

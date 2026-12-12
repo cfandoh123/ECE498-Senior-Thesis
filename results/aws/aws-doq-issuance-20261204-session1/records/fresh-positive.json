@@ -1,0 +1,10 @@
+{
+  "CommandId": "c2e30b90-4b29-4200-9c8e-5ff26c282e9f",
+  "InstanceId": "i-0341ebaee4f783a99",
+  "Status": "Success",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-12-04T13:00:51.606Z",
+  "ExecutionEndDateTime": "2026-12-04T13:00:52.606Z",
+  "StandardOutputContent": "active\n\n; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> @127.0.0.1 -p 5302 www.lab.test. A +tries=1 +time=10\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 45367\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; QUESTION SECTION:\n;www.lab.test.\t\t\tIN\tA\n\n;; ANSWER SECTION:\nwww.lab.test.\t\t30\tIN\tA\t10.49.1.20\n\n;; Query time: 16 msec\n;; SERVER: 127.0.0.1#5302(127.0.0.1) (UDP)\n;; WHEN: Fri Dec 04 13:00:52 UTC 2026\n;; MSG SIZE  rcvd: 69\n\n2026-12-04T13:00:52.640901Z DEBUG hickory_resolver::connection_provider: authenticated authoritative DoQ connected ip=10.49.1.40 expected_name=a.root\n2026-12-04T13:00:52.645810Z DEBUG hickory_resolver::connection_provider: authenticated authoritative DoQ connected ip=10.49.1.41 expected_name=ns.test\n2026-12-04T13:00:52.650650Z DEBUG hickory_resolver::connection_provider: authenticated authoritative DoQ connected ip=10.49.1.53 expected_name=ns.lab.test\n",
+  "StandardErrorContent": ""
+}

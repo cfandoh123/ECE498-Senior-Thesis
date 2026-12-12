@@ -1,0 +1,36 @@
+Pebble 2026/10/16 20:51:02 Starting Pebble ACME server
+Pebble 2026/10/16 20:51:02 Generated new root issuer CN=Pebble Root CA 202ef9 with serial 579f21c60f5aaf7c and SKI 729cf5615179551cbba1d4309f3e0a1a1846930c
+Pebble 2026/10/16 20:51:02 Generated new intermediate issuer CN=Pebble Intermediate CA 3a60a7 with serial 1f6012ff88a24b17 and SKI 230a3bff4d45714bfa60d402d533e5665abeedf8
+Pebble 2026/10/16 20:51:02 Generated issuance chain: Pebble Root CA 202ef9 -> Pebble Intermediate CA 3a60a7
+Pebble 2026/10/16 20:51:02 Loaded profile "default" with certificate validity period of 7776000 seconds (promote CN=false)
+Pebble 2026/10/16 20:51:02 Loaded profile "shortlived" with certificate validity period of 518400 seconds (promote CN=false)
+Pebble 2026/10/16 20:51:02 Using custom DNS resolver for ACME challenges: 172.31.99.31:5300
+Pebble 2026/10/16 20:51:02 Disabling random VA sleeps
+Pebble 2026/10/16 20:51:02 No CAA identities configured, using default [pebble.letsencrypt.org]
+Pebble 2026/10/16 20:51:02 Configured to reject 0% of good nonces
+Pebble 2026/10/16 20:51:02 Configured to attempt authz reuse for each identifier 0% of the time
+Pebble 2026/10/16 20:51:02 Configured to show 3 orders per page
+Pebble 2026/10/16 20:51:02 Management interface listening on: 0.0.0.0:15000
+Pebble 2026/10/16 20:51:02 Root CA certificate available at: https://0.0.0.0:15000/roots/0
+Pebble 2026/10/16 20:51:02 Listening on: 0.0.0.0:14000
+Pebble 2026/10/16 20:51:02 ACME directory available at: https://0.0.0.0:14000/dir
+Pebble 2026/10/16 20:51:02 GET /dir -> calling handler()
+Pebble 2026/10/16 20:51:03 GET /dir -> calling handler()
+Pebble 2026/10/16 20:51:03 HEAD /nonce-plz -> calling handler()
+Pebble 2026/10/16 20:51:03 POST /sign-me-up -> calling handler()
+Pebble 2026/10/16 20:51:03 There are now 1 accounts in memory
+Pebble 2026/10/16 20:51:03 POST /order-plz -> calling handler()
+Pebble 2026/10/16 20:51:03 There are now 1 authorizations in the db
+Pebble 2026/10/16 20:51:03 Added order "khN-l1tvo8brNAXtk6yJ1F_aTgS5FqDJ1-g6MLkrm-s" to the db
+Pebble 2026/10/16 20:51:03 There are now 1 orders in the db
+Pebble 2026/10/16 20:51:03 POST /authZ/ -> calling handler()
+Pebble 2026/10/16 20:51:03 POST /chalZ/ -> calling handler()
+Pebble 2026/10/16 20:51:03 Pulled a task from the Tasks queue: &va.vaTask{Identifier:acme.Identifier{Type:"dns", Value:"strict-untrusted-20261016t205028z-e7f33c.probes.untrusted.test"}, Challenge:(*core.Challenge)(0xc000187a00), Account:(*core.Account)(0xc0001179e0), AccountURL:"https://localhost:19600/my-account/70e278f0694b6f76", Wildcard:false}
+Pebble 2026/10/16 20:51:03 Starting 3 validations.
+Pebble 2026/10/16 20:51:03 Attempting to validate w/ HTTP: http://strict-untrusted-20261016t205028z-e7f33c.probes.untrusted.test:80/.well-known/acme-challenge/aUIyERl757myX-bYV8GA3Mt2yPj9Ea693DFUVpiPh2s
+Pebble 2026/10/16 20:51:03 Attempting to validate w/ HTTP: http://strict-untrusted-20261016t205028z-e7f33c.probes.untrusted.test:80/.well-known/acme-challenge/aUIyERl757myX-bYV8GA3Mt2yPj9Ea693DFUVpiPh2s
+Pebble 2026/10/16 20:51:03 Attempting to validate w/ HTTP: http://strict-untrusted-20261016t205028z-e7f33c.probes.untrusted.test:80/.well-known/acme-challenge/aUIyERl757myX-bYV8GA3Mt2yPj9Ea693DFUVpiPh2s
+Pebble 2026/10/16 20:51:03 authz MqOHeXnfA9JWztPKp2VuW9Sie3cc_xf87FZoE_K014E set INVALID by completed challenge Cz2KE_Yw5B9yQOsP5dWrBttIDefLtzBoYFEBzIxZFc4
+Pebble 2026/10/16 20:51:03 order khN-l1tvo8brNAXtk6yJ1F_aTgS5FqDJ1-g6MLkrm-s set INVALID by invalid authz MqOHeXnfA9JWztPKp2VuW9Sie3cc_xf87FZoE_K014E
+Pebble 2026/10/16 20:51:04 POST /authZ/ -> calling handler()
+2026/10/16 20:51:02 http: TLS handshake error from 172.31.99.1:43340: EOF

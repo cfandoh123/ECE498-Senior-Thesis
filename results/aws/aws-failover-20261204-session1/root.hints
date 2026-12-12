@@ -1,0 +1,2 @@
+. 3600 IN NS a.root.
+a.root. 3600 IN A 10.49.1.40

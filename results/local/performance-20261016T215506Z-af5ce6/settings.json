@@ -1,0 +1,9 @@
+{
+  "quick": false,
+  "rate_qps": 200,
+  "duration_seconds": 8,
+  "repeats": 3,
+  "cold_repeats": 9,
+  "seed": 498,
+  "sample_interval_seconds": 0.25
+}

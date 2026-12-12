@@ -1,0 +1,9 @@
+$ORIGIN plaintext.test.
+$TTL 30
+@ IN SOA ns.plaintext.test. hostmaster.plaintext.test. ( 1 60 30 3600 30 )
+@ IN NS ns.plaintext.test.
+ns.plaintext.test. IN A 172.31.99.58
+probe IN A 172.31.99.20
+*.probes IN A 172.31.99.20
+@ IN CAA 0 issue "fixture-ca.invalid"
+marker IN TXT "ece498-dot-fixture"

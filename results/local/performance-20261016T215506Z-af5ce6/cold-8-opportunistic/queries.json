@@ -1,0 +1,44 @@
+{
+  "settings": {
+    "port": 19941,
+    "count": 1,
+    "rate": 1.0,
+    "concurrency": 32,
+    "timeout": 8.0,
+    "prefix": "q-8-af5ce6",
+    "zone": "valid.test",
+    "unique": true,
+    "output": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/results/performance-20261016T215506Z-af5ce6/cold-8-opportunistic/queries.json"
+  },
+  "summary": {
+    "attempted": 1,
+    "successful": 1,
+    "success_rate": 1.0,
+    "servfail": 0,
+    "timeouts": 0,
+    "malformed_or_io_errors": 0,
+    "elapsed_seconds": 0.01807388599263504,
+    "achieved_success_qps": 55.32844460828688,
+    "success_p50_ms": 16.943067996180616,
+    "success_p95_ms": 16.943067996180616,
+    "success_p99_ms": 16.943067996180616,
+    "all_outcomes_p50_ms": 16.943067996180616,
+    "scheduled_p95_ms": 17.96204099082388,
+    "send_lag_p95_ms": 1.0189729946432635,
+    "generator_cpu_seconds": 0.075265,
+    "generator_peak_rss_kib": 35272
+  },
+  "samples": [
+    {
+      "index": 0,
+      "name": "q-8-af5ce6-0.probes.valid.test",
+      "rcode": 0,
+      "success": true,
+      "service_ms": 16.943067996180616,
+      "scheduled_ms": 17.96204099082388,
+      "send_lag_ms": 1.0189729946432635,
+      "error": null,
+      "offset_seconds": 0.0010189729946432635
+    }
+  ]
+}

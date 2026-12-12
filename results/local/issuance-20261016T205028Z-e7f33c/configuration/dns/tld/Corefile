@@ -1,0 +1,5 @@
+test:53 {
+    errors
+    log
+    file /zones/db.test test
+}

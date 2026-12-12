@@ -1,0 +1,22 @@
+{
+    "CommandId": "a3f0253b-cab3-4753-8c92-4938e85d25b0",
+    "InstanceId": "i-01852aef7c5448f52",
+    "Comment": "ECE498 retry budget handoff",
+    "DocumentName": "AWS-RunShellScript",
+    "DocumentVersion": "$DEFAULT",
+    "PluginName": "aws:runShellScript",
+    "ResponseCode": 0,
+    "ExecutionStartDateTime": "2026-12-04T17:00:55.915Z",
+    "ExecutionElapsedTime": "PT1M1.337S",
+    "ExecutionEndDateTime": "2026-12-04T17:01:56.915Z",
+    "Status": "Success",
+    "StatusDetails": "Success",
+    "StandardOutputContent": "ece498-doq-auth\nece498-failover-dns\nece498-doq-auth\n",
+    "StandardOutputUrl": "",
+    "StandardErrorContent": "",
+    "StandardErrorUrl": "",
+    "CloudWatchOutputConfig": {
+        "CloudWatchLogGroupName": "",
+        "CloudWatchOutputEnabled": false
+    }
+}

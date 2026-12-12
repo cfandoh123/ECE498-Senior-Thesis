@@ -1,0 +1,18 @@
+{
+  "DocumentName": "AWS-RunShellScript",
+  "InstanceIds": [
+    "i-0341ebaee4f783a99",
+    "i-0e71afe66b16976c6",
+    "i-02088f85b84e4db2f",
+    "i-01852aef7c5448f52"
+  ],
+  "Comment": "ECE498 retry budget verify",
+  "Parameters": {
+    "commands": [
+      "bash -seuo pipefail <<'VERIFY'\nts=1796403697\npython3 -c 'import time,sys; time.sleep(max(0,int(sys.argv[1])+25-time.time()))' \"$ts\"\nhost=$(hostname); echo \"$host $(date -u +%FT%TZ)\"\nsince=$(date -u -d @\"$ts\" +%FT%TZ)\nif [ \"$host\" = ip-10-49-1-10 ]; then\n dir=\"/opt/ece498-issuance/retry-run-$ts\"\n test -f \"$dir/resolver.log\"\n grep -E 'authenticated authoritative DoQ connected|querying: (before|after).lab.test|setting retry_interval|request:.*response:|lookup error' \"$dir/resolver.log\" | tail -65\n sha256sum \"$dir\"/{before.txt,after.txt,resolver.log} /usr/local/bin/ece498-hickory-doq\n systemctl is-active ece498-hickory ece498-lab-stop.timer\nelif [ \"$host\" = ip-10-49-1-54 ]; then\n docker logs --since \"$since\" ece498-dec4-backup 2>&1 | grep 'after.lab.test' || true\n docker inspect -f '{{.Name}} {{.State.Running}}' ece498-dec4-backup\n systemctl is-active ece498-backup-stop.timer\nelse\n docker logs --since \"$since\" ece498-failover-dns 2>&1 | grep -E '(before|after).lab.test' || true\n docker inspect -f '{{.Name}} {{.State.Running}}' ece498-failover-dns ece498-doq-auth ece498-dns\n ss -lntu | grep ':853 '; systemctl is-active ece498-lab-stop.timer\nfi\nVERIFY"
+    ],
+    "executionTimeout": [
+      "1800"
+    ]
+  }
+}

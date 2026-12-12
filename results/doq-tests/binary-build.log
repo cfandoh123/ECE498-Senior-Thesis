@@ -1,0 +1,26 @@
+   Compiling zerocopy v0.8.48
+   Compiling futures-util v0.3.32
+   Compiling hickory-proto v0.27.0-alpha.1 (/home/ca0977/ece498-acme-lab/hickory-dns/crates/proto)
+   Compiling tracing-subscriber v0.3.23
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand_chacha v0.9.0
+   Compiling rand v0.9.4
+   Compiling quinn-proto v0.11.15
+   Compiling quinn v0.11.11
+   Compiling hickory-net v0.27.0-alpha.1 (/home/ca0977/ece498-acme-lab/hickory-dns/crates/net)
+   Compiling hickory-resolver v0.27.0-alpha.1 (/home/ca0977/ece498-acme-lab/hickory-dns/crates/resolver)
+warning: method `protocol_for` is never used
+    --> crates/resolver/src/recursor/mod.rs:1085:19
+     |
+1064 | impl ForcedEncryptedAuthoritativePolicy {
+     | --------------------------------------- method in this implementation
+...
+1085 |     pub(crate) fn protocol_for(&self, ip: IpAddr) -> Option<ForcedEncryptedAuthoritativeProtocol> {
+     |                   ^^^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling hickory-server v0.27.0-alpha.1 (/home/ca0977/ece498-acme-lab/hickory-dns/crates/server)
+warning: `hickory-resolver` (lib) generated 1 warning
+   Compiling hickory-dns v0.27.0-alpha.1 (/home/ca0977/ece498-acme-lab/hickory-dns/bin)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 24.32s

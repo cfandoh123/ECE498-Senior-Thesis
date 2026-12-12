@@ -1,0 +1,10 @@
+{
+  "CommandId": "a00ff05d-d085-4f5a-a890-2b0d63a65060",
+  "InstanceId": "i-0341ebaee4f783a99",
+  "Status": "Failed",
+  "ExecutionStartDateTime": "2026-12-04T07:31:23.782Z",
+  "ExecutionEndDateTime": "2026-12-04T07:31:24.782Z",
+  "ResponseCode": 1,
+  "StandardOutputContent": "failed\nDec 04 07:31:23 ip-10-49-1-10 systemd[1]: Started ece498-hickory.service - ECE498 authenticated DNS thesis resolver.\nDec 04 07:31:23 ip-10-49-1-10 ece498-hickory[6013]: 2026-12-04T07:31:23.975492Z  INFO hickory_dns: Hickory DNS 0.27.0-alpha.1 starting...\nDec 04 07:31:23 ip-10-49-1-10 ece498-hickory[6013]: 2026-12-04T07:31:23.975829Z  INFO hickory_dns: loading configuration from: \"/etc/ece498-hickory/hickory.toml\"\nDec 04 07:31:23 ip-10-49-1-10 ece498-hickory[6013]: Error: failed to read config file from \"/etc/ece498-hickory/hickory.toml\": toml decode error: TOML parse error at line 6, column 1\nDec 04 07:31:23 ip-10-49-1-10 ece498-hickory[6013]:   |\nDec 04 07:31:23 ip-10-49-1-10 ece498-hickory[6013]: 6 | disable_quic = true\nDec 04 07:31:23 ip-10-49-1-10 ece498-hickory[6013]:   | ^^^^^^^^^^^^\nDec 04 07:31:23 ip-10-49-1-10 ece498-hickory[6013]: unknown field `disable_quic`, expected one of `listen_addrs_ipv4`, `listen_addrs_ipv6`, `listen_port`, `tls_listen_port`, `disable_tcp`, `disable_udp`, `disable_tls`, `tcp_request_timeout`, `ssl_keylog_enabled`, `directory`, `user`, `group`, `drop_privileges`, `zones`, `tls_cert`, `deny_networks`, `allow_networks`, `udp_socket`, `tcp_socket`\nDec 04 07:31:23 ip-10-49-1-10 systemd[1]: ece498-hickory.service: Main process exited, code=exited, status=1/FAILURE\nDec 04 07:31:23 ip-10-49-1-10 systemd[1]: ece498-hickory.service: Failed with result 'exit-code'.\n",
+  "StandardErrorContent": "failed to run commands: exit status 1"
+}

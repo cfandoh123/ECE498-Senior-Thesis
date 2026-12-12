@@ -1,0 +1,22 @@
+secondary.test:53 {
+    errors
+    log
+    file /zones/db.secondary.test secondary.test
+}
+multi.test:53 {
+    errors
+    log
+    file /zones/db.multi.test multi.test
+}
+tls://secondary.test:853 {
+    errors
+    log
+    tls /certs/server.crt /certs/server.key
+    file /zones/db.secondary.test secondary.test
+}
+tls://multi.test:853 {
+    errors
+    log
+    tls /certs/server.crt /certs/server.key
+    file /zones/db.multi.test multi.test
+}

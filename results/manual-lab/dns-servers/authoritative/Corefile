@@ -1,0 +1,15 @@
+lab.test:53 {
+    errors
+    log
+
+    file /etc/coredns/lab.test.zone lab.test
+}
+
+tls://lab.test:853 {
+    errors
+    log
+
+    tls /certs/server.pem /certs/server-key.pem
+
+    file /etc/coredns/lab.test.zone lab.test
+}

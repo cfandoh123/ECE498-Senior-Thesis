@@ -1,0 +1,19 @@
+{
+  "command": [
+    "openssl",
+    "verify",
+    "-purpose",
+    "sslserver",
+    "-verify_hostname",
+    "baseline-valid-20261016t205028z-e7f33c.probes.valid.test",
+    "-CAfile",
+    "/home/ca0977/ece498-acme-lab/auth-dot-fixture/results/issuance-20261016T205028Z-e7f33c/baseline-valid/issuing-root.pem",
+    "-untrusted",
+    "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/baseline-valid/config/live/baseline-valid-20261016t205028z-e7f33c.probes.valid.test/chain.pem",
+    "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/baseline-valid/config/live/baseline-valid-20261016t205028z-e7f33c.probes.valid.test/cert.pem"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 0.0039,
+  "stdout": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/baseline-valid/config/live/baseline-valid-20261016t205028z-e7f33c.probes.valid.test/cert.pem: OK\n",
+  "stderr": ""
+}

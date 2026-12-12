@@ -1,0 +1,81 @@
+{
+  "created_utc": "2026-10-09T19:25:50.699982+00:00",
+  "project": "ece498-auth-fixture",
+  "images": {
+    "coredns": "sha256:7efd3c635b03efd68c4e8398fc45f0d993d0e9ab016f72c1cefb0fd6d01aa286",
+    "hickory": "sha256:71fdfcbfed312d246fb96cb9e519c589c77ea743cc9cf3ae1ae5e8dc1800457e",
+    "capture": "sha256:28d1900d7ea7090c94cf4f765313340b8fa2cae8d42925a709b9eb65c944dcc4"
+  },
+  "hickory_source_commit": "c8dcdf866aa76dc21adeadb56f9428e366bf09bb",
+  "network": "172.31.98.0/24",
+  "endpoints": [
+    {
+      "case": "valid",
+      "zone": "valid.test",
+      "tls_name": "ns.valid.test",
+      "ip": "172.31.98.53",
+      "dns_port": 19531,
+      "tls_port": 18531,
+      "expected": "accept",
+      "certificate_sha256": "763d9d42b246aa1f5b120f6bcc98bf6c1971125016c7f46b1189f7cb5884b09f",
+      "not_after": "2026-11-08T19:25:50+00:00"
+    },
+    {
+      "case": "wrong-name",
+      "zone": "wrong-name.test",
+      "tls_name": "ns.wrong-name.test",
+      "ip": "172.31.98.54",
+      "dns_port": 19532,
+      "tls_port": 18532,
+      "expected": "hostname",
+      "certificate_sha256": "491212e561e02ec35a49c745f4b38148785a085aeb33a05328e1091c539da713",
+      "not_after": "2026-11-08T19:25:50+00:00"
+    },
+    {
+      "case": "untrusted",
+      "zone": "untrusted.test",
+      "tls_name": "ns.untrusted.test",
+      "ip": "172.31.98.55",
+      "dns_port": 19533,
+      "tls_port": 18533,
+      "expected": "issuer",
+      "certificate_sha256": "8cef7af894a102af38384f8e6d60f608068531a983075ace1e3f04f6d0a27f14",
+      "not_after": "2026-11-08T19:25:50+00:00"
+    },
+    {
+      "case": "expired",
+      "zone": "expired.test",
+      "tls_name": "ns.expired.test",
+      "ip": "172.31.98.56",
+      "dns_port": 19534,
+      "tls_port": 18534,
+      "expected": "expired",
+      "certificate_sha256": "b35707af1e6280855e890223a0d4f5cdff2229b35d0662cfc96f5ba373ebe209",
+      "not_after": "2026-10-08T19:25:50+00:00"
+    },
+    {
+      "case": "secondary",
+      "zone": "secondary.test",
+      "tls_name": "ns.secondary.test",
+      "ip": "172.31.98.57",
+      "dns_port": 19535,
+      "tls_port": 18535,
+      "expected": "accept",
+      "certificate_sha256": "8d66c915a869717291f6faf4a27209b8d77f9da5a4ee84dcc17bb5f9965709df",
+      "not_after": "2026-11-08T19:25:50+00:00"
+    },
+    {
+      "case": "plaintext",
+      "zone": "plaintext.test",
+      "tls_name": "ns.plaintext.test",
+      "ip": "172.31.98.58",
+      "dns_port": 19536,
+      "tls_port": 18536,
+      "expected": "no_tls",
+      "certificate_sha256": "4fdd0c90ac1119d55bf6ed18a559f8db1c7a90221e345cf1772aaec4ca61bece",
+      "not_after": "2026-11-08T19:25:50+00:00"
+    }
+  ],
+  "trusted_ca_sha256": "36b62e35cf58d107aa1bf1759c938782b8461c4299e101e809b7a58cfe6ee606",
+  "claim": "Fixture and unchanged-branch observation; enforcement is not implemented."
+}

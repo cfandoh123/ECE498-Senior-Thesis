@@ -1,0 +1,33 @@
+valid.test:53 {
+    errors
+    log
+    file /zones/db.valid.test valid.test
+}
+tls://valid.test:853 {
+    errors
+    log
+    tls /certs/server.crt /certs/server.key
+    file /zones/db.valid.test valid.test
+}
+multi.test:53 {
+    errors
+    log
+    file /zones/db.multi.test multi.test
+}
+tls://multi.test:853 {
+    errors
+    log
+    tls /certs/server.crt /certs/server.key
+    file /zones/db.multi.test multi.test
+}
+mixed.test:53 {
+    errors
+    log
+    file /zones/db.mixed.test mixed.test
+}
+tls://mixed.test:853 {
+    errors
+    log
+    tls /certs/server.crt /certs/server.key
+    file /zones/db.mixed.test mixed.test
+}

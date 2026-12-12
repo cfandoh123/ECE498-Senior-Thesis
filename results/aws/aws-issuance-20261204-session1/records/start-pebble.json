@@ -1,0 +1,10 @@
+{
+  "CommandId": "02bb8c41-2fe7-477b-9173-787d3043bbf4",
+  "InstanceId": "i-0341ebaee4f783a99",
+  "Status": "Success",
+  "ExecutionStartDateTime": "2026-12-04T07:31:28.791Z",
+  "ExecutionEndDateTime": "2026-12-04T07:31:31.791Z",
+  "ResponseCode": 0,
+  "StandardOutputContent": "6dc6cfca8f0a87881aa587f65b19f70c71f2e15604cb87dbfeeab414489bae81\ntrue sha256:0c81f05db371f436c97fb894bd6d2ab8fc9c8e2ce40f8bef8a8e15941bcd75ef\n[\"ghcr.io/letsencrypt/pebble@sha256:0c81f05db371f436c97fb894bd6d2ab8fc9c8e2ce40f8bef8a8e15941bcd75ef\"]\n{\n   \"keyChange\": \"https://10.49.1.10:14000/rollover-account-key\",\n   \"meta\": {\n      \"caaIdentities\": [\n         \"pebble.letsencrypt.org\"\n      ],\n      \"externalAccountRequired\": false,\n      \"profiles\": {\n         \"default\": \"The profile you know and love\",\n         \"shortlived\": \"A short-lived cert profile, without actual enforcement\"\n      },\n      \"termsOfService\": \"data:text/plain,Do%20what%20thou%20wilt\"\n   },\n   \"newAccount\": \"https://10.49.1.10:14000/sign-me-up\",\n   \"newNonce\": \"https://10.49.1.10:14000/nonce-plz\",\n   \"newOrder\": \"https://10.49.1.10:14000/order-plz\",\n   \"renewalInfo\": \"https://10.49.1.10:14000/draft-ietf-acme-ari-03/renewalInfo\",\n   \"revokeCert\": \"https://10.49.1.10:14000/revoke-cert\"\n}subject=CN = Pebble Root CA 66dfee\nsha256 Fingerprint=D5:BC:6F:65:89:8D:1C:E1:21:A5:80:B9:B6:A6:B4:A9:D8:81:71:C4:A9:07:8E:AE:A6:C4:4D:87:D4:C3:83:B8\n-----BEGIN CERTIFICATE-----\nMIIBjzCCATWgAwIBAgIILVbWNUZasBIwCgYIKoZIzj0EAwIwIDEeMBwGA1UEAxMV\nUGViYmxlIFJvb3QgQ0EgNjZkZmVlMCAXDTI2MTIwNDA3MzEzMFoYDzIwNTYxMjA0\nMDczMTMwWjAgMR4wHAYDVQQDExVQZWJibGUgUm9vdCBDQSA2NmRmZWUwWTATBgcq\nhkjOPQIBBggqhkjOPQMBBwNCAARc4ryAjrxKBJ3wFiqxro4CWcsNnB+ljFpeU6LJ\nZmzYCmWZ4QgkPd+ws7QYtV8Lb1KZZFbAqGPunzgWxvbjDhyoo1cwVTAOBgNVHQ8B\nAf8EBAMCAoQwEwYDVR0lBAwwCgYIKwYBBQUHAwEwDwYDVR0TAQH/BAUwAwEB/zAd\nBgNVHQ4EFgQUdNFhvCghV+d0UyoVoaX90OKqNwswCgYIKoZIzj0EAwIDSAAwRQIh\nAO56rQ0MIDpd6bMrLaf23e/LLOSg7EiaHN2+TrAWRX5UAiAZ0hbDh4wLzWBWvMuI\nKJpJENkfVC1stcEGfiCHR7JCnA==\n-----END CERTIFICATE-----\n",
+  "StandardErrorContent": ""
+}

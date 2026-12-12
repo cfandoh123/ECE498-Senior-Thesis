@@ -1,0 +1,13 @@
+{
+  "command": [
+    "docker",
+    "logs",
+    "--since",
+    "2026-10-16T21:42:56.025449334Z",
+    "344a38706ad958ee4dfe769e6d245a7f3d1caa3c49439759cd509d270cd9a8d2"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 0.095,
+  "stdout": "2026-10-16T21:42:59+00:00 host=glueless-20261016t214245z-0048b3.issuance.glueless.test status=200 \"GET /.well-known/acme-challenge/NpvDyctS0INs8FDTG-PXoxdUUUy3rFzXQpyBMhyzdQE HTTP/1.1\"\n2026-10-16T21:42:59+00:00 host=glueless-20261016t214245z-0048b3.issuance.glueless.test status=200 \"GET /.well-known/acme-challenge/NpvDyctS0INs8FDTG-PXoxdUUUy3rFzXQpyBMhyzdQE HTTP/1.1\"\n2026-10-16T21:42:59+00:00 host=glueless-20261016t214245z-0048b3.issuance.glueless.test status=200 \"GET /.well-known/acme-challenge/NpvDyctS0INs8FDTG-PXoxdUUUy3rFzXQpyBMhyzdQE HTTP/1.1\"\n",
+  "stderr": ""
+}

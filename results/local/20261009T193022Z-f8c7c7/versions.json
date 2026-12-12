@@ -1,0 +1,11 @@
+{
+  "command": [
+    "bash",
+    "-lc",
+    "dig -v; openssl version; python3 --version; docker version --format '{{.Server.Version}}'"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 0.06583,
+  "stdout": "DiG 9.20.24-1ubuntu0.3-Ubuntu\nOpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)\nPython 3.14.4\n29.8.0\n",
+  "stderr": ""
+}

@@ -1,0 +1,7 @@
+FROM ece498-hickory:grace-c8dcdf866
+USER 0:0
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends tcpdump \
+    && rm -rf /var/lib/apt/lists/*
+ENTRYPOINT ["/usr/bin/tcpdump"]
+

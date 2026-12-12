@@ -1,0 +1,19 @@
+{
+  "command": [
+    "openssl",
+    "verify",
+    "-purpose",
+    "sslserver",
+    "-verify_hostname",
+    "glueless-20261016t214245z-0048b3.issuance.glueless.test",
+    "-CAfile",
+    "/home/ca0977/ece498-acme-lab/auth-dot-fixture/results/referral-issuance-20261016T214245Z-0048b3/glueless/issuing-root.pem",
+    "-untrusted",
+    "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/clients/20261016T214245Z-0048b3/glueless/config/live/glueless-20261016t214245z-0048b3.issuance.glueless.test/chain.pem",
+    "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/clients/20261016T214245Z-0048b3/glueless/config/live/glueless-20261016t214245z-0048b3.issuance.glueless.test/cert.pem"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 0.0076,
+  "stdout": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/clients/20261016T214245Z-0048b3/glueless/config/live/glueless-20261016t214245z-0048b3.issuance.glueless.test/cert.pem: OK\n",
+  "stderr": ""
+}

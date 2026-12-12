@@ -1,0 +1,6 @@
+test:53 {
+    errors
+    log
+
+    file /etc/coredns/test.zone test
+}

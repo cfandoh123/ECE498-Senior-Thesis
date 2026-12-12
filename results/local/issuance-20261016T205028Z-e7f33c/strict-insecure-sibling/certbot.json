@@ -1,0 +1,33 @@
+{
+  "command": [
+    "env",
+    "TZ=UTC",
+    "REQUESTS_CA_BUNDLE=/home/ca0977/ece498-acme-lab/pebble/test/certs/pebble.minica.pem",
+    "certbot",
+    "certonly",
+    "--non-interactive",
+    "--agree-tos",
+    "--register-unsafely-without-email",
+    "--server",
+    "https://localhost:19600/dir",
+    "--preferred-challenges",
+    "http",
+    "--webroot",
+    "-w",
+    "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/webroot",
+    "--config-dir",
+    "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/strict-insecure-sibling/config",
+    "--work-dir",
+    "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/strict-insecure-sibling/work",
+    "--logs-dir",
+    "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/strict-insecure-sibling/logs",
+    "--cert-name",
+    "strict-insecure-sibling-20261016t205028z-e7f33c.probes.mixed.test",
+    "-d",
+    "strict-insecure-sibling-20261016t205028z-e7f33c.probes.mixed.test"
+  ],
+  "returncode": 1,
+  "elapsed_seconds": 1.3201,
+  "stdout": "Account registered.\nRequesting a certificate for strict-insecure-sibling-20261016t205028z-e7f33c.probes.mixed.test\n\nCertbot failed to authenticate some domains (authenticator: webroot). The Certificate Authority reported these problems:\n  Domain: strict-insecure-sibling-20261016t205028z-e7f33c.probes.mixed.test\n  Type:   connection\n  Detail: Get \"http://strict-insecure-sibling-20261016t205028z-e7f33c.probes.mixed.test:80/.well-known/acme-challenge/_YpGLJ-3IqsBB70WvrGSZ5WGekBVZDbIUjrqRgHf0WE\": could not resolve URL \"http://strict-insecure-sibling-20261016t205028z-e7f33c.probes.mixed.test:80/.well-known/acme-challenge/_YpGLJ-3IqsBB70WvrGSZ5WGekBVZDbIUjrqRgHf0WE\"\n\nHint: The Certificate Authority failed to download the temporary challenge files created by Certbot. Ensure that the listed domains serve their content from the provided --webroot-path/-w and that files created there can be downloaded from the internet.\n\n",
+  "stderr": "Saving debug log to /home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/strict-insecure-sibling/logs/letsencrypt.log\nSome challenges have failed.\nAsk for help or search for solutions at https://community.letsencrypt.org. See the logfile /home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/strict-insecure-sibling/logs/letsencrypt.log or re-run Certbot with -v for more details.\n"
+}

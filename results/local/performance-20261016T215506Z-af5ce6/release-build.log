@@ -1,0 +1,154 @@
+   Compiling proc-macro2 v1.0.106
+   Compiling quote v1.0.45
+   Compiling unicode-ident v1.0.24
+   Compiling libc v0.2.189
+   Compiling cfg-if v1.0.4
+   Compiling stable_deref_trait v1.2.1
+   Compiling serde_core v1.0.228
+   Compiling portable-atomic v1.13.1
+   Compiling litemap v0.8.2
+   Compiling smallvec v1.15.1
+   Compiling shlex v1.3.0
+   Compiling writeable v0.6.3
+   Compiling find-msvc-tools v0.1.9
+   Compiling utf8_iter v1.0.4
+   Compiling icu_properties_data v2.2.0
+   Compiling icu_normalizer_data v2.2.0
+   Compiling pin-project-lite v0.2.17
+   Compiling critical-section v1.2.0
+   Compiling getrandom v0.4.2
+   Compiling rand_core v0.10.1
+   Compiling cc v1.2.60
+   Compiling serde v1.0.228
+   Compiling autocfg v1.5.0
+   Compiling crossbeam-utils v0.8.21
+   Compiling untrusted v0.9.0
+   Compiling zeroize v1.8.2
+   Compiling percent-encoding v2.3.2
+   Compiling bytes v1.11.1
+   Compiling rustls-pki-types v1.15.1
+   Compiling rustls v0.23.43
+   Compiling cpufeatures v0.3.0
+   Compiling thiserror v2.0.20
+   Compiling futures-core v0.3.32
+   Compiling num-traits v0.2.19
+   Compiling parking_lot_core v0.9.12
+   Compiling form_urlencoded v1.2.2
+   Compiling chacha20 v0.10.0
+   Compiling subtle v2.6.1
+   Compiling array-const-fn-init v0.1.1
+   Compiling log v0.4.29
+   Compiling either v1.15.0
+   Compiling zmij v1.0.21
+   Compiling once_cell v1.21.4
+   Compiling crossbeam-epoch v0.9.20
+   Compiling scopeguard v1.2.0
+   Compiling tinyvec_macros v0.1.1
+   Compiling lock_api v0.4.14
+   Compiling syn v2.0.117
+   Compiling syn v3.0.3
+   Compiling tinyvec v1.11.0
+   Compiling slab v0.4.12
+   Compiling winnow v1.0.1
+   Compiling tracing-core v0.1.36
+   Compiling serde_json v1.0.151
+   Compiling data-encoding v2.10.0
+   Compiling futures-task v0.3.32
+   Compiling toml_parser v1.1.2+spec-1.1.0
+   Compiling crossbeam-channel v0.5.15
+   Compiling getrandom v0.2.17
+   Compiling ring v0.17.14
+   Compiling errno v0.3.14
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.0
+   Compiling tracing v0.1.44
+   Compiling signal-hook-registry v1.4.8
+   Compiling rand v0.10.2
+   Compiling parking_lot v0.12.5
+   Compiling uuid v1.23.0
+   Compiling futures-channel v0.3.32
+   Compiling equivalent v1.0.2
+   Compiling powerfmt v0.2.0
+   Compiling futures-io v0.3.32
+   Compiling toml_writer v1.1.1+spec-1.1.0
+   Compiling linked-hash-map v0.5.6
+   Compiling regex-syntax v0.8.10
+   Compiling tagptr v0.2.0
+   Compiling itoa v1.0.18
+   Compiling memchr v2.8.0
+   Compiling lru-cache v0.1.2
+   Compiling moka v0.12.16
+   Compiling deranged v0.5.8
+   Compiling resolv-conf v0.7.6
+   Compiling lazy_static v1.5.0
+   Compiling time-core v0.1.8
+   Compiling futures-sink v0.3.32
+   Compiling clap_lex v1.1.0
+   Compiling heck v0.5.0
+   Compiling strsim v0.11.1
+   Compiling anstyle v1.0.14
+   Compiling num-conv v0.2.1
+   Compiling sharded-slab v0.1.7
+   Compiling thread_local v1.1.9
+   Compiling clap_builder v4.6.0
+   Compiling hostname v0.4.2
+   Compiling serde_spanned v1.1.1
+   Compiling toml_datetime v1.1.1+spec-1.1.0
+   Compiling hex v0.4.3
+   Compiling thiserror-impl v2.0.20
+   Compiling toml v1.1.2+spec-1.1.0
+   Compiling time v0.3.47
+   Compiling regex-automata v0.4.14
+   Compiling synstructure v0.13.2
+   Compiling zerofrom-derive v0.1.7
+   Compiling yoke-derive v0.8.2
+   Compiling zerovec-derive v0.11.3
+   Compiling displaydoc v0.2.5
+   Compiling serde_derive v1.0.228
+   Compiling tokio-macros v2.7.0
+   Compiling futures-macro v0.3.32
+   Compiling async-trait v0.1.89
+   Compiling async-recursion v1.1.1
+   Compiling tokio v1.52.0
+   Compiling futures-util v0.3.32
+   Compiling clap_derive v4.6.0
+   Compiling zerofrom v0.1.7
+   Compiling yoke v0.8.2
+   Compiling zerovec v0.11.6
+   Compiling zerotrie v0.2.4
+   Compiling matchers v0.2.0
+   Compiling tracing-subscriber v0.3.23
+   Compiling clap v4.6.0
+   Compiling tinystr v0.8.3
+   Compiling potential_utf v0.1.5
+   Compiling icu_collections v2.2.0
+   Compiling icu_locale_core v2.2.0
+   Compiling ipnet v2.12.0
+   Compiling prefix-trie v0.9.2
+   Compiling icu_provider v2.2.0
+   Compiling icu_properties v2.2.0
+   Compiling icu_normalizer v2.2.0
+   Compiling idna_adapter v1.2.1
+   Compiling idna v1.1.0
+   Compiling url v2.5.8
+   Compiling hickory-proto v0.27.0-alpha.1 (/home/ca0977/ece498-acme-lab/hickory-dns/crates/proto)
+   Compiling tokio-util v0.7.18
+   Compiling rustls-webpki v0.103.13
+   Compiling tokio-rustls v0.26.4
+   Compiling hickory-net v0.27.0-alpha.1 (/home/ca0977/ece498-acme-lab/hickory-dns/crates/net)
+   Compiling hickory-resolver v0.27.0-alpha.1 (/home/ca0977/ece498-acme-lab/hickory-dns/crates/resolver)
+warning: method `protocol_for` is never used
+    --> crates/resolver/src/recursor/mod.rs:1065:19
+     |
+1047 | impl ForcedEncryptedAuthoritativePolicy {
+     | --------------------------------------- method in this implementation
+...
+1065 |     pub(crate) fn protocol_for(&self, ip: IpAddr) -> Option<ForcedEncryptedAuthoritativeProtocol> {
+     |                   ^^^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling hickory-server v0.27.0-alpha.1 (/home/ca0977/ece498-acme-lab/hickory-dns/crates/server)
+   Compiling hickory-dns v0.27.0-alpha.1 (/home/ca0977/ece498-acme-lab/hickory-dns/bin)
+warning: `hickory-resolver` (lib) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 1m 27s

@@ -1,0 +1,22 @@
+{
+    "CommandId": "21b4c777-0e8d-4502-a1ec-6c4fa871c0ef",
+    "InstanceId": "i-02088f85b84e4db2f",
+    "Comment": "ECE498 retry budget preflight",
+    "DocumentName": "AWS-RunShellScript",
+    "DocumentVersion": "$DEFAULT",
+    "PluginName": "aws:runShellScript",
+    "ResponseCode": 0,
+    "ExecutionStartDateTime": "2026-12-04T16:59:47.595Z",
+    "ExecutionElapsedTime": "PT0.054S",
+    "ExecutionEndDateTime": "2026-12-04T16:59:47.595Z",
+    "Status": "Success",
+    "StatusDetails": "Success",
+    "StandardOutputContent": "ip-10-49-1-54\nFri Dec  4 16:59:47 UTC 2026\nece498-dec4-backup exited\nSat 2026-12-05 07:03:02 UTC          14h -                                      - ece498-backup-stop.timer       ece498-backup-stop.service\n",
+    "StandardOutputUrl": "",
+    "StandardErrorContent": "",
+    "StandardErrorUrl": "",
+    "CloudWatchOutputConfig": {
+        "CloudWatchLogGroupName": "",
+        "CloudWatchOutputEnabled": false
+    }
+}

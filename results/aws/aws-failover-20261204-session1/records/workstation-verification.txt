@@ -1,0 +1,2 @@
+219 frames; {'10.49.1.40': 17, '10.49.1.41': 48, '10.49.1.53': 14, '10.49.1.54': 59} outbound UDP/853; 0 port 53 or TCP/853 packets
+output/aws-failover-20261204-session1/leaf.pem: OK

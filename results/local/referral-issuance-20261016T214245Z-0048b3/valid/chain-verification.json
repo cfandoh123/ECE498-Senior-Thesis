@@ -1,0 +1,19 @@
+{
+  "command": [
+    "openssl",
+    "verify",
+    "-purpose",
+    "sslserver",
+    "-verify_hostname",
+    "valid-20261016t214245z-0048b3.issuance.valid.test",
+    "-CAfile",
+    "/home/ca0977/ece498-acme-lab/auth-dot-fixture/results/referral-issuance-20261016T214245Z-0048b3/valid/issuing-root.pem",
+    "-untrusted",
+    "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/clients/20261016T214245Z-0048b3/valid/config/live/valid-20261016t214245z-0048b3.issuance.valid.test/chain.pem",
+    "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/clients/20261016T214245Z-0048b3/valid/config/live/valid-20261016t214245z-0048b3.issuance.valid.test/cert.pem"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 0.0136,
+  "stdout": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/clients/20261016T214245Z-0048b3/valid/config/live/valid-20261016t214245z-0048b3.issuance.valid.test/cert.pem: OK\n",
+  "stderr": ""
+}

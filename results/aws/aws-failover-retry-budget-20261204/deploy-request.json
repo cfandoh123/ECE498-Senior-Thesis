@@ -1,0 +1,15 @@
+{
+  "DocumentName": "AWS-RunShellScript",
+  "InstanceIds": [
+    "i-0341ebaee4f783a99"
+  ],
+  "Comment": "ECE498 retry budget deploy",
+  "Parameters": {
+    "commands": [
+      "bash -seuo pipefail <<'DEPLOY'\ncd /usr/local/bin\noriginal=5f49b61f4ef314473f918f0e1f6b5a4b1e79f015362e2f44079edc8ca4804d19\npatched=ea2bdb302874cc545152cb15816896f5584384b4cdc2319be5e24aa0278bedf6\nprintf '%s  %s\\n' \"$original\" ece498-hickory-doq \"$patched\" ece498-hickory-doq-retry-066ed699 | sha256sum -c -\nif [ ! -e ece498-hickory-doq-prev-5f49b61f ]; then ln ece498-hickory-doq ece498-hickory-doq-prev-5f49b61f; fi\nprintf '%s  %s\\n' \"$original\" ece498-hickory-doq-prev-5f49b61f | sha256sum -c -\ntmp=$(mktemp -p . .ece498-doq.XXXXXX)\ninstall -m755 ece498-hickory-doq-retry-066ed699 \"$tmp\"\nmv -T \"$tmp\" ece498-hickory-doq\nsha256sum ece498-hickory-doq\nsystemctl show -p ExecStart ece498-hickory\ncat /etc/ece498-failover/hickory.toml\nsha256sum /etc/ece498-failover/{hickory.toml,servers.json,root.hints}\nDEPLOY"
+    ],
+    "executionTimeout": [
+      "1800"
+    ]
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "name": "ece498-performance",
+  "services": {
+    "root": {
+      "image": "sha256:7efd3c635b03efd68c4e8398fc45f0d993d0e9ab016f72c1cefb0fd6d01aa286",
+      "pull_policy": "never",
+      "user": "0:0",
+      "command": [
+        "-conf",
+        "/etc/coredns/Corefile"
+      ],
+      "cpus": 1.0,
+      "mem_limit": "256m",
+      "volumes": [
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/performance/root/Corefile:/etc/coredns/Corefile:ro",
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/performance/zones:/zones:ro",
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/pki/root:/certs:ro"
+      ],
+      "ports": [
+        "127.0.0.1:19980:53/udp",
+        "127.0.0.1:19980:53/tcp"
+      ],
+      "networks": {
+        "lab": {
+          "ipv4_address": "172.31.101.40"
+        }
+      }
+    },
+    "parent": {
+      "image": "sha256:7efd3c635b03efd68c4e8398fc45f0d993d0e9ab016f72c1cefb0fd6d01aa286",
+      "pull_policy": "never",
+      "user": "0:0",
+      "command": [
+        "-conf",
+        "/etc/coredns/Corefile"
+      ],
+      "cpus": 1.0,
+      "mem_limit": "256m",
+      "volumes": [
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/performance/parent/Corefile:/etc/coredns/Corefile:ro",
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/performance/zones:/zones:ro",
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/pki/parent:/certs:ro"
+      ],
+      "ports": [
+        "127.0.0.1:19981:53/udp",
+        "127.0.0.1:19981:53/tcp"
+      ],
+      "networks": {
+        "lab": {
+          "ipv4_address": "172.31.101.41"
+        }
+      }
+    },
+    "leaf": {
+      "image": "sha256:7efd3c635b03efd68c4e8398fc45f0d993d0e9ab016f72c1cefb0fd6d01aa286",
+      "pull_policy": "never",
+      "user": "0:0",
+      "command": [
+        "-conf",
+        "/etc/coredns/Corefile"
+      ],
+      "cpus": 1.0,
+      "mem_limit": "256m",
+      "volumes": [
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/performance/leaf/Corefile:/etc/coredns/Corefile:ro",
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/performance/zones:/zones:ro",
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/performance/leaf-cert:/certs:ro"
+      ],
+      "ports": [
+        "127.0.0.1:19953:53/udp",
+        "127.0.0.1:19953:53/tcp",
+        "127.0.0.1:18953:853/tcp"
+      ],
+      "networks": {
+        "lab": {
+          "ipv4_address": "172.31.101.53"
+        }
+      }
+    },
+    "secondary": {
+      "image": "sha256:7efd3c635b03efd68c4e8398fc45f0d993d0e9ab016f72c1cefb0fd6d01aa286",
+      "pull_policy": "never",
+      "user": "0:0",
+      "command": [
+        "-conf",
+        "/etc/coredns/Corefile"
+      ],
+      "cpus": 1.0,
+      "mem_limit": "256m",
+      "volumes": [
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/performance/secondary/Corefile:/etc/coredns/Corefile:ro",
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/performance/zones:/zones:ro",
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/pki/secondary:/certs:ro"
+      ],
+      "ports": [
+        "127.0.0.1:19957:53/udp",
+        "127.0.0.1:19957:53/tcp",
+        "127.0.0.1:18957:853/tcp"
+      ],
+      "networks": {
+        "lab": {
+          "ipv4_address": "172.31.101.57"
+        }
+      }
+    },
+    "plaintext": {
+      "image": "sha256:072dfdcb37b715af4283828034c393a52b0d566894ca8803f8cc29710b3630a7",
+      "pull_policy": "never",
+      "cpus": 2.0,
+      "mem_limit": "512m",
+      "command": [
+        "--config",
+        "/etc/hickory/hickory.toml",
+        "--workers",
+        "2"
+      ],
+      "environment": {
+        "RUST_LOG": "error"
+      },
+      "volumes": [
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/performance/plaintext:/etc/hickory:ro"
+      ],
+      "ports": [
+        "127.0.0.1:19940:5300/udp",
+        "127.0.0.1:19940:5300/tcp"
+      ],
+      "networks": {
+        "lab": {
+          "ipv4_address": "172.31.101.30"
+        }
+      }
+    },
+    "opportunistic": {
+      "image": "sha256:072dfdcb37b715af4283828034c393a52b0d566894ca8803f8cc29710b3630a7",
+      "pull_policy": "never",
+      "cpus": 2.0,
+      "mem_limit": "512m",
+      "command": [
+        "--config",
+        "/etc/hickory/hickory.toml",
+        "--workers",
+        "2"
+      ],
+      "environment": {
+        "RUST_LOG": "error"
+      },
+      "volumes": [
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/performance/opportunistic:/etc/hickory:ro"
+      ],
+      "ports": [
+        "127.0.0.1:19941:5300/udp",
+        "127.0.0.1:19941:5300/tcp"
+      ],
+      "networks": {
+        "lab": {
+          "ipv4_address": "172.31.101.31"
+        }
+      }
+    },
+    "authenticated": {
+      "image": "sha256:072dfdcb37b715af4283828034c393a52b0d566894ca8803f8cc29710b3630a7",
+      "pull_policy": "never",
+      "cpus": 2.0,
+      "mem_limit": "512m",
+      "command": [
+        "--config",
+        "/etc/hickory/hickory.toml",
+        "--workers",
+        "2"
+      ],
+      "environment": {
+        "RUST_LOG": "error"
+      },
+      "volumes": [
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/performance/authenticated:/etc/hickory:ro"
+      ],
+      "ports": [
+        "127.0.0.1:19942:5300/udp",
+        "127.0.0.1:19942:5300/tcp"
+      ],
+      "networks": {
+        "lab": {
+          "ipv4_address": "172.31.101.32"
+        }
+      }
+    }
+  },
+  "networks": {
+    "lab": {
+      "ipam": {
+        "config": [
+          {
+            "subnet": "172.31.101.0/24"
+          }
+        ]
+      }
+    }
+  }
+}

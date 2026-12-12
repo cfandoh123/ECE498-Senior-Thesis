@@ -1,0 +1,168 @@
+{
+  "build": {
+    "image_id": "sha256:592ff5c8b4300c18bfd8dabff1d7330801e5ac7f5445212aede8a5db9d21417d",
+    "binary_sha256": "9003cb9d052c4bb81bc026a7bb2dfa8ec2e1593f35fa0bfd1cb88c8ee1fddaf4",
+    "source_commit": "c8dcdf866aa76dc21adeadb56f9428e366bf09bb",
+    "source_patch_sha256": "0aa0eed71e0a57e8b135ce8b98b4f01bdc859ff139b15ed170121ef437c80416",
+    "source_extra_sha256": {
+      "crates/resolver/src/recursor/security_tests.rs": "55efa5e8695152fadbaad4e87c1123afb6edd55f0fab0f4a76b6a690a4b07f2e",
+      "crates/resolver/src/recursor/tests/authenticated_dot.rs": "f4d10e99d2ebd09388f145835eda9f5f3871b25ea05ffcd33c9c47dbdb762b0c",
+      "tests/test-data/authenticated-dot/README.md": "68654e146f4793e3c48d3b3744bc438c29cc876e32877a55e00eaa5f718dc58c",
+      "tests/test-data/authenticated-dot/ca.pem": "d0555efcd47215ece995eca5fab9a5d07c864b56a177b8b92ebc4eb98ce1f0bb",
+      "tests/test-data/authenticated-dot/expired.pem": "84cbea2d9b595c7635e4c3844ce033b180c866eb5e98a9aef9368553fa787298",
+      "tests/test-data/authenticated-dot/generate.py": "5f73c801a3f28614974f3132d04190417197dde351491915258209e2e6243e5c",
+      "tests/test-data/authenticated-dot/rogue-ca.pem": "bd048c826f2394082c4c811382fc7328be3687b4ec6a80dc8dd7efb790dc86ce",
+      "tests/test-data/authenticated-dot/server.key": "55754eb6065c06aa0e926a6227618c6ed4b7d339b58051892758ff4367be5a1f",
+      "tests/test-data/authenticated-dot/untrusted.pem": "615245672661a761e8d7804a12db595358fe095b1ea57fb6b1bacfa74692a2e3",
+      "tests/test-data/authenticated-dot/valid.pem": "48c625c7911079746e8206debe1ac8e96a6b6a70cffffac109807ea80528eef4",
+      "tests/test-data/authenticated-dot/wrong-name.pem": "0d9e55f853e6b90b99c05df68797b5bf47d43d6e20c5416f384862f5fb8ca68e"
+    }
+  },
+  "checks": [
+    {
+      "case": "valid",
+      "domain": "valid-20261016t214245z-0048b3.issuance.valid.test",
+      "expected": "issue",
+      "passed": true,
+      "checks": {
+        "fresh_account": true,
+        "ca_used_hickory": true,
+        "authenticated_chain": true,
+        "no_plaintext": true,
+        "certificate_outcome": true,
+        "http_proof": true
+      },
+      "certificate_saved": true,
+      "chain_verified": true,
+      "plaintext_packets": 0,
+      "tls_packets": {
+        "40": 8,
+        "41": 24,
+        "53": 28
+      }
+    },
+    {
+      "case": "glueless",
+      "domain": "glueless-20261016t214245z-0048b3.issuance.glueless.test",
+      "expected": "issue",
+      "passed": true,
+      "checks": {
+        "fresh_account": true,
+        "ca_used_hickory": true,
+        "authenticated_chain": true,
+        "no_plaintext": true,
+        "certificate_outcome": true,
+        "http_proof": true
+      },
+      "certificate_saved": true,
+      "chain_verified": true,
+      "plaintext_packets": 0,
+      "tls_packets": {
+        "40": 8,
+        "41": 29,
+        "57": 21,
+        "60": 29
+      }
+    },
+    {
+      "case": "wrong-parent",
+      "domain": "wrong-parent-20261016t214245z-0048b3.issuance.valid.test",
+      "expected": "reject",
+      "passed": true,
+      "checks": {
+        "fresh_account": true,
+        "ca_used_hickory": true,
+        "authenticated_chain": true,
+        "no_plaintext": true,
+        "certificate_outcome": true,
+        "http_proof": true,
+        "dns_servfail": true,
+        "specific_tls_error": true,
+        "child_not_contacted": true
+      },
+      "certificate_saved": false,
+      "chain_verified": false,
+      "plaintext_packets": 0,
+      "tls_packets": {
+        "40": 8,
+        "41": 28
+      }
+    },
+    {
+      "case": "wrong-leaf",
+      "domain": "wrong-leaf-20261016t214245z-0048b3.issuance.badname.test",
+      "expected": "reject",
+      "passed": true,
+      "checks": {
+        "fresh_account": true,
+        "ca_used_hickory": true,
+        "authenticated_chain": true,
+        "no_plaintext": true,
+        "certificate_outcome": true,
+        "http_proof": true,
+        "dns_servfail": true,
+        "specific_tls_error": true
+      },
+      "certificate_saved": false,
+      "chain_verified": false,
+      "plaintext_packets": 0,
+      "tls_packets": {
+        "40": 8,
+        "41": 28,
+        "54": 28
+      }
+    },
+    {
+      "case": "plaintext",
+      "domain": "plaintext-20261016t214245z-0048b3.issuance.plain.test",
+      "expected": "reject",
+      "passed": true,
+      "checks": {
+        "fresh_account": true,
+        "ca_used_hickory": true,
+        "authenticated_chain": true,
+        "no_plaintext": true,
+        "certificate_outcome": true,
+        "http_proof": true,
+        "dns_servfail": true,
+        "specific_tls_error": true
+      },
+      "certificate_saved": false,
+      "chain_verified": false,
+      "plaintext_packets": 0,
+      "tls_packets": {
+        "40": 8,
+        "41": 28,
+        "58": 4
+      }
+    },
+    {
+      "case": "bad-dependency",
+      "domain": "bad-dependency-20261016t214245z-0048b3.issuance.badglue.test",
+      "expected": "reject",
+      "passed": true,
+      "checks": {
+        "fresh_account": true,
+        "ca_used_hickory": true,
+        "authenticated_chain": true,
+        "no_plaintext": true,
+        "certificate_outcome": true,
+        "http_proof": true,
+        "dns_servfail": true,
+        "specific_tls_error": true,
+        "child_not_contacted": true
+      },
+      "certificate_saved": false,
+      "chain_verified": false,
+      "plaintext_packets": 0,
+      "tls_packets": {
+        "40": 8,
+        "41": 29,
+        "61": 28
+      }
+    }
+  ],
+  "passed": 6,
+  "total": 6,
+  "requested_total": 6
+}

@@ -1,0 +1,22 @@
+{
+    "CommandId": "60f22586-d87f-4b82-a9a5-aa1704bd93df",
+    "InstanceId": "i-0341ebaee4f783a99",
+    "Comment": "ECE498 retry budget verify",
+    "DocumentName": "AWS-RunShellScript",
+    "DocumentVersion": "$DEFAULT",
+    "PluginName": "aws:runShellScript",
+    "ResponseCode": 0,
+    "ExecutionStartDateTime": "2026-12-04T17:01:16.739Z",
+    "ExecutionElapsedTime": "PT45.302S",
+    "ExecutionEndDateTime": "2026-12-04T17:02:01.739Z",
+    "Status": "Success",
+    "StatusDetails": "Success",
+    "StandardOutputContent": "ip-10-49-1-10 2026-12-04T17:02:02Z\n2026-12-04T17:01:37.017833Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=13µs ip=10.49.1.40\n2026-12-04T17:01:37.021679Z DEBUG hickory_resolver::connection_provider: authenticated authoritative DoQ connected ip=10.49.1.40 expected_name=a.root\n2026-12-04T17:01:37.023406Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=4µs ip=10.49.1.41\n2026-12-04T17:01:37.027259Z DEBUG hickory_resolver::connection_provider: authenticated authoritative DoQ connected ip=10.49.1.41 expected_name=ns.test\n2026-12-04T17:01:37.028565Z DEBUG hickory_resolver::name_server_pool: querying: before.lab.test. NS\n2026-12-04T17:01:37.028632Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=6µs ip=10.49.1.53\n2026-12-04T17:01:37.031707Z DEBUG hickory_resolver::connection_provider: authenticated authoritative DoQ connected ip=10.49.1.53 expected_name=ns.lab.test\n2026-12-04T17:01:37.032996Z  WARN hickory_resolver::recursor::handle: lookup error query=Query { name: Name(\"before.lab.test.\"), query_type: NS, query_class: IN } error=DNS error: no records found for Query { name: Name(\"before.lab.test.\"), query_type: NS, query_class: IN }\n2026-12-04T17:01:37.033146Z DEBUG hickory_resolver::name_server_pool: querying: before.lab.test. A\n2026-12-04T17:01:37.033244Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=21µs ip=10.49.1.54\n2026-12-04T17:01:37.334507Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=179.002ms ip=10.49.1.53\n2026-12-04T17:01:37.336063Z  INFO hickory_server::server: request:55795 src:udp://127.0.0.1#48855 QUERY qflags:RD,AD response:NoError rr:1/0/1 rflags:RD,RA\n2026-12-04T17:01:44.017967Z DEBUG hickory_resolver::name_server_pool: querying: after.lab.test. NS\n2026-12-04T17:01:44.018126Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=21µs ip=10.49.1.54\n2026-12-04T17:01:44.021916Z DEBUG hickory_resolver::connection_provider: authenticated authoritative DoQ connected ip=10.49.1.54 expected_name=ns2.lab.test\n2026-12-04T17:01:44.023082Z  WARN hickory_resolver::recursor::handle: lookup error query=Query { name: Name(\"after.lab.test.\"), query_type: NS, query_class: IN } error=DNS error: no records found for Query { name: Name(\"after.lab.test.\"), query_type: NS, query_class: IN }\n2026-12-04T17:01:44.023250Z DEBUG hickory_resolver::name_server_pool: querying: after.lab.test. A\n2026-12-04T17:01:44.023368Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=124.647ms ip=10.49.1.53\n2026-12-04T17:01:46.524389Z DEBUG hickory_resolver::name_server_pool: setting retry_interval retry_interval=177.515ms ip=10.49.1.54\n2026-12-04T17:01:46.527470Z  INFO hickory_server::server: request:33844 src:udp://127.0.0.1#53504 QUERY qflags:RD,AD response:NoError rr:1/0/1 rflags:RD,RA\nb38a9b569f6c635304f5cb55a053d20b40b069fc74b6016398b50067535dc35d  /opt/ece498-issuance/retry-run-1796403697/before.txt\n0fa75ce8d4176ba4b1c64f6250a2b515b55102c379df84c79443c10a713be7f7  /opt/ece498-issuance/retry-run-1796403697/after.txt\n45e48a580615f423865a40e4b6d4df45e128e7aa42052a2da7fb0e93b9cb2c8b  /opt/ece498-issuance/retry-run-1796403697/resolver.log\nea2bdb302874cc545152cb15816896f5584384b4cdc2319be5e24aa0278bedf6  /usr/local/bin/ece498-hickory-doq\nactive\nactive\n",
+    "StandardOutputUrl": "",
+    "StandardErrorContent": "",
+    "StandardErrorUrl": "",
+    "CloudWatchOutputConfig": {
+        "CloudWatchLogGroupName": "",
+        "CloudWatchOutputEnabled": false
+    }
+}

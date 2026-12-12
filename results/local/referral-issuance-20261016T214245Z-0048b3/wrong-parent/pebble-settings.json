@@ -1,0 +1,14 @@
+{
+  "command": [
+    "-config",
+    "/lab/pebble.json",
+    "-strict=false",
+    "-dnsserver",
+    "172.31.100.33:5300"
+  ],
+  "environment": {
+    "PEBBLE_WFE_NONCEREJECT": "0",
+    "PEBBLE_VA_NOSLEEP": "1",
+    "PEBBLE_AUTHZREUSE": "0"
+  }
+}

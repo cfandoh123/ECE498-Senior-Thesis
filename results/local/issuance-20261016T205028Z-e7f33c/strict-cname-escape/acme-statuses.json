@@ -1,0 +1,142 @@
+[
+  {
+    "status": "valid",
+    "orders": "https://localhost:19600/list-orderz/64afc76ce4a69a44",
+    "key": {
+      "kty": "RSA",
+      "n": "tbrJOGnNYG1jhi6-UQauOWu-yJR5qqhF2HOUQMZ8TY_U1Ndpew5NJb3pd8EUJXoA1eLf73k_L0boFpLZSJza2Mk_2Y0UOO7iXCRYmfpUEmWxwhwjlTSvi141JUlrPbwLY0j-zkd2Vojt4ueLbicqAAF0EMYn28o5UkekKLKx_O3RE97tcL_4c24G-Gw5GWFm3HFFmL42oZLB8MuqMKSZ5YiOgz3hdGcuLz9rID-lnI2SuFkoEwkhCfplLYpf7mYyb99s5j8UWFbKEAfhrP5aMf37MSJKtRS29_WpSRo_9CwRc-emoSysYD0z9PhKCE10KjAIVQgDz30oKqsoMuLrOw",
+      "e": "AQAB"
+    }
+  },
+  {
+    "status": "pending",
+    "expires": "2026-10-17T20:59:28Z",
+    "identifiers": [
+      {
+        "type": "dns",
+        "value": "c-20261016t205028z-e7f33c.escape.valid.test"
+      }
+    ],
+    "profile": "shortlived",
+    "finalize": "https://localhost:19600/finalize-order/cjslGKOo3SUEP5V3_gw0xOQ7EZc63L0tLs3ZT6dNpnU",
+    "authorizations": [
+      "https://localhost:19600/authZ/02qXpQE4CBh3f9Hh9Wz8A8RgRPtzqVzapsHLfQCDXSU"
+    ]
+  },
+  {
+    "status": "pending",
+    "identifier": {
+      "type": "dns",
+      "value": "c-20261016t205028z-e7f33c.escape.valid.test"
+    },
+    "challenges": [
+      {
+        "type": "http-01",
+        "url": "https://localhost:19600/chalZ/Krw9Mhef7f7OuMDSLShxLNerVHf0I0KdE-bT7rFb5oo",
+        "token": "tiEphymJYS5TOJ9ceU_c3zU41nzYbtcEN3Mxl1uI8pg",
+        "status": "pending"
+      },
+      {
+        "type": "dns-account-01",
+        "url": "https://localhost:19600/chalZ/BtgM4PNmtIiazIdyKWIGxveT9lzx4P8IURz0i-ADT3I",
+        "token": "PHXqefUNsVEtVnTqRdKNPisp_ynGzPjHvuVPAu4GHUo",
+        "status": "pending"
+      },
+      {
+        "type": "dns-persist-01",
+        "url": "https://localhost:19600/chalZ/ckjJSwYmt9wXH9ha0pU7lN0hArd95ZN6lh9qOEc8jDU",
+        "status": "pending",
+        "accounturi": "https://localhost:19600/my-account/64afc76ce4a69a44",
+        "issuer-domain-names": [
+          "pebble.letsencrypt.org"
+        ]
+      },
+      {
+        "type": "dns-01",
+        "url": "https://localhost:19600/chalZ/sfBUGWwJ57S0b4EhKFxGEnuwKSzx_lDHK8zlFKctoME",
+        "token": "RvxsaR5qU5mcl3wGAxqlPwJPEKFfhWjnjOyakmAgCes",
+        "status": "pending"
+      },
+      {
+        "type": "tls-alpn-01",
+        "url": "https://localhost:19600/chalZ/t8-Z7Tysps2YpcM5W9MxmG219CDb8c-5KqkoS35m7yA",
+        "token": "-SoN9E9xzvQ4oQorf7dJcCEbSUo3rhRWU0JrfSWcCCY",
+        "status": "pending"
+      }
+    ],
+    "expires": "2026-10-16T21:59:28Z"
+  },
+  {
+    "type": "http-01",
+    "url": "https://localhost:19600/chalZ/Krw9Mhef7f7OuMDSLShxLNerVHf0I0KdE-bT7rFb5oo",
+    "token": "tiEphymJYS5TOJ9ceU_c3zU41nzYbtcEN3Mxl1uI8pg",
+    "status": "pending"
+  },
+  {
+    "type": "dns-account-01",
+    "url": "https://localhost:19600/chalZ/BtgM4PNmtIiazIdyKWIGxveT9lzx4P8IURz0i-ADT3I",
+    "token": "PHXqefUNsVEtVnTqRdKNPisp_ynGzPjHvuVPAu4GHUo",
+    "status": "pending"
+  },
+  {
+    "type": "dns-persist-01",
+    "url": "https://localhost:19600/chalZ/ckjJSwYmt9wXH9ha0pU7lN0hArd95ZN6lh9qOEc8jDU",
+    "status": "pending",
+    "accounturi": "https://localhost:19600/my-account/64afc76ce4a69a44",
+    "issuer-domain-names": [
+      "pebble.letsencrypt.org"
+    ]
+  },
+  {
+    "type": "dns-01",
+    "url": "https://localhost:19600/chalZ/sfBUGWwJ57S0b4EhKFxGEnuwKSzx_lDHK8zlFKctoME",
+    "token": "RvxsaR5qU5mcl3wGAxqlPwJPEKFfhWjnjOyakmAgCes",
+    "status": "pending"
+  },
+  {
+    "type": "tls-alpn-01",
+    "url": "https://localhost:19600/chalZ/t8-Z7Tysps2YpcM5W9MxmG219CDb8c-5KqkoS35m7yA",
+    "token": "-SoN9E9xzvQ4oQorf7dJcCEbSUo3rhRWU0JrfSWcCCY",
+    "status": "pending"
+  },
+  {
+    "type": "http-01",
+    "url": "https://localhost:19600/chalZ/Krw9Mhef7f7OuMDSLShxLNerVHf0I0KdE-bT7rFb5oo",
+    "token": "tiEphymJYS5TOJ9ceU_c3zU41nzYbtcEN3Mxl1uI8pg",
+    "status": "processing"
+  },
+  {
+    "status": "invalid",
+    "identifier": {
+      "type": "dns",
+      "value": "c-20261016t205028z-e7f33c.escape.valid.test"
+    },
+    "challenges": [
+      {
+        "type": "http-01",
+        "url": "https://localhost:19600/chalZ/Krw9Mhef7f7OuMDSLShxLNerVHf0I0KdE-bT7rFb5oo",
+        "token": "tiEphymJYS5TOJ9ceU_c3zU41nzYbtcEN3Mxl1uI8pg",
+        "status": "invalid",
+        "validated": "2026-10-16T20:59:28Z",
+        "error": {
+          "type": "urn:ietf:params:acme:error:connection",
+          "detail": "Get \"http://c-20261016t205028z-e7f33c.escape.valid.test:80/.well-known/acme-challenge/tiEphymJYS5TOJ9ceU_c3zU41nzYbtcEN3Mxl1uI8pg\": could not resolve URL \"http://c-20261016t205028z-e7f33c.escape.valid.test:80/.well-known/acme-challenge/tiEphymJYS5TOJ9ceU_c3zU41nzYbtcEN3Mxl1uI8pg\"",
+          "status": 400
+        }
+      }
+    ],
+    "expires": "2026-10-16T21:59:28Z"
+  },
+  {
+    "type": "http-01",
+    "url": "https://localhost:19600/chalZ/Krw9Mhef7f7OuMDSLShxLNerVHf0I0KdE-bT7rFb5oo",
+    "token": "tiEphymJYS5TOJ9ceU_c3zU41nzYbtcEN3Mxl1uI8pg",
+    "status": "invalid",
+    "validated": "2026-10-16T20:59:28Z",
+    "error": {
+      "type": "urn:ietf:params:acme:error:connection",
+      "detail": "Get \"http://c-20261016t205028z-e7f33c.escape.valid.test:80/.well-known/acme-challenge/tiEphymJYS5TOJ9ceU_c3zU41nzYbtcEN3Mxl1uI8pg\": could not resolve URL \"http://c-20261016t205028z-e7f33c.escape.valid.test:80/.well-known/acme-challenge/tiEphymJYS5TOJ9ceU_c3zU41nzYbtcEN3Mxl1uI8pg\"",
+      "status": 400
+    }
+  }
+]

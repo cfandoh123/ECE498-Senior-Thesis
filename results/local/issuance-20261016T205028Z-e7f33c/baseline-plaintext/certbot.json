@@ -1,0 +1,33 @@
+{
+  "command": [
+    "env",
+    "TZ=UTC",
+    "REQUESTS_CA_BUNDLE=/home/ca0977/ece498-acme-lab/pebble/test/certs/pebble.minica.pem",
+    "certbot",
+    "certonly",
+    "--non-interactive",
+    "--agree-tos",
+    "--register-unsafely-without-email",
+    "--server",
+    "https://localhost:19600/dir",
+    "--preferred-challenges",
+    "http",
+    "--webroot",
+    "-w",
+    "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/webroot",
+    "--config-dir",
+    "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/baseline-plaintext/config",
+    "--work-dir",
+    "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/baseline-plaintext/work",
+    "--logs-dir",
+    "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/baseline-plaintext/logs",
+    "--cert-name",
+    "baseline-plaintext-20261016t205028z-e7f33c.probes.plaintext.test",
+    "-d",
+    "baseline-plaintext-20261016t205028z-e7f33c.probes.plaintext.test"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 2.2691,
+  "stdout": "Account registered.\nRequesting a certificate for baseline-plaintext-20261016t205028z-e7f33c.probes.plaintext.test\n\nSuccessfully received certificate.\nCertificate is saved at: /home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/baseline-plaintext/config/live/baseline-plaintext-20261016t205028z-e7f33c.probes.plaintext.test/fullchain.pem\nKey is saved at:         /home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/baseline-plaintext/config/live/baseline-plaintext-20261016t205028z-e7f33c.probes.plaintext.test/privkey.pem\nThis certificate expires on 2026-10-22.\nThese files will be updated when the certificate renews.\nCertbot has set up a scheduled task to automatically renew this certificate in the background.\n\n- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\nIf you like Certbot, please consider supporting our work by:\n * Donating to ISRG / Let's Encrypt:   https://letsencrypt.org/donate\n * Donating to EFF:                    https://eff.org/donate-le\n- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n",
+  "stderr": "Saving debug log to /home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/baseline-plaintext/logs/letsencrypt.log\n"
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "instance": "i-0e71afe66b16976c6",
+    "status": "Success",
+    "command": "36ab375b-ba4a-4fbc-9230-a0edb611b215",
+    "output": "ece498-failover-dns\nece498-doq-auth\nUNCONN 0      0           10.49.1.53:853       0.0.0.0:*          \nLISTEN 0      4096      10.49.1.53:853        0.0.0.0:*          \nactive\n",
+    "start": "2026-12-04T15:52:42.958000+00:00",
+    "end": "2026-12-04T15:52:44.217000+00:00"
+  },
+  {
+    "instance": "i-01852aef7c5448f52",
+    "status": "Success",
+    "command": "36ab375b-ba4a-4fbc-9230-a0edb611b215",
+    "output": "ece498-failover-dns\nece498-doq-auth\nUNCONN 0      0           10.49.1.41:853       0.0.0.0:*          \nLISTEN 0      4096      10.49.1.41:853        0.0.0.0:*          \nactive\n",
+    "start": "2026-12-04T15:52:42.961000+00:00",
+    "end": "2026-12-04T15:52:44.231000+00:00"
+  }
+]

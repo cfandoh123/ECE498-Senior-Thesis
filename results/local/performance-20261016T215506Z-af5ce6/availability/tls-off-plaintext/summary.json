@@ -1,0 +1,25 @@
+{
+  "scenario": "tls-off",
+  "mode": "plaintext",
+  "expected_success": true,
+  "passed": true,
+  "queries": {
+    "attempted": 6,
+    "successful": 6,
+    "success_rate": 1.0,
+    "servfail": 0,
+    "timeouts": 0,
+    "malformed_or_io_errors": 0,
+    "elapsed_seconds": 0.25672042299993336,
+    "achieved_success_qps": 23.371728395763657,
+    "success_p50_ms": 4.532052000286058,
+    "success_p95_ms": 7.968680001795292,
+    "success_p99_ms": 8.61801439896226,
+    "all_outcomes_p50_ms": 4.532052000286058,
+    "scheduled_p95_ms": 8.871804999216693,
+    "send_lag_p95_ms": 1.4165804932417814,
+    "generator_cpu_seconds": 0.178283,
+    "generator_peak_rss_kib": 35652
+  },
+  "finding": null
+}

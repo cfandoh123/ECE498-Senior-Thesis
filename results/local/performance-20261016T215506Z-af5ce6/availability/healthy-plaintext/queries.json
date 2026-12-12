@@ -1,0 +1,99 @@
+{
+  "settings": {
+    "port": 19940,
+    "count": 6,
+    "rate": 20.0,
+    "concurrency": 32,
+    "timeout": 12.0,
+    "prefix": "availability-healthy",
+    "zone": "valid.test",
+    "unique": true,
+    "output": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/results/performance-20261016T215506Z-af5ce6/availability/healthy-plaintext/queries.json"
+  },
+  "summary": {
+    "attempted": 6,
+    "successful": 6,
+    "success_rate": 1.0,
+    "servfail": 0,
+    "timeouts": 0,
+    "malformed_or_io_errors": 0,
+    "elapsed_seconds": 0.25578872198821045,
+    "achieved_success_qps": 23.456859056813872,
+    "success_p50_ms": 4.558886001177598,
+    "success_p95_ms": 9.696306246041786,
+    "success_p99_ms": 10.78882844740292,
+    "all_outcomes_p50_ms": 4.558886001177598,
+    "scheduled_p95_ms": 10.515933987335302,
+    "send_lag_p95_ms": 1.4546647398674395,
+    "generator_cpu_seconds": 0.15489599999999998,
+    "generator_peak_rss_kib": 35272
+  },
+  "samples": [
+    {
+      "index": 0,
+      "name": "availability-healthy-0.probes.valid.test",
+      "rcode": 0,
+      "success": true,
+      "service_ms": 11.061958997743204,
+      "scheduled_ms": 11.726724987966008,
+      "send_lag_ms": 0.6647659902228042,
+      "error": null,
+      "offset_seconds": 0.0006647659902228042
+    },
+    {
+      "index": 1,
+      "name": "availability-healthy-1.probes.valid.test",
+      "rcode": 0,
+      "success": true,
+      "service_ms": 5.599347990937531,
+      "scheduled_ms": 6.883560985443182,
+      "send_lag_ms": 1.2842129945056513,
+      "error": null,
+      "offset_seconds": 0.051284212997416034
+    },
+    {
+      "index": 2,
+      "name": "availability-healthy-2.probes.valid.test",
+      "rcode": 0,
+      "success": true,
+      "service_ms": 4.565563998767175,
+      "scheduled_ms": 5.950264981947839,
+      "send_lag_ms": 1.3847009831806645,
+      "error": null,
+      "offset_seconds": 0.10138470098900143
+    },
+    {
+      "index": 3,
+      "name": "availability-healthy-3.probes.valid.test",
+      "rcode": 0,
+      "success": true,
+      "service_ms": 4.230442995321937,
+      "scheduled_ms": 5.626975995255634,
+      "send_lag_ms": 1.3965329999336973,
+      "error": null,
+      "offset_seconds": 0.15139653299411293
+    },
+    {
+      "index": 4,
+      "name": "availability-healthy-4.probes.valid.test",
+      "rcode": 0,
+      "success": true,
+      "service_ms": 4.552208003588021,
+      "scheduled_ms": 5.797698002425022,
+      "send_lag_ms": 1.2454899988370016,
+      "error": null,
+      "offset_seconds": 0.20124548999592662
+    },
+    {
+      "index": 5,
+      "name": "availability-healthy-5.probes.valid.test",
+      "rcode": 0,
+      "success": true,
+      "service_ms": 4.235761007294059,
+      "scheduled_ms": 5.709802993806079,
+      "send_lag_ms": 1.4740419865120202,
+      "error": null,
+      "offset_seconds": 0.251474041986512
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "case": "glueless",
+  "domain": "glueless-20261016t214245z-0048b3.issuance.glueless.test",
+  "expected": "issue",
+  "passed": true,
+  "checks": {
+    "fresh_account": true,
+    "ca_used_hickory": true,
+    "authenticated_chain": true,
+    "no_plaintext": true,
+    "certificate_outcome": true,
+    "http_proof": true
+  },
+  "certificate_saved": true,
+  "chain_verified": true,
+  "plaintext_packets": 0,
+  "tls_packets": {
+    "40": 8,
+    "41": 29,
+    "57": 21,
+    "60": 29
+  }
+}

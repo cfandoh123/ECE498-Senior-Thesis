@@ -1,0 +1,13 @@
+{
+  "command": [
+    "git",
+    "-C",
+    "/home/ca0977/ece498-acme-lab/hickory-dns",
+    "status",
+    "--short"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 0.00419,
+  "stdout": " M crates/net/src/tls.rs\n M crates/resolver/src/connection_provider.rs\n M crates/resolver/src/name_server_pool.rs\n M crates/resolver/src/recursor/handle.rs\n M crates/resolver/src/recursor/mod.rs\n M crates/resolver/src/recursor/tests.rs\n M crates/resolver/src/resolver.rs\n?? crates/resolver/src/recursor/tests/\n?? tests/test-data/authenticated-dot/\n",
+  "stderr": ""
+}

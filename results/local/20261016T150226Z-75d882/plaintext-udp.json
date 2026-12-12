@@ -1,0 +1,26 @@
+{
+  "case": "plaintext-udp",
+  "passed": true,
+  "expected": "plaintext authoritative answer available",
+  "query": {
+    "command": [
+      "dig",
+      "-r",
+      "@127.0.0.1",
+      "-p",
+      "19536",
+      "probe.plaintext.test",
+      "A",
+      "+norecurse",
+      "+time=2",
+      "+tries=1",
+      "+noall",
+      "+answer",
+      "+comments"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.01041,
+    "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 60000\n;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: 9940cb1eac3ca8cf (echoed)\n;; ANSWER SECTION:\nprobe.plaintext.test.\t30\tIN\tA\t192.0.2.20\n\n",
+    "stderr": ""
+  }
+}

@@ -1,0 +1,182 @@
+diff --git a/crates/resolver/src/name_server_pool.rs b/crates/resolver/src/name_server_pool.rs
+index 148d8e80e..066ed699b 100644
+--- a/crates/resolver/src/name_server_pool.rs
++++ b/crates/resolver/src/name_server_pool.rs
+@@ -322,18 +322,17 @@ impl<P: ConnectionProvider> PoolState<P> {
+         let mut busy = SmallVec::<[Arc<NameServer<P>>; 2]>::new();
+         let mut err = NetError::NoConnections;
+         let mut policy = ConnectionPolicy::default();
++        let concurrency = self.cx.options.num_concurrent_reqs.max(1);
+ 
+-        loop {
++        'attempts: loop {
+             // Check the deadline before starting a new round of server attempts.
+             if Instant::now() >= deadline {
+-                return Err(NetError::Timeout);
++                break;
+             }
+ 
+             // construct the parallel requests, 2 is the default
+             let mut par_servers = SmallVec::<[_; 2]>::new();
+-            while !servers.is_empty()
+-                && par_servers.len() < Ord::max(self.cx.options.num_concurrent_reqs, 1)
+-            {
++            while !servers.is_empty() && par_servers.len() < concurrency {
+                 if let Some(server) = servers.pop_front() {
+                     if policy.allows_server(&server) {
+                         par_servers.push(server);
+@@ -346,7 +345,7 @@ impl<P: ConnectionProvider> PoolState<P> {
+                     // Cap the backoff sleep so we don't sleep past the deadline.
+                     let remaining = deadline.saturating_duration_since(Instant::now());
+                     if remaining.is_zero() {
+-                        return Err(NetError::Timeout);
++                        break;
+                     }
+                     <<P as ConnectionProvider>::RuntimeProvider as RuntimeProvider>::Timer::delay_for(
+                         backoff.min(remaining),
+@@ -363,6 +362,13 @@ impl<P: ConnectionProvider> PoolState<P> {
+             let in_flight = par_servers.iter().cloned().collect::<SmallVec<[_; 2]>>();
+ 
+             let batch_start = Instant::now();
++            // A reused connection can stall after the connect timeout has ceased to apply.
++            // Share the remaining lookup time among batches, including time spent awaiting replies.
++            let queued = servers.iter().filter(|ns| policy.allows_server(ns)).count();
++            let batches = 1 + queued.div_ceil(concurrency);
++            let remaining = deadline.saturating_duration_since(batch_start);
++            let batch_deadline =
++                batch_start + remaining / u32::try_from(batches).unwrap_or(u32::MAX);
+             let mut requests = par_servers
+                 .into_iter()
+                 .map(|server| {
+@@ -384,7 +390,7 @@ impl<P: ConnectionProvider> PoolState<P> {
+             let mut completed = SmallVec::<[IpAddr; 2]>::new();
+ 
+             while !requests.is_empty() {
+-                let remaining = deadline.saturating_duration_since(Instant::now());
++                let remaining = batch_deadline.saturating_duration_since(Instant::now());
+                 let next = futures_util::future::select(
+                     Box::pin(requests.next()),
+                     Box::pin(<<P as ConnectionProvider>::RuntimeProvider as RuntimeProvider>::Timer::delay_for(remaining)),
+@@ -393,11 +399,11 @@ impl<P: ConnectionProvider> PoolState<P> {
+                     futures_util::future::Either::Left((Some(result), _)) => result,
+                     futures_util::future::Either::Left((None, _)) => break,
+                     futures_util::future::Either::Right(_) => {
+-                        return Err(if err.is_security_failure() {
+-                            err
+-                        } else {
+-                            NetError::Timeout
+-                        });
++                        if batches == 1 {
++                            break 'attempts;
++                        }
++                        err = most_specific(err, NetError::Timeout);
++                        break;
+                     }
+                 };
+                 completed.push(server.ip());
+@@ -454,6 +460,12 @@ impl<P: ConnectionProvider> PoolState<P> {
+                 err = most_specific(err, e);
+             }
+         }
++
++        Err(if err.is_security_failure() {
++            err
++        } else {
++            NetError::Timeout
++        })
+     }
+ }
+ 
+@@ -1386,6 +1398,92 @@ mod tests {
+         }
+     }
+ 
++    #[tokio::test]
++    async fn stalled_reused_connection_leaves_budget_for_backup() {
++        let primary = IpAddr::from([10, 0, 0, 1]);
++        let backup = IpAddr::from([10, 0, 0, 2]);
++        let warmup = Name::from_str("warmup.example.").unwrap();
++        let name = Name::from_str("handoff.example.").unwrap();
++        let stalled_name = name.clone();
++        let handler = MockNetworkHandler::new(vec![
++            MockRecord::a(primary, &warmup, primary),
++            MockRecord::a(primary, &name, primary),
++            MockRecord::a(backup, &name, backup),
++        ])
++        .with_mutation(Box::new(move |ip, _, response| {
++            // Leave the second request pending on the established stream.
++            if ip == primary && response.queries[0].name == stalled_name {
++                response.metadata.id = response.id.wrapping_add(1);
++            }
++        }));
++        let provider = MockProvider::new(handler);
++        let opts = ResolverOpts {
++            timeout: Duration::from_secs(1),
++            num_concurrent_reqs: 1,
++            server_ordering_strategy: ServerOrderingStrategy::UserProvidedOrder,
++            ..ResolverOpts::default()
++        };
++        let servers = [primary, backup].map(|ip| {
++            Arc::new(NameServer::new(
++                [], NameServerConfig::tcp(ip), &opts, provider.clone(),
++            ))
++        });
++        let pool = NameServerPool::from_nameservers(
++            servers.into(),
++            Arc::new(PoolContext::new(opts, TlsConfig::new().unwrap())),
++        );
++        let lookup = |name| {
++            pool.lookup(Query::new(name, RecordType::A), DnsRequestOptions::default())
++                .first_answer()
++        };
++        lookup(warmup).await.unwrap();
++        assert!(provider.queries(&backup).is_empty());
++
++        let answer = lookup(name)
++            .await
++            .expect("backup should answer within the lookup budget");
++        assert_eq!(answer.answers[0].data.to_string(), backup.to_string());
++        assert_eq!(provider.queries(&primary).len(), 2);
++        assert_eq!(provider.new_connection_calls().len(), 2);
++    }
++
++    #[tokio::test]
++    async fn stalled_batches_share_one_lookup_deadline() {
++        let ips = [1, 2, 3].map(|n| IpAddr::from([10, 0, 0, n]));
++        let name = Name::from_str("stalled.example.").unwrap();
++        let records = ips.iter().map(|&ip| MockRecord::a(ip, &name, ip)).collect();
++        let handler = MockNetworkHandler::new(records).with_mutation(Box::new(|_, _, response| {
++            response.metadata.id = response.id.wrapping_add(1);
++        }));
++        let provider = MockProvider::new(handler);
++        let timeout = Duration::from_secs(1);
++        let opts = ResolverOpts {
++            timeout,
++            num_concurrent_reqs: 1,
++            ..ResolverOpts::default()
++        };
++        let servers = ips.map(|ip| {
++            Arc::new(NameServer::new(
++                [], NameServerConfig::tcp(ip), &opts, provider.clone(),
++            ))
++        });
++        let pool = NameServerPool::from_nameservers(
++            servers.into(),
++            Arc::new(PoolContext::new(opts, TlsConfig::new().unwrap())),
++        );
++        let result = tokio::time::timeout(
++            timeout + Duration::from_millis(500),
++            pool.lookup(Query::new(name, RecordType::A), DnsRequestOptions::default())
++                .first_answer(),
++        )
++        .await
++        .expect("retrying must not grant a fresh lookup timeout");
++        assert!(matches!(result, Err(NetError::Timeout)));
++        for ip in ips {
++            assert_eq!(provider.queries(&ip).len(), 1);
++        }
++    }
++
+     /// Regression test: an unreachable server racing in parallel must be penalized.
+     ///
+     /// When `num_concurrent_reqs >= 2`, multiple servers are queried in parallel

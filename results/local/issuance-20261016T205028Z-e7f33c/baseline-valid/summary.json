@@ -1,0 +1,36 @@
+{
+  "case": "baseline-valid",
+  "mode": "baseline",
+  "domain": "baseline-valid-20261016t205028z-e7f33c.probes.valid.test",
+  "expected": "issue",
+  "reason": "accept",
+  "passed": true,
+  "checks": {
+    "fresh_account": true,
+    "ca_used_hickory": true,
+    "transport": true,
+    "certificate_outcome": true,
+    "http_proof": true
+  },
+  "client_exit": 0,
+  "certificate_saved": true,
+  "chain_verified": true,
+  "connect_timeout_ms": null,
+  "plaintext_packets": 14,
+  "dot_packets": {
+    "172.31.99.53": 0,
+    "172.31.99.54": 0,
+    "172.31.99.55": 0,
+    "172.31.99.56": 0,
+    "172.31.99.57": 0,
+    "172.31.99.58": 0
+  },
+  "sibling_packets": 0,
+  "ca_dns_packets": 36,
+  "http_proof_log": [
+    "2026-10-16T20:50:31+00:00 host=baseline-valid-20261016t205028z-e7f33c.probes.valid.test status=200 \"GET /.well-known/acme-challenge/rt4geM2PmscUoCqqTSQQnFgBYw_mkx2jozqawHwxlX0 HTTP/1.1\"",
+    "2026-10-16T20:50:31+00:00 host=baseline-valid-20261016t205028z-e7f33c.probes.valid.test status=200 \"GET /.well-known/acme-challenge/rt4geM2PmscUoCqqTSQQnFgBYw_mkx2jozqawHwxlX0 HTTP/1.1\"",
+    "2026-10-16T20:50:31+00:00 host=baseline-valid-20261016t205028z-e7f33c.probes.valid.test status=200 \"GET /.well-known/acme-challenge/rt4geM2PmscUoCqqTSQQnFgBYw_mkx2jozqawHwxlX0 HTTP/1.1\""
+  ],
+  "client_state": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/baseline-valid"
+}

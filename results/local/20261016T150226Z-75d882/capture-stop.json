@@ -1,0 +1,12 @@
+{
+  "command": [
+    "docker",
+    "kill",
+    "--signal=SIGINT",
+    "ece498-dot-capture-20261016t150226z-75d882"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 0.04684,
+  "stdout": "ece498-dot-capture-20261016t150226z-75d882\n",
+  "stderr": ""
+}

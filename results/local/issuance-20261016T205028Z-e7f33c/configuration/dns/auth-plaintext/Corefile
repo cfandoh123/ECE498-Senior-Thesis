@@ -1,0 +1,5 @@
+plaintext.test:53 {
+    errors
+    log
+    file /zones/db.plaintext.test plaintext.test
+}

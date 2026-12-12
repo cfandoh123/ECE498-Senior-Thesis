@@ -1,0 +1,9 @@
+$ORIGIN untrusted.test.
+$TTL 30
+@ IN SOA ns.untrusted.test. hostmaster.untrusted.test. ( 1 60 30 3600 30 )
+@ IN NS ns.untrusted.test.
+ns.untrusted.test. IN A 172.31.99.55
+probe IN A 172.31.99.20
+*.probes IN A 172.31.99.20
+@ IN CAA 0 issue "fixture-ca.invalid"
+marker IN TXT "ece498-dot-fixture"

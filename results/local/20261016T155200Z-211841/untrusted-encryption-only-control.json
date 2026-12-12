@@ -1,0 +1,28 @@
+{
+  "case": "untrusted-encryption-only-control",
+  "passed": true,
+  "expected": "DNS works over TLS when verification is explicitly disabled (control only)",
+  "query": {
+    "command": [
+      "dig",
+      "-r",
+      "@127.0.0.1",
+      "-p",
+      "18533",
+      "probe.untrusted.test",
+      "A",
+      "+norecurse",
+      "+time=2",
+      "+tries=1",
+      "+noall",
+      "+answer",
+      "+comments",
+      "+notls-ca",
+      "+tls"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.01887,
+    "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 42124\n;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: 230eacb247de1fca (echoed)\n;; ANSWER SECTION:\nprobe.untrusted.test.\t30\tIN\tA\t192.0.2.20\n\n",
+    "stderr": ""
+  }
+}

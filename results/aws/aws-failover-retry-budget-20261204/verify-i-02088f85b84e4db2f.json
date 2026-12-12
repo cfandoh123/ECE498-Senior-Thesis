@@ -1,0 +1,22 @@
+{
+    "CommandId": "60f22586-d87f-4b82-a9a5-aa1704bd93df",
+    "InstanceId": "i-02088f85b84e4db2f",
+    "Comment": "ECE498 retry budget verify",
+    "DocumentName": "AWS-RunShellScript",
+    "DocumentVersion": "$DEFAULT",
+    "PluginName": "aws:runShellScript",
+    "ResponseCode": 0,
+    "ExecutionStartDateTime": "2026-12-04T17:01:16.727Z",
+    "ExecutionElapsedTime": "PT45.341S",
+    "ExecutionEndDateTime": "2026-12-04T17:02:01.727Z",
+    "Status": "Success",
+    "StatusDetails": "Success",
+    "StandardOutputContent": "ip-10-49-1-54 2026-12-04T17:02:02Z\n[INFO] 10.49.1.10:41858 - 0 \"NS IN after.lab.test. udp 43 false 1232\" NOERROR qr,aa 106 0.000105531s\n[INFO] 10.49.1.10:41858 - 0 \"A IN after.lab.test. udp 43 false 1232\" NOERROR qr,aa 129 0.000070653s\n/ece498-dec4-backup false\nactive\n",
+    "StandardOutputUrl": "",
+    "StandardErrorContent": "",
+    "StandardErrorUrl": "",
+    "CloudWatchOutputConfig": {
+        "CloudWatchLogGroupName": "",
+        "CloudWatchOutputEnabled": false
+    }
+}

@@ -1,0 +1,310 @@
+2026-10-16 20:50:58,176:DEBUG:certbot._internal.main:certbot version: 4.0.0
+2026-10-16 20:50:58,176:DEBUG:certbot._internal.main:Location of certbot entry point: /usr/bin/certbot
+2026-10-16 20:50:58,176:DEBUG:certbot._internal.main:Arguments: ['--non-interactive', '--agree-tos', '--register-unsafely-without-email', '--server', 'https://localhost:19600/dir', '--preferred-challenges', 'http', '--webroot', '-w', '/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/webroot', '--config-dir', '/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/strict-wrong-name/config', '--work-dir', '/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/strict-wrong-name/work', '--logs-dir', '/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/strict-wrong-name/logs', '--cert-name', 'strict-wrong-name-20261016t205028z-e7f33c.probes.wrong-name.test', '-d', 'strict-wrong-name-20261016t205028z-e7f33c.probes.wrong-name.test']
+2026-10-16 20:50:58,176:DEBUG:certbot._internal.main:Discovered plugins: PluginsRegistry(PluginEntryPoint#manual,PluginEntryPoint#null,PluginEntryPoint#standalone,PluginEntryPoint#webroot)
+2026-10-16 20:50:58,179:DEBUG:certbot._internal.log:Root logging level set at 30
+2026-10-16 20:50:58,182:DEBUG:certbot._internal.plugins.selection:Requested authenticator webroot and installer None
+2026-10-16 20:50:58,182:DEBUG:certbot._internal.plugins.selection:Single candidate plugin: * webroot
+Description: Saves the necessary validation files to a .well-known/acme-challenge/ directory within the nominated webroot path. A separate HTTP server must be running and serving files from the webroot path. HTTP challenge only (wildcards not supported).
+Interfaces: Authenticator, Plugin
+Entry point: EntryPoint(name='webroot', value='certbot._internal.plugins.webroot:Authenticator', group='certbot.plugins')
+Initialized: <certbot._internal.plugins.webroot.Authenticator object at 0x7a5df2382ba0>
+Prep: True
+2026-10-16 20:50:58,182:DEBUG:certbot._internal.plugins.selection:Selected authenticator <certbot._internal.plugins.webroot.Authenticator object at 0x7a5df2382ba0> and installer None
+2026-10-16 20:50:58,182:INFO:certbot._internal.plugins.selection:Plugins selected: Authenticator webroot, Installer None
+2026-10-16 20:50:58,193:DEBUG:acme.client:Sending GET request to https://localhost:19600/dir.
+2026-10-16 20:50:58,194:DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): localhost:19600
+2026-10-16 20:50:58,200:DEBUG:urllib3.connectionpool:https://localhost:19600 "GET /dir HTTP/1.1" 200 716
+2026-10-16 20:50:58,200:DEBUG:acme.client:Received response:
+HTTP 200
+Cache-Control: public, max-age=0, no-cache
+Content-Type: application/json; charset=utf-8
+Date: Fri, 16 Oct 2026 20:50:58 GMT
+Content-Length: 716
+
+{
+   "keyChange": "https://localhost:19600/rollover-account-key",
+   "meta": {
+      "caaIdentities": [
+         "pebble.letsencrypt.org"
+      ],
+      "externalAccountRequired": false,
+      "profiles": {
+         "default": "The profile you know and love",
+         "shortlived": "A short-lived cert profile, without actual enforcement"
+      },
+      "termsOfService": "data:text/plain,Do%20what%20thou%20wilt"
+   },
+   "newAccount": "https://localhost:19600/sign-me-up",
+   "newNonce": "https://localhost:19600/nonce-plz",
+   "newOrder": "https://localhost:19600/order-plz",
+   "renewalInfo": "https://localhost:19600/draft-ietf-acme-ari-03/renewalInfo",
+   "revokeCert": "https://localhost:19600/revoke-cert"
+}
+2026-10-16 20:50:58,200:DEBUG:acme.client:Requesting fresh nonce
+2026-10-16 20:50:58,200:DEBUG:acme.client:Sending HEAD request to https://localhost:19600/nonce-plz.
+2026-10-16 20:50:58,202:DEBUG:urllib3.connectionpool:https://localhost:19600 "HEAD /nonce-plz HTTP/1.1" 200 0
+2026-10-16 20:50:58,202:DEBUG:acme.client:Received response:
+HTTP 200
+Cache-Control: public, max-age=0, no-cache
+Link: <https://localhost:19600/dir>;rel="index"
+Replay-Nonce: i2ZJE2xqtRPSc2hbMoCQpg
+Date: Fri, 16 Oct 2026 20:50:58 GMT
+
+
+2026-10-16 20:50:58,202:DEBUG:acme.client:Storing nonce: i2ZJE2xqtRPSc2hbMoCQpg
+2026-10-16 20:50:58,202:DEBUG:acme.client:JWS payload:
+b'{\n  "termsOfServiceAgreed": true\n}'
+2026-10-16 20:50:58,203:DEBUG:acme.client:Sending POST request to https://localhost:19600/sign-me-up:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAiandrIjogeyJuIjogInRlMkdVNjhoWHJEaUg5VTVXT0IxVkhNM2JHYWRZRnpzS0c4RHQ0UVZZdXVwc0oydmZjRU9tZVZqVWN4SjA3cDNEd0M2Tm9tRTRobHNSN2RlT0M5RWxrZVNySUtoTzloZFcyS3ZJWjZDdXUxTndIa0tQbnluUlZsVGhUdFY1cFBnX3NKMDlYVjRnTGVGSm8xdms3MjhlVmpUY2dxdWl0aGc3RXViZ0pnNEJvUWhvN2lIbkZTblRTZWRWdFRpbGlvQkt5VEEtdHJCRmg0ejBpdTAzQUxqWEZJVjJuWm9UdzZqWDF2cDV0dENuWkwyTkNSazljMFpSYnNkbGJJZEVCam5FbUpKRW9rUHdkUUlnSDVnYUhxZUVGb2paYWFWVEc2X3Q2a01wdEx3Rkh1eDZPLWcwUTdUbzlUQUVMNE5rUGhsQUZSYTlLanhMUnlobHJ1eWFBWFRtUSIsICJlIjogIkFRQUIiLCAia3R5IjogIlJTQSJ9LCAibm9uY2UiOiAiaTJaSkUyeHF0UlBTYzJoYk1vQ1FwZyIsICJ1cmwiOiAiaHR0cHM6Ly9sb2NhbGhvc3Q6MTk2MDAvc2lnbi1tZS11cCJ9",
+  "signature": "H1kJXf86PIeEy8RICpoXehQO71xA6DxMKuxzdK9wnCr0toKqkgZXctpND-GS1Wm1hbCH6qjfF1NefpHnb4VACJV_XbbgTJGyyhlyjAEF7Jii6D0JPeETHBhNOL4A9OjUXFn7hBU1zIl8aW1c18aMw7Mm6NwQV-XkIjgog_FlXAytzY86KHtSIVMb7AlK53qlEn3VQtF2l1w-pJXy2-JY9n3EIV5AfnRLOaYzFGWp9OQO9XCGjbyGub4GEPFA7kww-eXiZ35yrKfffHqzDe7O3J2T3YjMEL7gx2XSPlBnm77yXYEsRkzq2CJVx6hV2v5tBr44gnIFoYrmYpKM4RhPrg",
+  "payload": "ewogICJ0ZXJtc09mU2VydmljZUFncmVlZCI6IHRydWUKfQ"
+}
+2026-10-16 20:50:58,205:DEBUG:urllib3.connectionpool:https://localhost:19600 "POST /sign-me-up HTTP/1.1" 201 506
+2026-10-16 20:50:58,205:DEBUG:acme.client:Received response:
+HTTP 201
+Cache-Control: public, max-age=0, no-cache
+Content-Type: application/json; charset=utf-8
+Link: <https://localhost:19600/dir>;rel="index"
+Location: https://localhost:19600/my-account/79990e9b49e534b7
+Replay-Nonce: 0jgW3kQ_nwtwLiANuWpWiA
+Date: Fri, 16 Oct 2026 20:50:58 GMT
+Content-Length: 506
+
+{
+   "status": "valid",
+   "orders": "https://localhost:19600/list-orderz/79990e9b49e534b7",
+   "key": {
+      "kty": "RSA",
+      "n": "te2GU68hXrDiH9U5WOB1VHM3bGadYFzsKG8Dt4QVYuupsJ2vfcEOmeVjUcxJ07p3DwC6NomE4hlsR7deOC9ElkeSrIKhO9hdW2KvIZ6Cuu1NwHkKPnynRVlThTtV5pPg_sJ09XV4gLeFJo1vk728eVjTcgquithg7EubgJg4BoQho7iHnFSnTSedVtTilioBKyTA-trBFh4z0iu03ALjXFIV2nZoTw6jX1vp5ttCnZL2NCRk9c0ZRbsdlbIdEBjnEmJJEokPwdQIgH5gaHqeEFojZaaVTG6_t6kMptLwFHux6O-g0Q7To9TAEL4NkPhlAFRa9KjxLRyhlruyaAXTmQ",
+      "e": "AQAB"
+   }
+}
+2026-10-16 20:50:58,205:DEBUG:acme.client:Storing nonce: 0jgW3kQ_nwtwLiANuWpWiA
+2026-10-16 20:50:58,206:DEBUG:certbot._internal.display.obj:Notifying user: Account registered.
+2026-10-16 20:50:58,206:DEBUG:certbot._internal.main:Picked account: <Account(RegistrationResource(body=Registration(key=JWKRSA(key=<ComparableRSAKey(<cryptography.hazmat.bindings._rust.openssl.rsa.RSAPublicKey object at 0x7a5deff56670>)>), contact=(), agreement=None, status='valid', terms_of_service_agreed=None, only_return_existing=None, external_account_binding=None), uri='https://localhost:19600/my-account/79990e9b49e534b7', new_authzr_uri=None, terms_of_service=None), 88f25e38cb8f8edc5d30dcbf6dba57ae, Meta(creation_dt=datetime.datetime(2026, 10, 16, 20, 50, 58, tzinfo=<UTC>), creation_host='TL-Dell7650-004.localdomain', register_to_eff=None))>
+2026-10-16 20:50:58,207:DEBUG:certbot._internal.display.obj:Notifying user: Requesting a certificate for strict-wrong-name-20261016t205028z-e7f33c.probes.wrong-name.test
+2026-10-16 20:50:58,208:DEBUG:acme.client:JWS payload:
+b'{\n  "identifiers": [\n    {\n      "type": "dns",\n      "value": "strict-wrong-name-20261016t205028z-e7f33c.probes.wrong-name.test"\n    }\n  ]\n}'
+2026-10-16 20:50:58,208:DEBUG:acme.client:Sending POST request to https://localhost:19600/order-plz:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vbG9jYWxob3N0OjE5NjAwL215LWFjY291bnQvNzk5OTBlOWI0OWU1MzRiNyIsICJub25jZSI6ICIwamdXM2tRX253dHdMaUFOdVdwV2lBIiwgInVybCI6ICJodHRwczovL2xvY2FsaG9zdDoxOTYwMC9vcmRlci1wbHoifQ",
+  "signature": "AminumvbQR3zi_KKxGMz6By6TM9HVDKiXfqB-WIx-kbLI7iJHrHIrqKMq2uLDqsCh3sFoM5ebTlX6j8gyovpXjKZuw2_5Z9sekxbvbIGfIqWVa9XYxipXEu2g-m0BhanwuyGUgY_TThhAjZbpxAQqJgN3s3cvJhaZNVsGo9KDAs-8Kf7kKYR8GqPy7VuMo_Stjbs87GCv3_r5A4SIQMQklkf86l-CbEAycOgXmw1U3JB8ReJVLNG1G6OaFBs7z95M0lOuj5lqnZtv02jXFWxlxdhuBsstapHLhP8Mu5T8zKMwAdRi7Y-Zh3xrASQSkhJZldiA-kJelxzzkH19RM8xQ",
+  "payload": "ewogICJpZGVudGlmaWVycyI6IFsKICAgIHsKICAgICAgInR5cGUiOiAiZG5zIiwKICAgICAgInZhbHVlIjogInN0cmljdC13cm9uZy1uYW1lLTIwMjYxMDE2dDIwNTAyOHotZTdmMzNjLnByb2Jlcy53cm9uZy1uYW1lLnRlc3QiCiAgICB9CiAgXQp9"
+}
+2026-10-16 20:50:58,210:DEBUG:urllib3.connectionpool:https://localhost:19600 "POST /order-plz HTTP/1.1" 201 455
+2026-10-16 20:50:58,210:DEBUG:acme.client:Received response:
+HTTP 201
+Cache-Control: public, max-age=0, no-cache
+Content-Type: application/json; charset=utf-8
+Link: <https://localhost:19600/dir>;rel="index"
+Location: https://localhost:19600/my-order/df46bGk1akoJ5KJ19IOCipZN03eKgDyUcEYWbanqcM8
+Replay-Nonce: YbwcVIQwRHPsEzgFwGXT5w
+Date: Fri, 16 Oct 2026 20:50:58 GMT
+Content-Length: 455
+
+{
+   "status": "pending",
+   "expires": "2026-10-17T20:50:58Z",
+   "identifiers": [
+      {
+         "type": "dns",
+         "value": "strict-wrong-name-20261016t205028z-e7f33c.probes.wrong-name.test"
+      }
+   ],
+   "profile": "shortlived",
+   "finalize": "https://localhost:19600/finalize-order/df46bGk1akoJ5KJ19IOCipZN03eKgDyUcEYWbanqcM8",
+   "authorizations": [
+      "https://localhost:19600/authZ/jO30UWvF2SXSICT8naDUU-CVB_NSCgUE2BgJ0CTvJ5U"
+   ]
+}
+2026-10-16 20:50:58,210:DEBUG:acme.client:Storing nonce: YbwcVIQwRHPsEzgFwGXT5w
+2026-10-16 20:50:58,210:DEBUG:acme.client:JWS payload:
+b''
+2026-10-16 20:50:58,211:DEBUG:acme.client:Sending POST request to https://localhost:19600/authZ/jO30UWvF2SXSICT8naDUU-CVB_NSCgUE2BgJ0CTvJ5U:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vbG9jYWxob3N0OjE5NjAwL215LWFjY291bnQvNzk5OTBlOWI0OWU1MzRiNyIsICJub25jZSI6ICJZYndjVklRd1JIUHNFemdGd0dYVDV3IiwgInVybCI6ICJodHRwczovL2xvY2FsaG9zdDoxOTYwMC9hdXRoWi9qTzMwVVd2RjJTWFNJQ1Q4bmFEVVUtQ1ZCX05TQ2dVRTJCZ0owQ1R2SjVVIn0",
+  "signature": "GZzL7G0-GuGBI1hYLHBSD_hPz9m7HqtPVb0TULnJ4Wm_qcXfBtZ72rysbi7MfV8gr4_NXFForUvPyMFa3BiM_sm8vC-k4xusHtUh6byI9Igg2QP-H63zr3hi_v3Zm7-l45Mc-i5e_eG1sVtqGEUPkUp0GOrBGzHgqLS0dIPJVBiKql_-5XdxuKbEfg9CKglPfC_H6bawxPo4EopJCunqpaMSmQ2ex0bnt68S-RTnZK0DLAoQ1Cz2RF-N0K_3h8ZtjCmyP39GOw1lCHXw-QY0ia3H_6LCd6OwbW-CqmTgjHrK--eh9UdTqACO8o661-bypUdqb-77G5C2JWpgVjsAlQ",
+  "payload": ""
+}
+2026-10-16 20:50:58,212:DEBUG:urllib3.connectionpool:https://localhost:19600 "POST /authZ/jO30UWvF2SXSICT8naDUU-CVB_NSCgUE2BgJ0CTvJ5U HTTP/1.1" 200 1489
+2026-10-16 20:50:58,212:DEBUG:acme.client:Received response:
+HTTP 200
+Cache-Control: public, max-age=0, no-cache
+Content-Type: application/json; charset=utf-8
+Link: <https://localhost:19600/dir>;rel="index"
+Replay-Nonce: Ji-E7_LZuXJ7LNIAXKzRLw
+Date: Fri, 16 Oct 2026 20:50:58 GMT
+Content-Length: 1489
+
+{
+   "status": "pending",
+   "identifier": {
+      "type": "dns",
+      "value": "strict-wrong-name-20261016t205028z-e7f33c.probes.wrong-name.test"
+   },
+   "challenges": [
+      {
+         "type": "http-01",
+         "url": "https://localhost:19600/chalZ/mbuXa6zYp6rAf3pGNkUvsRfIVS6E14gmQdOJEkKtU8s",
+         "token": "Ct8L6uSxyyKvnLowrD2fVcmUwkNZzXfouAAn9BsgAZU",
+         "status": "pending"
+      },
+      {
+         "type": "dns-persist-01",
+         "url": "https://localhost:19600/chalZ/3XOWjKvLiXSEPT7ulEQ0i1JxzK8VbSSGPpWzL-76CxQ",
+         "status": "pending",
+         "accounturi": "https://localhost:19600/my-account/79990e9b49e534b7",
+         "issuer-domain-names": [
+            "pebble.letsencrypt.org"
+         ]
+      },
+      {
+         "type": "dns-account-01",
+         "url": "https://localhost:19600/chalZ/MtKHXVlFHxpMQgBglMOnp7JZCT4PKySeq6m6AL-aN84",
+         "token": "f-a8Rq9CqSPzp-I-clorFmjeuJBQahr_g8Wb9FiJ9bY",
+         "status": "pending"
+      },
+      {
+         "type": "dns-01",
+         "url": "https://localhost:19600/chalZ/VKD_CGETWvAoJ5A6rsVuIDSn58AYEGwFteRISz71Amk",
+         "token": "NB1rdzdhP69AfdyOYgCoafFm1GlFP0vY66OW1mWxjGA",
+         "status": "pending"
+      },
+      {
+         "type": "tls-alpn-01",
+         "url": "https://localhost:19600/chalZ/tHUFo2QiEParqbgVriurmjVLA-HgNrtTMNdrDCiX81g",
+         "token": "YT8_O0QAEAoKjwi8vZywS_AlD2E9Q0I9nNed7SfnE68",
+         "status": "pending"
+      }
+   ],
+   "expires": "2026-10-16T21:50:58Z"
+}
+2026-10-16 20:50:58,212:DEBUG:acme.client:Storing nonce: Ji-E7_LZuXJ7LNIAXKzRLw
+2026-10-16 20:50:58,212:DEBUG:acme.challenges:dns-persist-01 was not recognized, full message: {'type': 'dns-persist-01', 'url': 'https://localhost:19600/chalZ/3XOWjKvLiXSEPT7ulEQ0i1JxzK8VbSSGPpWzL-76CxQ', 'status': 'pending', 'accounturi': 'https://localhost:19600/my-account/79990e9b49e534b7', 'issuer-domain-names': ['pebble.letsencrypt.org']}
+2026-10-16 20:50:58,212:DEBUG:acme.challenges:dns-account-01 was not recognized, full message: {'type': 'dns-account-01', 'url': 'https://localhost:19600/chalZ/MtKHXVlFHxpMQgBglMOnp7JZCT4PKySeq6m6AL-aN84', 'token': 'f-a8Rq9CqSPzp-I-clorFmjeuJBQahr_g8Wb9FiJ9bY', 'status': 'pending'}
+2026-10-16 20:50:58,212:INFO:certbot._internal.auth_handler:Performing the following challenges:
+2026-10-16 20:50:58,212:INFO:certbot._internal.auth_handler:http-01 challenge for strict-wrong-name-20261016t205028z-e7f33c.probes.wrong-name.test
+2026-10-16 20:50:58,212:INFO:certbot._internal.plugins.webroot:Using the webroot path /home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/webroot for all unmatched domains.
+2026-10-16 20:50:58,213:DEBUG:certbot._internal.plugins.webroot:Creating root challenges validation dir at /home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/webroot/.well-known/acme-challenge
+2026-10-16 20:50:58,213:DEBUG:certbot._internal.plugins.webroot:Attempting to save validation to /home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/webroot/.well-known/acme-challenge/Ct8L6uSxyyKvnLowrD2fVcmUwkNZzXfouAAn9BsgAZU
+2026-10-16 20:50:58,213:DEBUG:acme.client:JWS payload:
+b'{}'
+2026-10-16 20:50:58,214:DEBUG:acme.client:Sending POST request to https://localhost:19600/chalZ/mbuXa6zYp6rAf3pGNkUvsRfIVS6E14gmQdOJEkKtU8s:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vbG9jYWxob3N0OjE5NjAwL215LWFjY291bnQvNzk5OTBlOWI0OWU1MzRiNyIsICJub25jZSI6ICJKaS1FN19MWnVYSjdMTklBWEt6Ukx3IiwgInVybCI6ICJodHRwczovL2xvY2FsaG9zdDoxOTYwMC9jaGFsWi9tYnVYYTZ6WXA2ckFmM3BHTmtVdnNSZklWUzZFMTRnbVFkT0pFa0t0VThzIn0",
+  "signature": "pvLSwTzXll_PXyKampoMzC8XY80k8JcI3UQeByHjj2D_SuQ_8dbyiMW3zWefw3JS80U1A6r664ozmuR5ZUH9RfUeot60zl-fpn_91jvYW8WR_NLxBCFQsn-6m-sxerTYbBgdu-VRHCH36eQD86yKZVuYCwW09uTMM4uaJnekFkmkvb_CpKogMOVdWvomPHS4lir5Ahj7b0u9SYTb81QHhCPhDbRtYZfZyiIe4iYlcfj4wGXtKyn4AXo5Idqi2lzOl0Xvd2w6tI0zmjSKe0spHkukjxkpmtSBEqNx7-pC1UjxlpjYMIE4GSBLs6QXlS974P2JPqJ3-XBFoNvilT2feg",
+  "payload": "e30"
+}
+2026-10-16 20:50:58,215:DEBUG:urllib3.connectionpool:https://localhost:19600 "POST /chalZ/mbuXa6zYp6rAf3pGNkUvsRfIVS6E14gmQdOJEkKtU8s HTTP/1.1" 200 197
+2026-10-16 20:50:58,215:DEBUG:acme.client:Received response:
+HTTP 200
+Cache-Control: public, max-age=0, no-cache
+Content-Type: application/json; charset=utf-8
+Link: <https://localhost:19600/dir>;rel="index", <https://localhost:19600/authZ/jO30UWvF2SXSICT8naDUU-CVB_NSCgUE2BgJ0CTvJ5U>;rel="up"
+Replay-Nonce: aaCh3F3LcP-DkOYzIcQtFw
+Date: Fri, 16 Oct 2026 20:50:58 GMT
+Content-Length: 197
+
+{
+   "type": "http-01",
+   "url": "https://localhost:19600/chalZ/mbuXa6zYp6rAf3pGNkUvsRfIVS6E14gmQdOJEkKtU8s",
+   "token": "Ct8L6uSxyyKvnLowrD2fVcmUwkNZzXfouAAn9BsgAZU",
+   "status": "processing"
+}
+2026-10-16 20:50:58,215:DEBUG:acme.client:Storing nonce: aaCh3F3LcP-DkOYzIcQtFw
+2026-10-16 20:50:58,215:INFO:certbot._internal.auth_handler:Waiting for verification...
+2026-10-16 20:50:59,215:DEBUG:acme.client:JWS payload:
+b''
+2026-10-16 20:50:59,216:DEBUG:acme.client:Sending POST request to https://localhost:19600/authZ/jO30UWvF2SXSICT8naDUU-CVB_NSCgUE2BgJ0CTvJ5U:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vbG9jYWxob3N0OjE5NjAwL215LWFjY291bnQvNzk5OTBlOWI0OWU1MzRiNyIsICJub25jZSI6ICJhYUNoM0YzTGNQLURrT1l6SWNRdEZ3IiwgInVybCI6ICJodHRwczovL2xvY2FsaG9zdDoxOTYwMC9hdXRoWi9qTzMwVVd2RjJTWFNJQ1Q4bmFEVVUtQ1ZCX05TQ2dVRTJCZ0owQ1R2SjVVIn0",
+  "signature": "U_CI_7ipAvb2raIq5dQ-4Luq5tecK35kgd-bCmIZVhdq03DdzOU7MbnNVrC0oYik2ZT8sTv-n6eS5f_OO_xf5fiz5kL8rnch-zyTE1ak_VZvWjMxrVRs3z2eutCOoifVidNI7WYpSSVLH-IPrB6hai3WI_ZG3__JAD16Pj2EkgmF2KBOX-A2CrCNikR2x9EpbrbE9A7UPvkHcOxp_G3ACaam7R9c4gd4rX_omSsSjRkhv-V-VkCFPIXDmkjQN4ZNX44yfTmbQsqYhQqkAVfq0O8RZZnDarmIHeHTdu2U2k2YZF_4jpP2O0ymOuhVV3x2NXKmUrUtFKFcHYrfqNZnmg",
+  "payload": ""
+}
+2026-10-16 20:50:59,218:DEBUG:urllib3.connectionpool:https://localhost:19600 "POST /authZ/jO30UWvF2SXSICT8naDUU-CVB_NSCgUE2BgJ0CTvJ5U HTTP/1.1" 200 965
+2026-10-16 20:50:59,219:DEBUG:acme.client:Received response:
+HTTP 200
+Cache-Control: public, max-age=0, no-cache
+Content-Type: application/json; charset=utf-8
+Link: <https://localhost:19600/dir>;rel="index"
+Replay-Nonce: _o8tsPnwu2VbNKZp6OCgDw
+Date: Fri, 16 Oct 2026 20:50:59 GMT
+Content-Length: 965
+
+{
+   "status": "invalid",
+   "identifier": {
+      "type": "dns",
+      "value": "strict-wrong-name-20261016t205028z-e7f33c.probes.wrong-name.test"
+   },
+   "challenges": [
+      {
+         "type": "http-01",
+         "url": "https://localhost:19600/chalZ/mbuXa6zYp6rAf3pGNkUvsRfIVS6E14gmQdOJEkKtU8s",
+         "token": "Ct8L6uSxyyKvnLowrD2fVcmUwkNZzXfouAAn9BsgAZU",
+         "status": "invalid",
+         "validated": "2026-10-16T20:50:58Z",
+         "error": {
+            "type": "urn:ietf:params:acme:error:connection",
+            "detail": "Get \"http://strict-wrong-name-20261016t205028z-e7f33c.probes.wrong-name.test:80/.well-known/acme-challenge/Ct8L6uSxyyKvnLowrD2fVcmUwkNZzXfouAAn9BsgAZU\": could not resolve URL \"http://strict-wrong-name-20261016t205028z-e7f33c.probes.wrong-name.test:80/.well-known/acme-challenge/Ct8L6uSxyyKvnLowrD2fVcmUwkNZzXfouAAn9BsgAZU\"",
+            "status": 400
+         }
+      }
+   ],
+   "expires": "2026-10-16T21:50:58Z"
+}
+2026-10-16 20:50:59,219:DEBUG:acme.client:Storing nonce: _o8tsPnwu2VbNKZp6OCgDw
+2026-10-16 20:50:59,219:INFO:certbot._internal.auth_handler:Challenge failed for domain strict-wrong-name-20261016t205028z-e7f33c.probes.wrong-name.test
+2026-10-16 20:50:59,219:INFO:certbot._internal.auth_handler:http-01 challenge for strict-wrong-name-20261016t205028z-e7f33c.probes.wrong-name.test
+2026-10-16 20:50:59,219:DEBUG:certbot._internal.display.obj:Notifying user: 
+Certbot failed to authenticate some domains (authenticator: webroot). The Certificate Authority reported these problems:
+  Domain: strict-wrong-name-20261016t205028z-e7f33c.probes.wrong-name.test
+  Type:   connection
+  Detail: Get "http://strict-wrong-name-20261016t205028z-e7f33c.probes.wrong-name.test:80/.well-known/acme-challenge/Ct8L6uSxyyKvnLowrD2fVcmUwkNZzXfouAAn9BsgAZU": could not resolve URL "http://strict-wrong-name-20261016t205028z-e7f33c.probes.wrong-name.test:80/.well-known/acme-challenge/Ct8L6uSxyyKvnLowrD2fVcmUwkNZzXfouAAn9BsgAZU"
+
+Hint: The Certificate Authority failed to download the temporary challenge files created by Certbot. Ensure that the listed domains serve their content from the provided --webroot-path/-w and that files created there can be downloaded from the internet.
+
+2026-10-16 20:50:59,220:DEBUG:certbot._internal.error_handler:Encountered exception:
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/certbot/_internal/auth_handler.py", line 108, in handle_authorizations
+    self._poll_authorizations(authzrs, max_retries, max_time_mins, best_effort)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/certbot/_internal/auth_handler.py", line 212, in _poll_authorizations
+    raise errors.AuthorizationError('Some challenges have failed.')
+certbot.errors.AuthorizationError: Some challenges have failed.
+
+2026-10-16 20:50:59,220:DEBUG:certbot._internal.error_handler:Calling registered functions
+2026-10-16 20:50:59,220:INFO:certbot._internal.auth_handler:Cleaning up challenges
+2026-10-16 20:50:59,220:DEBUG:certbot._internal.plugins.webroot:Removing /home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/webroot/.well-known/acme-challenge/Ct8L6uSxyyKvnLowrD2fVcmUwkNZzXfouAAn9BsgAZU
+2026-10-16 20:50:59,220:DEBUG:certbot._internal.plugins.webroot:All challenges cleaned up
+2026-10-16 20:50:59,220:DEBUG:certbot._internal.log:Exiting abnormally:
+Traceback (most recent call last):
+  File "/usr/bin/certbot", line 33, in <module>
+    sys.exit(load_entry_point('certbot==4.0.0', 'console_scripts', 'certbot')())
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3/dist-packages/certbot/main.py", line 19, in main
+    return internal_main.main(cli_args)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/certbot/_internal/main.py", line 1872, in main
+    return config.func(config, plugins)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/certbot/_internal/main.py", line 1578, in certonly
+    lineage = _get_and_save_cert(le_client, config, domains, certname, lineage)
+  File "/usr/lib/python3/dist-packages/certbot/_internal/main.py", line 143, in _get_and_save_cert
+    lineage = le_client.obtain_and_enroll_certificate(domains, certname)
+  File "/usr/lib/python3/dist-packages/certbot/_internal/client.py", line 523, in obtain_and_enroll_certificate
+    cert, chain, key, _ = self.obtain_certificate(domains)
+                          ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/certbot/_internal/client.py", line 424, in obtain_certificate
+    orderr = self._get_order_and_authorizations(csr.data, self.config.allow_subset_of_names)
+  File "/usr/lib/python3/dist-packages/certbot/_internal/client.py", line 502, in _get_order_and_authorizations
+    authzr = self.auth_handler.handle_authorizations(orderr, self.config, best_effort)
+  File "/usr/lib/python3/dist-packages/certbot/_internal/auth_handler.py", line 108, in handle_authorizations
+    self._poll_authorizations(authzrs, max_retries, max_time_mins, best_effort)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/certbot/_internal/auth_handler.py", line 212, in _poll_authorizations
+    raise errors.AuthorizationError('Some challenges have failed.')
+certbot.errors.AuthorizationError: Some challenges have failed.
+2026-10-16 20:50:59,222:ERROR:certbot._internal.log:Some challenges have failed.

@@ -1,0 +1,11 @@
+{
+  "command": [
+    "docker",
+    "logs",
+    "ece498-enforcement-capture-c390929c41"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 0.0796,
+  "stdout": "",
+  "stderr": "tcpdump: WARNING: any: That device doesn't support promiscuous mode\n(Promiscuous mode not supported on the \"any\" device)\ntcpdump: listening on any, link-type LINUX_SLL2 (Linux cooked v2), snapshot length 262144 bytes\n2 packets captured\n2 packets received by filter\n0 packets dropped by kernel\n"
+}

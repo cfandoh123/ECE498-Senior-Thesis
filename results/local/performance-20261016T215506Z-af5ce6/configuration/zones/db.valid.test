@@ -1,0 +1,5 @@
+$ORIGIN valid.test.
+$TTL 300
+@ IN SOA ns.valid.test. hostmaster.test. (1 60 30 3600 300)
+@ IN NS ns.valid.test.
+*.probes IN A 192.0.2.20

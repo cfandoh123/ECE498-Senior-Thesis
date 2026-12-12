@@ -1,0 +1,3 @@
+2026-10-16T20:59:00+00:00 host=strict-missing-proof-20261016t205028z-e7f33c.probes.valid.test status=404 "GET /.well-known/acme-challenge/X1-lhp6bEVvs6weImAPfJWXGEKWmdVaw-uc6hJZ1PTs HTTP/1.1"
+2026-10-16T20:59:00+00:00 host=strict-missing-proof-20261016t205028z-e7f33c.probes.valid.test status=404 "GET /.well-known/acme-challenge/X1-lhp6bEVvs6weImAPfJWXGEKWmdVaw-uc6hJZ1PTs HTTP/1.1"
+2026-10-16T20:59:00+00:00 host=strict-missing-proof-20261016t205028z-e7f33c.probes.valid.test status=404 "GET /.well-known/acme-challenge/X1-lhp6bEVvs6weImAPfJWXGEKWmdVaw-uc6hJZ1PTs HTTP/1.1"

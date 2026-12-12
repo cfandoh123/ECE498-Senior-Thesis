@@ -1,0 +1,10 @@
+{
+  "CommandId": "49d4f8fb-ba96-4cb8-ae2f-483c69ba5199",
+  "InstanceId": "i-0341ebaee4f783a99",
+  "Status": "Success",
+  "ExecutionStartDateTime": "2026-12-04T07:28:41.570Z",
+  "ExecutionEndDateTime": "2026-12-04T07:30:15.570Z",
+  "ResponseCode": 0,
+  "StandardOutputContent": "cd9c3c3374df4efcbbb25d5f28ee5116bcbf241b\n4664877da36126519fa76ae45d9ae93ce32642403bccb13ef9cb187e8d8f8e63  hickory-dns\neeb9422c0eb43d850325661c6a2b02b8a60abf329b7799bf1256a9266e1b743c  source/Cargo.lock\nHickory DNS named server 0.27.0-alpha.1\n",
+  "StandardErrorContent": "From https://github.com/cfandoh123/hickory-dns\n * branch            cd9c3c3374df4efcbbb25d5f28ee5116bcbf241b -> FETCH_HEAD\n"
+}

@@ -1,0 +1,33 @@
+{
+  "mode": "authenticated",
+  "case": "valid",
+  "ip": "172.31.98.53",
+  "qname": "a-20261016t155200z-0d53ff.probes.valid.test",
+  "expected": "accept",
+  "query": {
+    "command": [
+      "dig",
+      "-r",
+      "@127.0.0.1",
+      "-p",
+      "19540",
+      "a-20261016t155200z-0d53ff.probes.valid.test",
+      "A",
+      "+tcp",
+      "+time=5",
+      "+tries=1",
+      "+noall",
+      "+answer",
+      "+comments"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.0301,
+    "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 14839\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; ANSWER SECTION:\na-20261016t155200z-0d53ff.probes.valid.test. 30\tIN A 192.0.2.20\n\n",
+    "stderr": ""
+  },
+  "plaintext_packets": 0,
+  "dot_packets": 12,
+  "dns_status": "NOERROR",
+  "tls_error_logs": [],
+  "passed": true
+}

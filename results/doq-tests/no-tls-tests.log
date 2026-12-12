@@ -1,0 +1,52 @@
+   Compiling hickory-net v0.27.0-alpha.1 (/home/ca0977/ece498-acme-lab/hickory-dns/crates/net)
+   Compiling test-support v0.27.0-alpha.1 (/home/ca0977/ece498-acme-lab/hickory-dns/tests/test-support)
+   Compiling hickory-resolver v0.27.0-alpha.1 (/home/ca0977/ece498-acme-lab/hickory-dns/crates/resolver)
+warning: unused import: `std::time::*`
+   --> crates/resolver/src/caching_client.rs:556:9
+    |
+556 |     use std::time::*;
+    |         ^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `protocol_for` is never used
+    --> crates/resolver/src/recursor/mod.rs:1085:19
+     |
+1064 | impl ForcedEncryptedAuthoritativePolicy {
+     | --------------------------------------- method in this implementation
+...
+1085 |     pub(crate) fn protocol_for(&self, ip: IpAddr) -> Option<ForcedEncryptedAuthoritativeProtocol> {
+     |                   ^^^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `hickory-resolver` (lib test) generated 2 warnings (run `cargo fix --lib -p hickory-resolver --tests` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.09s
+     Running unittests src/lib.rs (target/debug/deps/hickory_resolver-d90be7a7dcd5b27f)
+
+running 22 tests
+test recursor::handle::tests::zero_connection_timeout_is_rejected_at_startup ... ok
+test recursor::tests::is_subzone_test ... ok
+test recursor::handle::tests::test_nameserver_filter ... ok
+test recursor::tests::policy_validation::doq_is_rejected_without_quic_support ... ok
+test recursor::tests::not_fully_qualified_domain_name_in_query ... ok
+test recursor::tests::cache_negative_responses ... ok
+test recursor::tests::name_server_cache_ttl ... ok
+test recursor::tests::nxdomain_with_ns_records_short_circuits ... ok
+test recursor::tests::name_server_cache_ttl_glue ... ok
+test recursor::tests::ns_pool_zone_name_nxdomain_at_ent ... ok
+test recursor::tests::name_server_cache_ttl_clamp_min ... ok
+test recursor::tests::name_server_cache_ttl_clamp_max ... ok
+test recursor::tests::name_server_cache_ttl_glue_off_domain ... ok
+test recursor::tests::policy_validation::dot_is_rejected_without_tls_support ... ok
+test recursor::tests::ns_pool_zone_name_test ... ok
+test recursor::tests::policy_validation::empty_policy_is_valid ... ok
+test recursor::tests::policy_validation::missing_address_is_rejected ... ok
+test recursor::tests::policy_wiring::from_config_rejects_invalid_policies_before_connecting ... ok
+test recursor::tests::policy_wiring::from_config_without_policy_keeps_existing_dns_behavior ... ok
+test recursor::tests::policy_wiring::public_constructors_start_without_authoritative_policy ... ok
+test recursor::tests::recursor_connection_deduplication ... ok
+test recursor::tests::recursor_connection_deduplication_non_cached ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 87 filtered out; finished in 0.10s
+

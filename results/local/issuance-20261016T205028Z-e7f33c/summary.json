@@ -1,0 +1,778 @@
+{
+  "run_id": "20261016T205028Z-e7f33c",
+  "build": {
+    "build": {
+      "prepared_utc": "2026-10-16T20:47:57.880697+00:00",
+      "image": "ece498-hickory:authenticated-dot-39e4c11d8a10",
+      "image_id": "sha256:2c0317f3507216b5d579e8fab6a20e0ed378c5dc0d60adbc62671f28bd932172",
+      "binary_sha256": "39e4c11d8a10cfa0f97d14f9974ad18e7e13f09c52140892f54ae375c9c29b55",
+      "source_commit": "c8dcdf866aa76dc21adeadb56f9428e366bf09bb",
+      "source_status": " M crates/net/src/error.rs\n M crates/net/src/tls.rs\n M crates/resolver/src/config.rs\n M crates/resolver/src/connection_provider.rs\n M crates/resolver/src/name_server.rs\n M crates/resolver/src/name_server_pool.rs\n M crates/resolver/src/recursor/error.rs\n M crates/resolver/src/recursor/handle.rs\n M crates/resolver/src/recursor/mod.rs\n M crates/resolver/src/recursor/tests.rs\n M crates/resolver/src/resolver.rs\n?? crates/resolver/src/recursor/security_tests.rs\n?? crates/resolver/src/recursor/tests/\n?? tests/test-data/authenticated-dot/\n",
+      "source_patch_sha256": "a5089fbbfa85cfdf4a704c162b0dc7cbcbeb79ab5469cf5604d31967454f37f0",
+      "build_features": [
+        "recursor",
+        "tls-ring"
+      ],
+      "baseline_image": "sha256:71fdfcbfed312d246fb96cb9e519c589c77ea743cc9cf3ae1ae5e8dc1800457e",
+      "source_extra_directory": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-demo/source-extra-39e4c11d8a10",
+      "source_extra_sha256": {
+        "crates/resolver/src/recursor/security_tests.rs": "2a0af24d2b236c91a42af31554c395859baabeb38b0cb0fa3edd5bb1bde56c9b",
+        "crates/resolver/src/recursor/tests/authenticated_dot.rs": "f4d10e99d2ebd09388f145835eda9f5f3871b25ea05ffcd33c9c47dbdb762b0c",
+        "tests/test-data/authenticated-dot/README.md": "68654e146f4793e3c48d3b3744bc438c29cc876e32877a55e00eaa5f718dc58c",
+        "tests/test-data/authenticated-dot/ca.pem": "d0555efcd47215ece995eca5fab9a5d07c864b56a177b8b92ebc4eb98ce1f0bb",
+        "tests/test-data/authenticated-dot/expired.pem": "84cbea2d9b595c7635e4c3844ce033b180c866eb5e98a9aef9368553fa787298",
+        "tests/test-data/authenticated-dot/generate.py": "5f73c801a3f28614974f3132d04190417197dde351491915258209e2e6243e5c",
+        "tests/test-data/authenticated-dot/rogue-ca.pem": "bd048c826f2394082c4c811382fc7328be3687b4ec6a80dc8dd7efb790dc86ce",
+        "tests/test-data/authenticated-dot/server.key": "55754eb6065c06aa0e926a6227618c6ed4b7d339b58051892758ff4367be5a1f",
+        "tests/test-data/authenticated-dot/untrusted.pem": "615245672661a761e8d7804a12db595358fe095b1ea57fb6b1bacfa74692a2e3",
+        "tests/test-data/authenticated-dot/valid.pem": "48c625c7911079746e8206debe1ac8e96a6b6a70cffffac109807ea80528eef4",
+        "tests/test-data/authenticated-dot/wrong-name.pem": "0d9e55f853e6b90b99c05df68797b5bf47d43d6e20c5416f384862f5fb8ca68e"
+      }
+    },
+    "images": {
+      "coredns": "sha256:7efd3c635b03efd68c4e8398fc45f0d993d0e9ab016f72c1cefb0fd6d01aa286",
+      "hickory": "sha256:71fdfcbfed312d246fb96cb9e519c589c77ea743cc9cf3ae1ae5e8dc1800457e",
+      "capture": "sha256:28d1900d7ea7090c94cf4f765313340b8fa2cae8d42925a709b9eb65c944dcc4",
+      "modified": "sha256:2c0317f3507216b5d579e8fab6a20e0ed378c5dc0d60adbc62671f28bd932172",
+      "nginx": "sha256:985220252f3863977e468f611ef118ebd01421289dd86ee1ae99cb068c3bce2b",
+      "pebble": "sha256:ddf230642b1a584f519f32e347de1b05a6e4c1f6c35c1863b33effeab5f78199"
+    },
+    "prepared_utc": "2026-10-16T20:48:59.374267+00:00"
+  },
+  "checks": [
+    {
+      "case": "baseline-valid",
+      "mode": "baseline",
+      "domain": "baseline-valid-20261016t205028z-e7f33c.probes.valid.test",
+      "expected": "issue",
+      "reason": "accept",
+      "passed": true,
+      "checks": {
+        "fresh_account": true,
+        "ca_used_hickory": true,
+        "transport": true,
+        "certificate_outcome": true,
+        "http_proof": true
+      },
+      "client_exit": 0,
+      "certificate_saved": true,
+      "chain_verified": true,
+      "connect_timeout_ms": null,
+      "plaintext_packets": 14,
+      "dot_packets": {
+        "172.31.99.53": 0,
+        "172.31.99.54": 0,
+        "172.31.99.55": 0,
+        "172.31.99.56": 0,
+        "172.31.99.57": 0,
+        "172.31.99.58": 0
+      },
+      "sibling_packets": 0,
+      "ca_dns_packets": 36,
+      "http_proof_log": [
+        "2026-10-16T20:50:31+00:00 host=baseline-valid-20261016t205028z-e7f33c.probes.valid.test status=200 \"GET /.well-known/acme-challenge/rt4geM2PmscUoCqqTSQQnFgBYw_mkx2jozqawHwxlX0 HTTP/1.1\"",
+        "2026-10-16T20:50:31+00:00 host=baseline-valid-20261016t205028z-e7f33c.probes.valid.test status=200 \"GET /.well-known/acme-challenge/rt4geM2PmscUoCqqTSQQnFgBYw_mkx2jozqawHwxlX0 HTTP/1.1\"",
+        "2026-10-16T20:50:31+00:00 host=baseline-valid-20261016t205028z-e7f33c.probes.valid.test status=200 \"GET /.well-known/acme-challenge/rt4geM2PmscUoCqqTSQQnFgBYw_mkx2jozqawHwxlX0 HTTP/1.1\""
+      ],
+      "client_state": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/baseline-valid"
+    },
+    {
+      "case": "baseline-wrong-name",
+      "mode": "baseline",
+      "domain": "baseline-wrong-name-20261016t205028z-e7f33c.probes.wrong-name.test",
+      "expected": "issue",
+      "reason": "accept",
+      "passed": true,
+      "checks": {
+        "fresh_account": true,
+        "ca_used_hickory": true,
+        "transport": true,
+        "certificate_outcome": true,
+        "http_proof": true
+      },
+      "client_exit": 0,
+      "certificate_saved": true,
+      "chain_verified": true,
+      "connect_timeout_ms": null,
+      "plaintext_packets": 14,
+      "dot_packets": {
+        "172.31.99.53": 0,
+        "172.31.99.54": 0,
+        "172.31.99.55": 0,
+        "172.31.99.56": 0,
+        "172.31.99.57": 0,
+        "172.31.99.58": 0
+      },
+      "sibling_packets": 0,
+      "ca_dns_packets": 36,
+      "http_proof_log": [
+        "2026-10-16T20:50:38+00:00 host=baseline-wrong-name-20261016t205028z-e7f33c.probes.wrong-name.test status=200 \"GET /.well-known/acme-challenge/zs0Dx2EZBEk3rTete_qBw9vGQBEEUQB5arMfgY9sbJk HTTP/1.1\"",
+        "2026-10-16T20:50:38+00:00 host=baseline-wrong-name-20261016t205028z-e7f33c.probes.wrong-name.test status=200 \"GET /.well-known/acme-challenge/zs0Dx2EZBEk3rTete_qBw9vGQBEEUQB5arMfgY9sbJk HTTP/1.1\"",
+        "2026-10-16T20:50:38+00:00 host=baseline-wrong-name-20261016t205028z-e7f33c.probes.wrong-name.test status=200 \"GET /.well-known/acme-challenge/zs0Dx2EZBEk3rTete_qBw9vGQBEEUQB5arMfgY9sbJk HTTP/1.1\""
+      ],
+      "client_state": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/baseline-wrong-name"
+    },
+    {
+      "case": "baseline-plaintext",
+      "mode": "baseline",
+      "domain": "baseline-plaintext-20261016t205028z-e7f33c.probes.plaintext.test",
+      "expected": "issue",
+      "reason": "accept",
+      "passed": true,
+      "checks": {
+        "fresh_account": true,
+        "ca_used_hickory": true,
+        "transport": true,
+        "certificate_outcome": true,
+        "http_proof": true
+      },
+      "client_exit": 0,
+      "certificate_saved": true,
+      "chain_verified": true,
+      "connect_timeout_ms": null,
+      "plaintext_packets": 14,
+      "dot_packets": {
+        "172.31.99.53": 0,
+        "172.31.99.54": 0,
+        "172.31.99.55": 0,
+        "172.31.99.56": 0,
+        "172.31.99.57": 0,
+        "172.31.99.58": 0
+      },
+      "sibling_packets": 0,
+      "ca_dns_packets": 36,
+      "http_proof_log": [
+        "2026-10-16T20:50:44+00:00 host=baseline-plaintext-20261016t205028z-e7f33c.probes.plaintext.test status=200 \"GET /.well-known/acme-challenge/5kX8ndblqp_qOAO6xxFthKAnaIHq12mPKf1yZBxF4H4 HTTP/1.1\"",
+        "2026-10-16T20:50:44+00:00 host=baseline-plaintext-20261016t205028z-e7f33c.probes.plaintext.test status=200 \"GET /.well-known/acme-challenge/5kX8ndblqp_qOAO6xxFthKAnaIHq12mPKf1yZBxF4H4 HTTP/1.1\"",
+        "2026-10-16T20:50:44+00:00 host=baseline-plaintext-20261016t205028z-e7f33c.probes.plaintext.test status=200 \"GET /.well-known/acme-challenge/5kX8ndblqp_qOAO6xxFthKAnaIHq12mPKf1yZBxF4H4 HTTP/1.1\""
+      ],
+      "client_state": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/baseline-plaintext"
+    },
+    {
+      "case": "strict-valid",
+      "mode": "strict",
+      "domain": "strict-valid-20261016t205028z-e7f33c.probes.valid.test",
+      "expected": "issue",
+      "reason": "accept",
+      "passed": true,
+      "checks": {
+        "fresh_account": true,
+        "ca_used_hickory": true,
+        "transport": true,
+        "certificate_outcome": true,
+        "http_proof": true
+      },
+      "client_exit": 0,
+      "certificate_saved": true,
+      "chain_verified": true,
+      "connect_timeout_ms": 500,
+      "plaintext_packets": 0,
+      "dot_packets": {
+        "172.31.99.53": 28,
+        "172.31.99.54": 0,
+        "172.31.99.55": 0,
+        "172.31.99.56": 0,
+        "172.31.99.57": 0,
+        "172.31.99.58": 0
+      },
+      "sibling_packets": 0,
+      "ca_dns_packets": 36,
+      "http_proof_log": [
+        "2026-10-16T20:50:51+00:00 host=strict-valid-20261016t205028z-e7f33c.probes.valid.test status=200 \"GET /.well-known/acme-challenge/t5_k_ULlXTq2EYsURXWpdTtUm4wySjK43qjaMLOu7jk HTTP/1.1\"",
+        "2026-10-16T20:50:51+00:00 host=strict-valid-20261016t205028z-e7f33c.probes.valid.test status=200 \"GET /.well-known/acme-challenge/t5_k_ULlXTq2EYsURXWpdTtUm4wySjK43qjaMLOu7jk HTTP/1.1\"",
+        "2026-10-16T20:50:51+00:00 host=strict-valid-20261016t205028z-e7f33c.probes.valid.test status=200 \"GET /.well-known/acme-challenge/t5_k_ULlXTq2EYsURXWpdTtUm4wySjK43qjaMLOu7jk HTTP/1.1\""
+      ],
+      "client_state": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/strict-valid"
+    },
+    {
+      "case": "strict-wrong-name",
+      "mode": "strict",
+      "domain": "strict-wrong-name-20261016t205028z-e7f33c.probes.wrong-name.test",
+      "expected": "reject",
+      "reason": "hostname",
+      "passed": true,
+      "checks": {
+        "fresh_account": true,
+        "ca_used_hickory": true,
+        "transport": true,
+        "certificate_outcome": true,
+        "no_http_proof_fetch": true,
+        "dns_failure_observed": true,
+        "specific_tls_failure": true
+      },
+      "client_exit": 1,
+      "certificate_saved": false,
+      "chain_verified": false,
+      "connect_timeout_ms": 500,
+      "plaintext_packets": 0,
+      "dot_packets": {
+        "172.31.99.53": 0,
+        "172.31.99.54": 42,
+        "172.31.99.55": 0,
+        "172.31.99.56": 0,
+        "172.31.99.57": 0,
+        "172.31.99.58": 0
+      },
+      "sibling_packets": 0,
+      "ca_dns_packets": 36,
+      "http_proof_log": [],
+      "client_state": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/strict-wrong-name"
+    },
+    {
+      "case": "strict-untrusted",
+      "mode": "strict",
+      "domain": "strict-untrusted-20261016t205028z-e7f33c.probes.untrusted.test",
+      "expected": "reject",
+      "reason": "issuer",
+      "passed": true,
+      "checks": {
+        "fresh_account": true,
+        "ca_used_hickory": true,
+        "transport": true,
+        "certificate_outcome": true,
+        "no_http_proof_fetch": true,
+        "dns_failure_observed": true,
+        "specific_tls_failure": true
+      },
+      "client_exit": 1,
+      "certificate_saved": false,
+      "chain_verified": false,
+      "connect_timeout_ms": 500,
+      "plaintext_packets": 0,
+      "dot_packets": {
+        "172.31.99.53": 0,
+        "172.31.99.54": 0,
+        "172.31.99.55": 42,
+        "172.31.99.56": 0,
+        "172.31.99.57": 0,
+        "172.31.99.58": 0
+      },
+      "sibling_packets": 0,
+      "ca_dns_packets": 36,
+      "http_proof_log": [],
+      "client_state": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/strict-untrusted"
+    },
+    {
+      "case": "strict-expired",
+      "mode": "strict",
+      "domain": "strict-expired-20261016t205028z-e7f33c.probes.expired.test",
+      "expected": "reject",
+      "reason": "expired",
+      "passed": true,
+      "checks": {
+        "fresh_account": true,
+        "ca_used_hickory": true,
+        "transport": true,
+        "certificate_outcome": true,
+        "no_http_proof_fetch": true,
+        "dns_failure_observed": true,
+        "specific_tls_failure": true
+      },
+      "client_exit": 1,
+      "certificate_saved": false,
+      "chain_verified": false,
+      "connect_timeout_ms": 500,
+      "plaintext_packets": 0,
+      "dot_packets": {
+        "172.31.99.53": 0,
+        "172.31.99.54": 0,
+        "172.31.99.55": 0,
+        "172.31.99.56": 42,
+        "172.31.99.57": 0,
+        "172.31.99.58": 0
+      },
+      "sibling_packets": 0,
+      "ca_dns_packets": 36,
+      "http_proof_log": [],
+      "client_state": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/strict-expired"
+    },
+    {
+      "case": "strict-wrong-anchor",
+      "mode": "wrong-anchor",
+      "domain": "strict-wrong-anchor-20261016t205028z-e7f33c.probes.valid.test",
+      "expected": "reject",
+      "reason": "issuer",
+      "passed": true,
+      "checks": {
+        "fresh_account": true,
+        "ca_used_hickory": true,
+        "transport": true,
+        "certificate_outcome": true,
+        "no_http_proof_fetch": true,
+        "dns_failure_observed": true,
+        "specific_tls_failure": true
+      },
+      "client_exit": 1,
+      "certificate_saved": false,
+      "chain_verified": false,
+      "connect_timeout_ms": 500,
+      "plaintext_packets": 0,
+      "dot_packets": {
+        "172.31.99.53": 42,
+        "172.31.99.54": 0,
+        "172.31.99.55": 0,
+        "172.31.99.56": 0,
+        "172.31.99.57": 0,
+        "172.31.99.58": 0
+      },
+      "sibling_packets": 0,
+      "ca_dns_packets": 36,
+      "http_proof_log": [],
+      "client_state": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/strict-wrong-anchor"
+    },
+    {
+      "case": "strict-plaintext",
+      "mode": "strict",
+      "domain": "strict-plaintext-20261016t205028z-e7f33c.probes.plaintext.test",
+      "expected": "reject",
+      "reason": "no_tls",
+      "passed": true,
+      "checks": {
+        "fresh_account": true,
+        "ca_used_hickory": true,
+        "transport": true,
+        "certificate_outcome": true,
+        "no_http_proof_fetch": true,
+        "dns_failure_observed": true,
+        "specific_tls_failure": true
+      },
+      "client_exit": 1,
+      "certificate_saved": false,
+      "chain_verified": false,
+      "connect_timeout_ms": 500,
+      "plaintext_packets": 0,
+      "dot_packets": {
+        "172.31.99.53": 0,
+        "172.31.99.54": 0,
+        "172.31.99.55": 0,
+        "172.31.99.56": 0,
+        "172.31.99.57": 0,
+        "172.31.99.58": 6
+      },
+      "sibling_packets": 0,
+      "ca_dns_packets": 36,
+      "http_proof_log": [],
+      "client_state": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/strict-plaintext"
+    },
+    {
+      "case": "strict-backup",
+      "mode": "strict",
+      "domain": "strict-backup-20261016t205028z-e7f33c.probes.multi.test",
+      "expected": "issue",
+      "reason": "accept",
+      "passed": true,
+      "checks": {
+        "fresh_account": true,
+        "ca_used_hickory": true,
+        "transport": true,
+        "certificate_outcome": true,
+        "http_proof": true,
+        "approved_backup_used": true
+      },
+      "client_exit": 0,
+      "certificate_saved": true,
+      "chain_verified": true,
+      "connect_timeout_ms": 500,
+      "plaintext_packets": 0,
+      "dot_packets": {
+        "172.31.99.53": 24,
+        "172.31.99.54": 0,
+        "172.31.99.55": 0,
+        "172.31.99.56": 0,
+        "172.31.99.57": 30,
+        "172.31.99.58": 0
+      },
+      "sibling_packets": 0,
+      "ca_dns_packets": 36,
+      "http_proof_log": [
+        "2026-10-16T20:51:28+00:00 host=strict-backup-20261016t205028z-e7f33c.probes.multi.test status=200 \"GET /.well-known/acme-challenge/xdW_zm4w36D0I4VNtusbxfSox9H4WakMskt8UphlqXc HTTP/1.1\"",
+        "2026-10-16T20:51:28+00:00 host=strict-backup-20261016t205028z-e7f33c.probes.multi.test status=200 \"GET /.well-known/acme-challenge/xdW_zm4w36D0I4VNtusbxfSox9H4WakMskt8UphlqXc HTTP/1.1\"",
+        "2026-10-16T20:51:28+00:00 host=strict-backup-20261016t205028z-e7f33c.probes.multi.test status=200 \"GET /.well-known/acme-challenge/xdW_zm4w36D0I4VNtusbxfSox9H4WakMskt8UphlqXc HTTP/1.1\""
+      ],
+      "client_state": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/strict-backup"
+    },
+    {
+      "case": "strict-all-down",
+      "mode": "strict",
+      "domain": "strict-all-down-20261016t205028z-e7f33c.probes.multi.test",
+      "expected": "reject",
+      "reason": "unavailable",
+      "passed": true,
+      "checks": {
+        "fresh_account": true,
+        "ca_used_hickory": true,
+        "transport": true,
+        "certificate_outcome": true,
+        "no_http_proof_fetch": true,
+        "dns_failure_observed": true
+      },
+      "client_exit": 1,
+      "certificate_saved": false,
+      "chain_verified": false,
+      "connect_timeout_ms": 500,
+      "plaintext_packets": 0,
+      "dot_packets": {
+        "172.31.99.53": 24,
+        "172.31.99.54": 0,
+        "172.31.99.55": 0,
+        "172.31.99.56": 0,
+        "172.31.99.57": 24,
+        "172.31.99.58": 0
+      },
+      "sibling_packets": 0,
+      "ca_dns_packets": 36,
+      "http_proof_log": [],
+      "client_state": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/strict-all-down"
+    },
+    {
+      "case": "strict-insecure-sibling",
+      "mode": "strict",
+      "domain": "strict-insecure-sibling-20261016t205028z-e7f33c.probes.mixed.test",
+      "expected": "reject",
+      "reason": "unavailable",
+      "passed": true,
+      "checks": {
+        "fresh_account": true,
+        "ca_used_hickory": true,
+        "transport": true,
+        "certificate_outcome": true,
+        "no_http_proof_fetch": true,
+        "dns_failure_observed": true
+      },
+      "client_exit": 1,
+      "certificate_saved": false,
+      "chain_verified": false,
+      "connect_timeout_ms": 500,
+      "plaintext_packets": 0,
+      "dot_packets": {
+        "172.31.99.53": 24,
+        "172.31.99.54": 0,
+        "172.31.99.55": 0,
+        "172.31.99.56": 0,
+        "172.31.99.57": 0,
+        "172.31.99.58": 0
+      },
+      "sibling_packets": 0,
+      "ca_dns_packets": 36,
+      "http_proof_log": [],
+      "client_state": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/strict-insecure-sibling"
+    },
+    {
+      "case": "strict-missing-proof",
+      "mode": "strict",
+      "domain": "strict-missing-proof-20261016t205028z-e7f33c.probes.valid.test",
+      "expected": "reject",
+      "reason": "http404",
+      "passed": true,
+      "checks": {
+        "fresh_account": true,
+        "ca_used_hickory": true,
+        "transport": true,
+        "certificate_outcome": true,
+        "missing_proof_404": true,
+        "authenticated_dns_succeeded": true
+      },
+      "client_exit": 1,
+      "certificate_saved": false,
+      "chain_verified": false,
+      "connect_timeout_ms": 500,
+      "plaintext_packets": 0,
+      "dot_packets": {
+        "172.31.99.53": 26,
+        "172.31.99.54": 0,
+        "172.31.99.55": 0,
+        "172.31.99.56": 0,
+        "172.31.99.57": 0,
+        "172.31.99.58": 0
+      },
+      "sibling_packets": 0,
+      "ca_dns_packets": 36,
+      "http_proof_log": [
+        "2026-10-16T20:59:00+00:00 host=strict-missing-proof-20261016t205028z-e7f33c.probes.valid.test status=404 \"GET /.well-known/acme-challenge/X1-lhp6bEVvs6weImAPfJWXGEKWmdVaw-uc6hJZ1PTs HTTP/1.1\"",
+        "2026-10-16T20:59:00+00:00 host=strict-missing-proof-20261016t205028z-e7f33c.probes.valid.test status=404 \"GET /.well-known/acme-challenge/X1-lhp6bEVvs6weImAPfJWXGEKWmdVaw-uc6hJZ1PTs HTTP/1.1\"",
+        "2026-10-16T20:59:00+00:00 host=strict-missing-proof-20261016t205028z-e7f33c.probes.valid.test status=404 \"GET /.well-known/acme-challenge/X1-lhp6bEVvs6weImAPfJWXGEKWmdVaw-uc6hJZ1PTs HTTP/1.1\""
+      ],
+      "client_state": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/strict-missing-proof"
+    },
+    {
+      "case": "strict-web-down",
+      "mode": "strict",
+      "domain": "strict-web-down-20261016t205028z-e7f33c.probes.valid.test",
+      "expected": "reject",
+      "reason": "httpdown",
+      "passed": true,
+      "checks": {
+        "fresh_account": true,
+        "ca_used_hickory": true,
+        "transport": true,
+        "certificate_outcome": true,
+        "web_failure": true,
+        "authenticated_dns_succeeded": true
+      },
+      "client_exit": 1,
+      "certificate_saved": false,
+      "chain_verified": false,
+      "connect_timeout_ms": 500,
+      "plaintext_packets": 0,
+      "dot_packets": {
+        "172.31.99.53": 25,
+        "172.31.99.54": 0,
+        "172.31.99.55": 0,
+        "172.31.99.56": 0,
+        "172.31.99.57": 0,
+        "172.31.99.58": 0
+      },
+      "sibling_packets": 0,
+      "ca_dns_packets": 36,
+      "http_proof_log": [],
+      "client_state": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/strict-web-down"
+    },
+    {
+      "case": "strict-missing-domain",
+      "mode": "strict",
+      "domain": "missing-20261016t205028z-e7f33c.valid.test",
+      "expected": "reject",
+      "reason": "nxdomain",
+      "passed": true,
+      "checks": {
+        "fresh_account": true,
+        "ca_used_hickory": true,
+        "transport": true,
+        "certificate_outcome": true,
+        "no_http_proof_fetch": true,
+        "dns_failure_observed": true
+      },
+      "client_exit": 1,
+      "certificate_saved": false,
+      "chain_verified": false,
+      "connect_timeout_ms": 500,
+      "plaintext_packets": 0,
+      "dot_packets": {
+        "172.31.99.53": 26,
+        "172.31.99.54": 0,
+        "172.31.99.55": 0,
+        "172.31.99.56": 0,
+        "172.31.99.57": 0,
+        "172.31.99.58": 0
+      },
+      "sibling_packets": 0,
+      "ca_dns_packets": 36,
+      "http_proof_log": [],
+      "client_state": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/strict-missing-domain"
+    },
+    {
+      "case": "strict-protected-cname",
+      "mode": "strict",
+      "domain": "c-20261016t205028z-e7f33c.alias.valid.test",
+      "expected": "issue",
+      "reason": "accept",
+      "passed": true,
+      "checks": {
+        "fresh_account": true,
+        "ca_used_hickory": true,
+        "transport": true,
+        "certificate_outcome": true,
+        "http_proof": true
+      },
+      "client_exit": 0,
+      "certificate_saved": true,
+      "chain_verified": true,
+      "connect_timeout_ms": 500,
+      "plaintext_packets": 0,
+      "dot_packets": {
+        "172.31.99.53": 27,
+        "172.31.99.54": 0,
+        "172.31.99.55": 0,
+        "172.31.99.56": 0,
+        "172.31.99.57": 20,
+        "172.31.99.58": 0
+      },
+      "sibling_packets": 0,
+      "ca_dns_packets": 36,
+      "http_proof_log": [
+        "2026-10-16T20:59:21+00:00 host=c-20261016t205028z-e7f33c.alias.valid.test status=200 \"GET /.well-known/acme-challenge/zvNuypjbWMNAlgV-t9M0v9eG_oKyxiwRzNF5rTXiMJw HTTP/1.1\"",
+        "2026-10-16T20:59:21+00:00 host=c-20261016t205028z-e7f33c.alias.valid.test status=200 \"GET /.well-known/acme-challenge/zvNuypjbWMNAlgV-t9M0v9eG_oKyxiwRzNF5rTXiMJw HTTP/1.1\"",
+        "2026-10-16T20:59:21+00:00 host=c-20261016t205028z-e7f33c.alias.valid.test status=200 \"GET /.well-known/acme-challenge/zvNuypjbWMNAlgV-t9M0v9eG_oKyxiwRzNF5rTXiMJw HTTP/1.1\""
+      ],
+      "client_state": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/strict-protected-cname"
+    },
+    {
+      "case": "strict-cname-escape",
+      "mode": "strict",
+      "domain": "c-20261016t205028z-e7f33c.escape.valid.test",
+      "expected": "reject",
+      "reason": "policy",
+      "passed": true,
+      "checks": {
+        "fresh_account": true,
+        "ca_used_hickory": true,
+        "transport": true,
+        "certificate_outcome": true,
+        "no_http_proof_fetch": true,
+        "dns_failure_observed": true
+      },
+      "client_exit": 1,
+      "certificate_saved": false,
+      "chain_verified": false,
+      "connect_timeout_ms": 500,
+      "plaintext_packets": 0,
+      "dot_packets": {
+        "172.31.99.53": 25,
+        "172.31.99.54": 0,
+        "172.31.99.55": 0,
+        "172.31.99.56": 0,
+        "172.31.99.57": 0,
+        "172.31.99.58": 0
+      },
+      "sibling_packets": 0,
+      "ca_dns_packets": 36,
+      "http_proof_log": [],
+      "client_state": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/strict-cname-escape"
+    },
+    {
+      "case": "strict-recovered",
+      "mode": "strict",
+      "domain": "strict-recovered-20261016t205028z-e7f33c.probes.valid.test",
+      "expected": "issue",
+      "reason": "accept",
+      "passed": true,
+      "checks": {
+        "fresh_account": true,
+        "ca_used_hickory": true,
+        "transport": true,
+        "certificate_outcome": true,
+        "http_proof": true
+      },
+      "client_exit": 0,
+      "certificate_saved": true,
+      "chain_verified": true,
+      "connect_timeout_ms": 500,
+      "plaintext_packets": 0,
+      "dot_packets": {
+        "172.31.99.53": 27,
+        "172.31.99.54": 0,
+        "172.31.99.55": 0,
+        "172.31.99.56": 0,
+        "172.31.99.57": 0,
+        "172.31.99.58": 0
+      },
+      "sibling_packets": 0,
+      "ca_dns_packets": 36,
+      "http_proof_log": [
+        "2026-10-16T20:59:34+00:00 host=strict-recovered-20261016t205028z-e7f33c.probes.valid.test status=200 \"GET /.well-known/acme-challenge/tUGEQuvoYCAIFERSDEdxpfa3HMNgYjyBZ5MmkMZMBOw HTTP/1.1\"",
+        "2026-10-16T20:59:34+00:00 host=strict-recovered-20261016t205028z-e7f33c.probes.valid.test status=200 \"GET /.well-known/acme-challenge/tUGEQuvoYCAIFERSDEdxpfa3HMNgYjyBZ5MmkMZMBOw HTTP/1.1\"",
+        "2026-10-16T20:59:34+00:00 host=strict-recovered-20261016t205028z-e7f33c.probes.valid.test status=200 \"GET /.well-known/acme-challenge/tUGEQuvoYCAIFERSDEdxpfa3HMNgYjyBZ5MmkMZMBOw HTTP/1.1\""
+      ],
+      "client_state": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/strict-recovered"
+    },
+    {
+      "case": "opportunistic-valid",
+      "mode": "opportunistic",
+      "domain": "opportunistic-valid-20261016t205028z-e7f33c.probes.valid.test",
+      "expected": "issue",
+      "reason": "accept",
+      "passed": true,
+      "checks": {
+        "fresh_account": true,
+        "ca_used_hickory": true,
+        "transport": true,
+        "certificate_outcome": true,
+        "http_proof": true
+      },
+      "client_exit": 0,
+      "certificate_saved": true,
+      "chain_verified": true,
+      "connect_timeout_ms": 500,
+      "plaintext_packets": 0,
+      "dot_packets": {
+        "172.31.99.53": 27,
+        "172.31.99.54": 0,
+        "172.31.99.55": 0,
+        "172.31.99.56": 0,
+        "172.31.99.57": 0,
+        "172.31.99.58": 0
+      },
+      "sibling_packets": 0,
+      "ca_dns_packets": 36,
+      "http_proof_log": [
+        "2026-10-16T20:59:40+00:00 host=opportunistic-valid-20261016t205028z-e7f33c.probes.valid.test status=200 \"GET /.well-known/acme-challenge/DkF-Ca4MYeGdW7eOEL-TCkIZiriNcnjG25vKbqrJjhA HTTP/1.1\"",
+        "2026-10-16T20:59:40+00:00 host=opportunistic-valid-20261016t205028z-e7f33c.probes.valid.test status=200 \"GET /.well-known/acme-challenge/DkF-Ca4MYeGdW7eOEL-TCkIZiriNcnjG25vKbqrJjhA HTTP/1.1\"",
+        "2026-10-16T20:59:40+00:00 host=opportunistic-valid-20261016t205028z-e7f33c.probes.valid.test status=200 \"GET /.well-known/acme-challenge/DkF-Ca4MYeGdW7eOEL-TCkIZiriNcnjG25vKbqrJjhA HTTP/1.1\""
+      ],
+      "client_state": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/opportunistic-valid"
+    },
+    {
+      "case": "opportunistic-wrong-name",
+      "mode": "opportunistic",
+      "domain": "opportunistic-wrong-name-20261016t205028z-e7f33c.probes.wrong-name.test",
+      "expected": "reject",
+      "reason": "hostname",
+      "passed": true,
+      "checks": {
+        "fresh_account": true,
+        "ca_used_hickory": true,
+        "transport": true,
+        "certificate_outcome": true,
+        "no_http_proof_fetch": true,
+        "dns_failure_observed": true,
+        "specific_tls_failure": true
+      },
+      "client_exit": 1,
+      "certificate_saved": false,
+      "chain_verified": false,
+      "connect_timeout_ms": 500,
+      "plaintext_packets": 0,
+      "dot_packets": {
+        "172.31.99.53": 0,
+        "172.31.99.54": 42,
+        "172.31.99.55": 0,
+        "172.31.99.56": 0,
+        "172.31.99.57": 0,
+        "172.31.99.58": 0
+      },
+      "sibling_packets": 0,
+      "ca_dns_packets": 36,
+      "http_proof_log": [],
+      "client_state": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/opportunistic-wrong-name"
+    },
+    {
+      "case": "opportunistic-plaintext",
+      "mode": "opportunistic",
+      "domain": "opportunistic-plaintext-20261016t205028z-e7f33c.probes.plaintext.test",
+      "expected": "reject",
+      "reason": "no_tls",
+      "passed": true,
+      "checks": {
+        "fresh_account": true,
+        "ca_used_hickory": true,
+        "transport": true,
+        "certificate_outcome": true,
+        "no_http_proof_fetch": true,
+        "dns_failure_observed": true,
+        "specific_tls_failure": true
+      },
+      "client_exit": 1,
+      "certificate_saved": false,
+      "chain_verified": false,
+      "connect_timeout_ms": 500,
+      "plaintext_packets": 0,
+      "dot_packets": {
+        "172.31.99.53": 0,
+        "172.31.99.54": 0,
+        "172.31.99.55": 0,
+        "172.31.99.56": 0,
+        "172.31.99.57": 0,
+        "172.31.99.58": 6
+      },
+      "sibling_packets": 0,
+      "ca_dns_packets": 36,
+      "http_proof_log": [],
+      "client_state": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/opportunistic-plaintext"
+    }
+  ],
+  "total": 21,
+  "requested_total": 21,
+  "passed": 21,
+  "independent_controls": 21,
+  "scope": "Fresh Pebble HTTP-01 orders using static local zone bindings. No authenticated referral, CAA-policy or complete Crypto-DV claim."
+}

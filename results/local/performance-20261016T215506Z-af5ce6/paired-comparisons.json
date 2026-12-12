@@ -1,0 +1,80 @@
+[
+  {
+    "workload": "cold",
+    "mode": "opportunistic",
+    "paired_repeats": 9,
+    "latency_change_percent_median": 54.977006394297256,
+    "latency_change_percent_min": -2.7145989229304557,
+    "latency_change_percent_max": 165.0913937165396,
+    "resolver_cpu_change_percent_median": null,
+    "resolver_cpu_change_percent_min": null,
+    "resolver_cpu_change_percent_max": null,
+    "resolver_memory_delta_mib_median": 0.12890625,
+    "authorities_cpu_delta_ms_per_1000_median": null
+  },
+  {
+    "workload": "cold",
+    "mode": "authenticated",
+    "paired_repeats": 9,
+    "latency_change_percent_median": 80.87432066193078,
+    "latency_change_percent_min": 1.4714941494879064,
+    "latency_change_percent_max": 147.68684674186875,
+    "resolver_cpu_change_percent_median": null,
+    "resolver_cpu_change_percent_min": null,
+    "resolver_cpu_change_percent_max": null,
+    "resolver_memory_delta_mib_median": 0.28125,
+    "authorities_cpu_delta_ms_per_1000_median": null
+  },
+  {
+    "workload": "cached",
+    "mode": "opportunistic",
+    "paired_repeats": 3,
+    "latency_change_percent_median": 1.4883773089509722,
+    "latency_change_percent_min": 0.9742747656288797,
+    "latency_change_percent_max": 1.5774780388558174,
+    "resolver_cpu_change_percent_median": 3.147304065395695,
+    "resolver_cpu_change_percent_min": -2.0513796729395684,
+    "resolver_cpu_change_percent_max": 4.86196371617682,
+    "resolver_memory_delta_mib_median": -0.2416487068965516,
+    "authorities_cpu_delta_ms_per_1000_median": 0.7043749999999998
+  },
+  {
+    "workload": "cached",
+    "mode": "authenticated",
+    "paired_repeats": 3,
+    "latency_change_percent_median": -0.6675421245246782,
+    "latency_change_percent_min": -0.9283634735616442,
+    "latency_change_percent_max": 1.4889387213188332,
+    "resolver_cpu_change_percent_median": 0.7659292820394015,
+    "resolver_cpu_change_percent_min": 0.15065810943108993,
+    "resolver_cpu_change_percent_max": 3.515552659556209,
+    "resolver_memory_delta_mib_median": -0.23154633620689635,
+    "authorities_cpu_delta_ms_per_1000_median": 0.9143749999999997
+  },
+  {
+    "workload": "unique",
+    "mode": "opportunistic",
+    "paired_repeats": 3,
+    "latency_change_percent_median": -11.106818808140762,
+    "latency_change_percent_min": -11.117227260043517,
+    "latency_change_percent_max": -9.901889559997857,
+    "resolver_cpu_change_percent_median": -18.999266536218517,
+    "resolver_cpu_change_percent_min": -21.24292765494058,
+    "resolver_cpu_change_percent_max": -15.967114114269677,
+    "resolver_memory_delta_mib_median": -0.0022321428571423496,
+    "authorities_cpu_delta_ms_per_1000_median": -53.604375000000005
+  },
+  {
+    "workload": "unique",
+    "mode": "authenticated",
+    "paired_repeats": 3,
+    "latency_change_percent_median": -10.997466671695545,
+    "latency_change_percent_min": -11.289491920279016,
+    "latency_change_percent_max": -7.662886542839309,
+    "resolver_cpu_change_percent_median": -16.108011126093846,
+    "resolver_cpu_change_percent_min": -17.324335915604017,
+    "resolver_cpu_change_percent_max": -15.845998453356058,
+    "resolver_memory_delta_mib_median": 0.15528305880541904,
+    "authorities_cpu_delta_ms_per_1000_median": -40.62687500000004
+  }
+]

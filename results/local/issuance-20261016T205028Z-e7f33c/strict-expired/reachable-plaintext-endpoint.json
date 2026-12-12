@@ -1,0 +1,21 @@
+{
+  "command": [
+    "dig",
+    "-r",
+    "@127.0.0.1",
+    "-p",
+    "19634",
+    "strict-expired-20261016t205028z-e7f33c.probes.expired.test",
+    "A",
+    "+tcp",
+    "+time=3",
+    "+tries=1",
+    "+noall",
+    "+answer",
+    "+comments"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 0.0129,
+  "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 15410\n;; flags: qr aa rd; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n;; WARNING: recursion requested but not available\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: 8381df5033397edc (echoed)\n;; ANSWER SECTION:\nstrict-expired-20261016t205028z-e7f33c.probes.expired.test. 30 IN A 172.31.99.20\n\n",
+  "stderr": ""
+}

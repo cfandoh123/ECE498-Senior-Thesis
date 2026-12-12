@@ -1,0 +1,44 @@
+[
+  {
+    "command": [
+      "dig",
+      "-r",
+      "@127.0.0.1",
+      "-p",
+      "19536",
+      "probe.plaintext.test",
+      "A",
+      "+notcp",
+      "+time=2",
+      "+tries=1",
+      "+noall",
+      "+answer",
+      "+comments"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.0105,
+    "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 52346\n;; flags: qr aa rd; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n;; WARNING: recursion requested but not available\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: 2ab3e9c5f208a1a9 (echoed)\n;; ANSWER SECTION:\nprobe.plaintext.test.\t30\tIN\tA\t192.0.2.20\n\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "dig",
+      "-r",
+      "@127.0.0.1",
+      "-p",
+      "19536",
+      "probe.plaintext.test",
+      "A",
+      "+tcp",
+      "+time=2",
+      "+tries=1",
+      "+noall",
+      "+answer",
+      "+comments"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.0095,
+    "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 2084\n;; flags: qr aa rd; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n;; WARNING: recursion requested but not available\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: 447f3f429184de42 (echoed)\n;; ANSWER SECTION:\nprobe.plaintext.test.\t30\tIN\tA\t192.0.2.20\n\n",
+    "stderr": ""
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "command": [
+    "docker",
+    "logs",
+    "--since",
+    "2026-10-16T20:58:57.413981363Z",
+    "2b06b6ed7986eeaa346a5f05992b3c500319f8b4d3227c116bad42e1c215c04b"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 0.0643,
+  "stdout": "2026-10-16T20:59:00+00:00 host=strict-missing-proof-20261016t205028z-e7f33c.probes.valid.test status=404 \"GET /.well-known/acme-challenge/X1-lhp6bEVvs6weImAPfJWXGEKWmdVaw-uc6hJZ1PTs HTTP/1.1\"\n2026-10-16T20:59:00+00:00 host=strict-missing-proof-20261016t205028z-e7f33c.probes.valid.test status=404 \"GET /.well-known/acme-challenge/X1-lhp6bEVvs6weImAPfJWXGEKWmdVaw-uc6hJZ1PTs HTTP/1.1\"\n2026-10-16T20:59:00+00:00 host=strict-missing-proof-20261016t205028z-e7f33c.probes.valid.test status=404 \"GET /.well-known/acme-challenge/X1-lhp6bEVvs6weImAPfJWXGEKWmdVaw-uc6hJZ1PTs HTTP/1.1\"\n",
+  "stderr": ""
+}

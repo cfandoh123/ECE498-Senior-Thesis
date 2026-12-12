@@ -1,0 +1,37 @@
+{
+  "mode": "opportunistic",
+  "case": "plaintext",
+  "ip": "172.31.98.58",
+  "qname": "a-20261016t150226z-5c8ea9.probes.plaintext.test",
+  "expected": "no_tls",
+  "query": {
+    "command": [
+      "dig",
+      "-r",
+      "@127.0.0.1",
+      "-p",
+      "19541",
+      "a-20261016t150226z-5c8ea9.probes.plaintext.test",
+      "A",
+      "+tcp",
+      "+time=5",
+      "+tries=1",
+      "+noall",
+      "+answer",
+      "+comments"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.0118,
+    "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 31930\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n",
+    "stderr": ""
+  },
+  "plaintext_packets": 0,
+  "dot_packets": 3,
+  "dns_status": "SERVFAIL",
+  "tls_error_logs": [
+    "2026-10-16T15:02:35.064209Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.58 expected_name=ns.plaintext.test error=io error: Connection refused (os error 111)",
+    "2026-10-16T15:02:35.064622Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.58 expected_name=ns.plaintext.test error=io error: Connection refused (os error 111)",
+    "2026-10-16T15:02:35.064997Z  WARN hickory_resolver::connection_provider: required authoritative DoT connection failed ip=172.31.98.58 expected_name=ns.plaintext.test error=io error: Connection refused (os error 111)"
+  ],
+  "passed": true
+}

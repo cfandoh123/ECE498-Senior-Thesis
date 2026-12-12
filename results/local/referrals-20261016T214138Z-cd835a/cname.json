@@ -1,0 +1,38 @@
+{
+  "case": "cname",
+  "mode": "strict",
+  "query": {
+    "command": [
+      "dig",
+      "-r",
+      "@127.0.0.1",
+      "-p",
+      "19740",
+      "alias.valid.test",
+      "A",
+      "+tcp",
+      "+time=8",
+      "+tries=1",
+      "+noall",
+      "+answer",
+      "+comments"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.0424,
+    "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 17523\n;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; ANSWER SECTION:\nalias.valid.test.\t30\tIN\tCNAME\tprobe.glueless.test.\nprobe.glueless.test.\t30\tIN\tA\t192.0.2.20\n\n",
+    "stderr": ""
+  },
+  "expected": "NOERROR",
+  "status": "NOERROR",
+  "passed": true,
+  "outbound_port53": 0,
+  "tls_packets": {
+    "40": 8,
+    "41": 14,
+    "53": 9,
+    "57": 11,
+    "60": 9
+  },
+  "forbidden_packets": {},
+  "kernel_drops": 0
+}

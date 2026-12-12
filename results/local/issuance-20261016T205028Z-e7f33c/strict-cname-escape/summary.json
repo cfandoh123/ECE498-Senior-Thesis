@@ -1,0 +1,33 @@
+{
+  "case": "strict-cname-escape",
+  "mode": "strict",
+  "domain": "c-20261016t205028z-e7f33c.escape.valid.test",
+  "expected": "reject",
+  "reason": "policy",
+  "passed": true,
+  "checks": {
+    "fresh_account": true,
+    "ca_used_hickory": true,
+    "transport": true,
+    "certificate_outcome": true,
+    "no_http_proof_fetch": true,
+    "dns_failure_observed": true
+  },
+  "client_exit": 1,
+  "certificate_saved": false,
+  "chain_verified": false,
+  "connect_timeout_ms": 500,
+  "plaintext_packets": 0,
+  "dot_packets": {
+    "172.31.99.53": 25,
+    "172.31.99.54": 0,
+    "172.31.99.55": 0,
+    "172.31.99.56": 0,
+    "172.31.99.57": 0,
+    "172.31.99.58": 0
+  },
+  "sibling_packets": 0,
+  "ca_dns_packets": 36,
+  "http_proof_log": [],
+  "client_state": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-issuance/clients/20261016T205028Z-e7f33c/strict-cname-escape"
+}

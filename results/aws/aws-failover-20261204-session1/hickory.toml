@@ -1,0 +1,29 @@
+listen_addrs_ipv4 = ["127.0.0.1"]
+listen_addrs_ipv6 = []
+listen_port = 5304
+
+disable_tls = true
+disable_quic = true
+drop_privileges = false
+
+directory = "/etc/ece498-failover"
+
+[[zones]]
+zone = "."
+zone_type = "External"
+
+[zones.stores]
+type = "recursor"
+roots = "root.hints"
+forced_encrypted_authoritatives = "servers.json"
+connect_timeout_ms = 300
+
+dnssec_policy = "SecurityUnaware"
+opportunistic_encryption = "disabled"
+
+allow_server = ["10.49.1.40/32", "10.49.1.41/32", "10.49.1.53/32", "10.49.1.54/32"]
+
+ns_cache_size = 1024
+response_cache_size = 4096
+recursion_limit = 24
+ns_recursion_limit = 24

@@ -1,0 +1,253 @@
+{
+  "settings": {
+    "port": 19941,
+    "count": 20,
+    "rate": 100.0,
+    "concurrency": 32,
+    "timeout": 8.0,
+    "prefix": "audit-measured",
+    "zone": "valid.test",
+    "unique": true,
+    "output": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/results/performance-20261016T215506Z-af5ce6/transport-audit/opportunistic/queries.json"
+  },
+  "summary": {
+    "attempted": 20,
+    "successful": 20,
+    "success_rate": 1.0,
+    "servfail": 0,
+    "timeouts": 0,
+    "malformed_or_io_errors": 0,
+    "elapsed_seconds": 0.19436741499521304,
+    "achieved_success_qps": 102.89790601213979,
+    "success_p50_ms": 3.045229495910462,
+    "success_p95_ms": 3.907043108483777,
+    "success_p99_ms": 4.469307820545509,
+    "all_outcomes_p50_ms": 3.045229495910462,
+    "scheduled_p95_ms": 4.751069792837371,
+    "send_lag_p95_ms": 1.153652738139499,
+    "generator_cpu_seconds": 0.148117,
+    "generator_peak_rss_kib": 35272
+  },
+  "samples": [
+    {
+      "index": 0,
+      "name": "audit-measured-0.probes.valid.test",
+      "rcode": 0,
+      "success": true,
+      "service_ms": 2.0801920036319643,
+      "scheduled_ms": 2.5919809995684773,
+      "send_lag_ms": 0.511788995936513,
+      "error": null,
+      "offset_seconds": 0.000511788995936513
+    },
+    {
+      "index": 1,
+      "name": "audit-measured-1.probes.valid.test",
+      "rcode": 0,
+      "success": true,
+      "service_ms": 1.6438209859188646,
+      "scheduled_ms": 2.4311099987244233,
+      "send_lag_ms": 0.7872890128055587,
+      "error": null,
+      "offset_seconds": 0.01078728900756687
+    },
+    {
+      "index": 2,
+      "name": "audit-measured-2.probes.valid.test",
+      "rcode": 0,
+      "success": true,
+      "service_ms": 2.0098270033486187,
+      "scheduled_ms": 2.6951909967465326,
+      "send_lag_ms": 0.6853639933979139,
+      "error": null,
+      "offset_seconds": 0.02068536399747245
+    },
+    {
+      "index": 3,
+      "name": "audit-measured-3.probes.valid.test",
+      "rcode": 0,
+      "success": true,
+      "service_ms": 2.116274001309648,
+      "scheduled_ms": 3.051642997888848,
+      "send_lag_ms": 0.9353689965792,
+      "error": null,
+      "offset_seconds": 0.030935368995415047
+    },
+    {
+      "index": 4,
+      "name": "audit-measured-4.probes.valid.test",
+      "rcode": 0,
+      "success": true,
+      "service_ms": 2.0413449965417385,
+      "scheduled_ms": 2.3854890023358166,
+      "send_lag_ms": 0.3441440057940781,
+      "error": null,
+      "offset_seconds": 0.040344143999391235
+    },
+    {
+      "index": 5,
+      "name": "audit-measured-5.probes.valid.test",
+      "rcode": 0,
+      "success": true,
+      "service_ms": 2.8385690093273297,
+      "scheduled_ms": 3.553424001438543,
+      "send_lag_ms": 0.7148549921112135,
+      "error": null,
+      "offset_seconds": 0.0507148549950216
+    },
+    {
+      "index": 6,
+      "name": "audit-measured-6.probes.valid.test",
+      "rcode": 0,
+      "success": true,
+      "service_ms": 2.872359997127205,
+      "scheduled_ms": 3.7300719995982945,
+      "send_lag_ms": 0.8577120024710894,
+      "error": null,
+      "offset_seconds": 0.06085771200014278
+    },
+    {
+      "index": 7,
+      "name": "audit-measured-7.probes.valid.test",
+      "rcode": 0,
+      "success": true,
+      "service_ms": 3.2626480096951127,
+      "scheduled_ms": 4.411005997098982,
+      "send_lag_ms": 1.1483579874038696,
+      "error": null,
+      "offset_seconds": 0.07114835799438879
+    },
+    {
+      "index": 8,
+      "name": "audit-measured-8.probes.valid.test",
+      "rcode": 0,
+      "success": true,
+      "service_ms": 3.1894090061541647,
+      "scheduled_ms": 3.9777199999662116,
+      "send_lag_ms": 0.788310993812047,
+      "error": null,
+      "offset_seconds": 0.08078831099555828
+    },
+    {
+      "index": 9,
+      "name": "audit-measured-9.probes.valid.test",
+      "rcode": 0,
+      "success": true,
+      "service_ms": 3.1242549885064363,
+      "scheduled_ms": 3.500888997223228,
+      "send_lag_ms": 0.37663400871679187,
+      "error": null,
+      "offset_seconds": 0.09037663400522433
+    },
+    {
+      "index": 10,
+      "name": "audit-measured-10.probes.valid.test",
+      "rcode": 0,
+      "success": true,
+      "service_ms": 3.556064999429509,
+      "scheduled_ms": 4.3684429983841255,
+      "send_lag_ms": 0.8123779989546165,
+      "error": null,
+      "offset_seconds": 0.10081237800477538
+    },
+    {
+      "index": 11,
+      "name": "audit-measured-11.probes.valid.test",
+      "rcode": 0,
+      "success": true,
+      "service_ms": 2.9662040033144876,
+      "scheduled_ms": 3.7059669994050637,
+      "send_lag_ms": 0.739762996090576,
+      "error": null,
+      "offset_seconds": 0.11073976299667265
+    },
+    {
+      "index": 12,
+      "name": "audit-measured-12.probes.valid.test",
+      "rcode": 0,
+      "success": true,
+      "service_ms": 4.609873998560943,
+      "scheduled_ms": 5.751055010478012,
+      "send_lag_ms": 1.1411810119170696,
+      "error": null,
+      "offset_seconds": 0.12114118100726046
+    },
+    {
+      "index": 13,
+      "name": "audit-measured-13.probes.valid.test",
+      "rcode": 0,
+      "success": true,
+      "service_ms": 3.673795989016071,
+      "scheduled_ms": 4.698438991908915,
+      "send_lag_ms": 1.0246430028928444,
+      "error": null,
+      "offset_seconds": 0.13102464300754946
+    },
+    {
+      "index": 14,
+      "name": "audit-measured-14.probes.valid.test",
+      "rcode": 0,
+      "success": true,
+      "service_ms": 2.7606200019363314,
+      "scheduled_ms": 3.8215840031625703,
+      "send_lag_ms": 1.060964001226239,
+      "error": null,
+      "offset_seconds": 0.14106096400064416
+    },
+    {
+      "index": 15,
+      "name": "audit-measured-15.probes.valid.test",
+      "rcode": 0,
+      "success": true,
+      "service_ms": 3.1677040096838027,
+      "scheduled_ms": 4.421957011800259,
+      "send_lag_ms": 1.2542530021164566,
+      "error": null,
+      "offset_seconds": 0.1512542529962957
+    },
+    {
+      "index": 16,
+      "name": "audit-measured-16.probes.valid.test",
+      "rcode": 0,
+      "success": true,
+      "service_ms": 3.4376219991827384,
+      "scheduled_ms": 4.140880992054008,
+      "send_lag_ms": 0.7032589928712696,
+      "error": null,
+      "offset_seconds": 0.16070325899636373
+    },
+    {
+      "index": 17,
+      "name": "audit-measured-17.probes.valid.test",
+      "rcode": 0,
+      "success": true,
+      "service_ms": 2.7958069986198097,
+      "scheduled_ms": 3.2715220004320145,
+      "send_lag_ms": 0.4757150018122047,
+      "error": null,
+      "offset_seconds": 0.17047571500006597
+    },
+    {
+      "index": 18,
+      "name": "audit-measured-18.probes.valid.test",
+      "rcode": 0,
+      "success": true,
+      "service_ms": 3.3803789992816746,
+      "scheduled_ms": 4.056787001900375,
+      "send_lag_ms": 0.6764080026187003,
+      "error": null,
+      "offset_seconds": 0.18067640799563378
+    },
+    {
+      "index": 19,
+      "name": "audit-measured-19.probes.valid.test",
+      "rcode": 0,
+      "success": true,
+      "service_ms": 3.870052009006031,
+      "scheduled_ms": 4.301081004086882,
+      "send_lag_ms": 0.431028995080851,
+      "error": null,
+      "offset_seconds": 0.19043102899740916
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+    Checking getrandom v0.3.4
+    Checking ppv-lite86 v0.2.21
+    Checking tracing v0.1.44
+    Checking thiserror v2.0.20
+    Checking slab v0.4.12
+    Checking tokio v1.52.0
+    Checking lru-slab v0.1.2
+    Checking rustc-hash v2.1.2
+    Checking rand_core v0.9.5
+    Checking futures-util v0.3.32
+    Checking quinn-udp v0.5.14
+    Checking hickory-proto v0.27.0-alpha.1 (/home/ca0977/ece498-acme-lab/hickory-dns/crates/proto)
+    Checking rand_chacha v0.9.0
+    Checking rand v0.9.4
+    Checking quinn-proto v0.11.15
+    Checking quinn v0.11.11
+    Checking tokio-rustls v0.26.4
+    Checking hickory-net v0.27.0-alpha.1 (/home/ca0977/ece498-acme-lab/hickory-dns/crates/net)
+    Checking hickory-resolver v0.27.0-alpha.1 (/home/ca0977/ece498-acme-lab/hickory-dns/crates/resolver)
+warning: unused import: `std::collections::HashMap`
+  --> crates/resolver/src/recursor/mod.rs:10:5
+   |
+10 | use std::collections::HashMap;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `info`
+  --> crates/resolver/src/recursor/mod.rs:33:15
+   |
+33 | use tracing::{info, warn};
+   |               ^^^^
+
+warning: associated function `new` is never used
+   --> crates/resolver/src/connection_provider.rs:311:19
+    |
+309 | impl TlsConfigIdentity {
+    | ---------------------- associated function in this implementation
+310 |     /// Allocate a stable identity whose lifetime also keeps the TLS settings alive.
+311 |     pub(crate) fn new(config: rustls::ClientConfig) -> Self {
+    |                   ^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `hickory-resolver` (lib) generated 3 warnings (run `cargo fix --lib -p hickory-resolver` to apply 2 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.95s

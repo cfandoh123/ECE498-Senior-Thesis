@@ -1,0 +1,27 @@
+{
+  "case": "secondary-tcp",
+  "passed": true,
+  "expected": "plaintext authoritative answer available",
+  "query": {
+    "command": [
+      "dig",
+      "-r",
+      "@127.0.0.1",
+      "-p",
+      "19535",
+      "probe.secondary.test",
+      "A",
+      "+norecurse",
+      "+time=2",
+      "+tries=1",
+      "+noall",
+      "+answer",
+      "+comments",
+      "+tcp"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.00806,
+    "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 33190\n;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: d9fbae87e34abe0d (echoed)\n;; ANSWER SECTION:\nprobe.secondary.test.\t30\tIN\tA\t192.0.2.20\n\n",
+    "stderr": ""
+  }
+}

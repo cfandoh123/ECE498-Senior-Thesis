@@ -1,0 +1,11 @@
+expired.test:53 {
+    errors
+    log
+    file /zones/db.expired.test expired.test
+}
+tls://expired.test:853 {
+    errors
+    log
+    tls /certs/server.crt /certs/server.key
+    file /zones/db.expired.test expired.test
+}

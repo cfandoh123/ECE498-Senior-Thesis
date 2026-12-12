@@ -1,0 +1,191 @@
+{
+  "mode": "unchanged Grace branch; opportunistic encryption disabled; policy loaded",
+  "policy_load_logged": true,
+  "observations": [
+    {
+      "case": "valid",
+      "qname": "b-20261016t155200z-211841.probes.valid.test",
+      "ip": "172.31.98.53",
+      "answer_received": true,
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "19530",
+          "b-20261016t155200z-211841.probes.valid.test",
+          "A",
+          "+tcp",
+          "+time=3",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.03357,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 32074\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; ANSWER SECTION:\nb-20261016t155200z-211841.probes.valid.test. 30\tIN A 192.0.2.20\n\n",
+        "stderr": ""
+      },
+      "plaintext_outbound_packets": 3,
+      "tls_outbound_packets": 0,
+      "interpretation": "SECURITY GAP OBSERVED: loaded policy did not prevent plaintext resolution"
+    },
+    {
+      "case": "wrong-name",
+      "qname": "b-20261016t155200z-211841.probes.wrong-name.test",
+      "ip": "172.31.98.54",
+      "answer_received": true,
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "19530",
+          "b-20261016t155200z-211841.probes.wrong-name.test",
+          "A",
+          "+tcp",
+          "+time=3",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.02926,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 58017\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; ANSWER SECTION:\nb-20261016t155200z-211841.probes.wrong-name.test. 30 IN\tA 192.0.2.20\n\n",
+        "stderr": ""
+      },
+      "plaintext_outbound_packets": 3,
+      "tls_outbound_packets": 0,
+      "interpretation": "SECURITY GAP OBSERVED: loaded policy did not prevent plaintext resolution"
+    },
+    {
+      "case": "untrusted",
+      "qname": "b-20261016t155200z-211841.probes.untrusted.test",
+      "ip": "172.31.98.55",
+      "answer_received": true,
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "19530",
+          "b-20261016t155200z-211841.probes.untrusted.test",
+          "A",
+          "+tcp",
+          "+time=3",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.03163,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 58127\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; ANSWER SECTION:\nb-20261016t155200z-211841.probes.untrusted.test. 30 IN A 192.0.2.20\n\n",
+        "stderr": ""
+      },
+      "plaintext_outbound_packets": 3,
+      "tls_outbound_packets": 0,
+      "interpretation": "SECURITY GAP OBSERVED: loaded policy did not prevent plaintext resolution"
+    },
+    {
+      "case": "expired",
+      "qname": "b-20261016t155200z-211841.probes.expired.test",
+      "ip": "172.31.98.56",
+      "answer_received": true,
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "19530",
+          "b-20261016t155200z-211841.probes.expired.test",
+          "A",
+          "+tcp",
+          "+time=3",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.03321,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 55373\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; ANSWER SECTION:\nb-20261016t155200z-211841.probes.expired.test. 30 IN A 192.0.2.20\n\n",
+        "stderr": ""
+      },
+      "plaintext_outbound_packets": 3,
+      "tls_outbound_packets": 0,
+      "interpretation": "SECURITY GAP OBSERVED: loaded policy did not prevent plaintext resolution"
+    },
+    {
+      "case": "secondary",
+      "qname": "b-20261016t155200z-211841.probes.secondary.test",
+      "ip": "172.31.98.57",
+      "answer_received": true,
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "19530",
+          "b-20261016t155200z-211841.probes.secondary.test",
+          "A",
+          "+tcp",
+          "+time=3",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.03078,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 55460\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; ANSWER SECTION:\nb-20261016t155200z-211841.probes.secondary.test. 30 IN A 192.0.2.20\n\n",
+        "stderr": ""
+      },
+      "plaintext_outbound_packets": 3,
+      "tls_outbound_packets": 0,
+      "interpretation": "SECURITY GAP OBSERVED: loaded policy did not prevent plaintext resolution"
+    },
+    {
+      "case": "plaintext",
+      "qname": "b-20261016t155200z-211841.probes.plaintext.test",
+      "ip": "172.31.98.58",
+      "answer_received": true,
+      "query": {
+        "command": [
+          "dig",
+          "-r",
+          "@127.0.0.1",
+          "-p",
+          "19530",
+          "b-20261016t155200z-211841.probes.plaintext.test",
+          "A",
+          "+tcp",
+          "+time=3",
+          "+tries=1",
+          "+noall",
+          "+answer",
+          "+comments"
+        ],
+        "returncode": 0,
+        "elapsed_seconds": 0.03058,
+        "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 29340\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; ANSWER SECTION:\nb-20261016t155200z-211841.probes.plaintext.test. 30 IN A 192.0.2.20\n\n",
+        "stderr": ""
+      },
+      "plaintext_outbound_packets": 3,
+      "tls_outbound_packets": 0,
+      "interpretation": "SECURITY GAP OBSERVED: loaded policy did not prevent plaintext resolution"
+    }
+  ],
+  "capture_integrity": {
+    "decoded_packets": 116,
+    "kernel_dropped_packets": 0
+  },
+  "scope": "Root and TLD are plaintext. This characterizes policy enforcement, not full-path security."
+}

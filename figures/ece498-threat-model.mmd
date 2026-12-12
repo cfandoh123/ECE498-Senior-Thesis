@@ -1,0 +1,11 @@
+flowchart LR
+    H["Modified Hickory<br/>CA's DNS resolver"]
+    subgraph PATH["Untrusted network path"]
+        A["On-path attacker"] -.->|Can alter or drop traffic| T["DNS queries and replies<br/>DoT or DoQ"]
+    end
+    D["DNS authority<br/>Root, parent or leaf"]
+    H <--> T
+    T <--> D
+    classDef endpoint fill:#e9f5f1,stroke:#30675d,color:#172f36
+    class H,D endpoint
+    style PATH fill:#fffbf6,stroke:#a75a25,stroke-dasharray:7 5

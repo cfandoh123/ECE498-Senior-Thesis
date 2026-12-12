@@ -1,0 +1,18 @@
+{
+  "DocumentName": "AWS-RunShellScript",
+  "InstanceIds": [
+    "i-0341ebaee4f783a99",
+    "i-0e71afe66b16976c6",
+    "i-02088f85b84e4db2f",
+    "i-01852aef7c5448f52"
+  ],
+  "Comment": "ECE498 retry budget handoff",
+  "Parameters": {
+    "commands": [
+      "bash -seuo pipefail <<'RUN'\nstart=1796403697\nat() { python3 -c 'import sys,time; time.sleep(max(0,int(sys.argv[1])-time.time()))' \"$((start+$1))\"; }\nstamp() { date -u +%FT%T.%NZ; }\ntest \"$(date +%s)\" -lt \"$((start-4))\"\ncase \"$(hostname)\" in\n ip-10-49-1-41|ip-10-49-1-53)\n  restore() { docker stop -t 1 ece498-failover-dns >/dev/null && docker start ece498-doq-auth; }\n  trap restore EXIT\n  docker stop -t 1 ece498-doq-auth\n  docker start ece498-failover-dns\n  if [ \"$(hostname)\" = ip-10-49-1-53 ]; then\n    at 4; docker stop -t 1 ece498-failover-dns; stamp\n    at 16; docker start ece498-failover-dns; stamp\n  fi\n  at 20; docker logs --since \"@$start\" ece498-failover-dns 2>&1 | grep -E 'before.lab.test|after.lab.test' || true\n  ;;\n ip-10-49-1-54)\n  test \"$(docker inspect -f '{{.State.Running}}' ece498-dec4-backup)\" = false\n  trap 'docker stop -t 1 ece498-dec4-backup' EXIT\n  at 2; docker start ece498-dec4-backup; stamp\n  at 3; ss -lun | grep '10.49.1.54:853'\n  at 18; docker logs --since \"$(date -u -d @$start +%FT%TZ)\" ece498-dec4-backup 2>&1 | grep -F 'after.lab.test.'\n  ;;\n ip-10-49-1-10)\n  dir=/opt/ece498-issuance/retry-run-$start\n  install -d -m700 \"$dir\"; cd \"$dir\"\n  unit=ece498-retry-$start\n  systemd-run --unit=\"$unit\" -p DynamicUser=yes -p NoNewPrivileges=yes -E RUST_LOG=info,hickory_resolver=debug /usr/local/bin/ece498-hickory-doq --config /etc/ece498-failover/hickory.toml --workers 2\n  trap 'systemctl stop \"$unit\"' EXIT\n  sleep 1; systemctl is-active \"$unit\"\n  pid=$(systemctl show -p MainPID --value \"$unit\")\n  sha256sum \"/proc/$pid/exe\"\n  for phase in before after; do\n    if [ \"$phase\" = before ]; then at 0; else at 7; fi\n    echo \"$phase PID=$(systemctl show -p MainPID --value \"$unit\") $(stamp)\"\n    dig @127.0.0.1 -p 5304 \"$phase.lab.test.\" A +tries=1 +time=6 | tee \"$phase.txt\"\n  done\n  journalctl -u \"$unit\" -o cat --no-pager >resolver.log\n  test \"$pid\" = \"$(systemctl show -p MainPID --value \"$unit\")\"\n  for phase in before after; do\n    grep -q 'status: NOERROR' \"$phase.txt\"\n    grep -Eq \"^$phase[.]lab[.]test[.][[:space:]]+[0-9]+[[:space:]]+IN[[:space:]]+A[[:space:]]+10[.]49[.]1[.]20$\" \"$phase.txt\"\n  done\n  ;;\n *) exit 1;;\nesac\nRUN"
+    ],
+    "executionTimeout": [
+      "1800"
+    ]
+  }
+}

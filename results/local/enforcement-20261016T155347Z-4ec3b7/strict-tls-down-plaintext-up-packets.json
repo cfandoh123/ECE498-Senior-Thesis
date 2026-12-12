@@ -1,0 +1,12 @@
+{
+  "command": [
+    "tcpdump",
+    "-nn",
+    "-r",
+    "/home/ca0977/ece498-acme-lab/auth-dot-fixture/results/enforcement-20261016T155347Z-4ec3b7/strict-tls-down-plaintext-up.pcap"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 0.0024,
+  "stdout": "11:54:08.502661 eth0  Out IP 172.31.98.34.53668 > 172.31.98.58.853: Flags [S], seq 2979375214, win 64240, options [mss 1460,sackOK,TS val 3698795544 ecr 0,nop,wscale 10], length 0\n11:54:08.502716 eth0  In  IP 172.31.98.58.853 > 172.31.98.34.53668: Flags [R.], seq 0, ack 2979375215, win 0, length 0\n",
+  "stderr": "reading from file /home/ca0977/ece498-acme-lab/auth-dot-fixture/results/enforcement-20261016T155347Z-4ec3b7/strict-tls-down-plaintext-up.pcap, link-type LINUX_SLL2 (Linux cooked v2), snapshot length 262144\nWarning: interface names might be incorrect\n"
+}

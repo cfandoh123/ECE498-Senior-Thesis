@@ -1,0 +1,10 @@
+{
+  "CommandId": "a097643e-f8fb-4c0c-8b63-a38185315b40",
+  "InstanceId": "i-0ffcd44d7f3c72048",
+  "Status": "Success",
+  "ExecutionStartDateTime": "2026-12-04T07:29:32.374Z",
+  "ExecutionEndDateTime": "2026-12-04T07:30:04.374Z",
+  "ResponseCode": 0,
+  "StandardOutputContent": "certbot 2.9.0\n",
+  "StandardErrorContent": "nginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: configuration file /etc/nginx/nginx.conf test is successful\nSynchronizing state of nginx.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.\nExecuting: /usr/lib/systemd/systemd-sysv-install enable nginx\n"
+}

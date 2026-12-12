@@ -1,0 +1,10 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "/home/ca0977/ece498-acme-lab/auth-dot-fixture/run_tests.py"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 6.2305,
+  "stdout": "PASS valid-udp\nPASS valid-tcp\nPASS valid-authenticated-dot\nPASS wrong-name-udp\nPASS wrong-name-tcp\nPASS wrong-name-authenticated-dot\nPASS wrong-name-encryption-only-control\nPASS untrusted-udp\nPASS untrusted-tcp\nPASS untrusted-authenticated-dot\nPASS untrusted-encryption-only-control\nPASS expired-udp\nPASS expired-tcp\nPASS expired-authenticated-dot\nPASS expired-encryption-only-control\nPASS secondary-udp\nPASS secondary-tcp\nPASS secondary-authenticated-dot\nPASS plaintext-udp\nPASS plaintext-tcp\nPASS plaintext-authenticated-dot\nPASS valid-server-wrong-client-anchor\nPASS authenticated-nxdomain\n\nResults: /home/ca0977/ece498-acme-lab/auth-dot-fixture/results/20261016T155200Z-211841\nFixture checks: 23/23 passed\n",
+  "stderr": ""
+}

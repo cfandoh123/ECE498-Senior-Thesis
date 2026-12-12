@@ -1,0 +1,99 @@
+{
+  "settings": {
+    "port": 19942,
+    "count": 6,
+    "rate": 20.0,
+    "concurrency": 32,
+    "timeout": 12.0,
+    "prefix": "availability-healthy",
+    "zone": "valid.test",
+    "unique": true,
+    "output": "/home/ca0977/ece498-acme-lab/auth-dot-fixture/results/performance-20261016T215506Z-af5ce6/availability/healthy-authenticated/queries.json"
+  },
+  "summary": {
+    "attempted": 6,
+    "successful": 6,
+    "success_rate": 1.0,
+    "servfail": 0,
+    "timeouts": 0,
+    "malformed_or_io_errors": 0,
+    "elapsed_seconds": 0.2550332129903836,
+    "achieved_success_qps": 23.526347528022708,
+    "success_p50_ms": 3.519361504004337,
+    "success_p95_ms": 17.430273750505876,
+    "success_p99_ms": 21.030302751751154,
+    "all_outcomes_p50_ms": 3.519361504004337,
+    "scheduled_p95_ms": 18.237769247207325,
+    "send_lag_p95_ms": 1.4577417423424777,
+    "generator_cpu_seconds": 0.16058999999999998,
+    "generator_peak_rss_kib": 35272
+  },
+  "samples": [
+    {
+      "index": 0,
+      "name": "availability-healthy-0.probes.valid.test",
+      "rcode": 0,
+      "success": true,
+      "service_ms": 21.93031000206247,
+      "scheduled_ms": 22.65918199555017,
+      "send_lag_ms": 0.7288719934877008,
+      "error": null,
+      "offset_seconds": 0.0007288719934877008
+    },
+    {
+      "index": 1,
+      "name": "availability-healthy-1.probes.valid.test",
+      "rcode": 0,
+      "success": true,
+      "service_ms": 3.6086309992242604,
+      "scheduled_ms": 4.784476986969821,
+      "send_lag_ms": 1.1758459877455607,
+      "error": null,
+      "offset_seconds": 0.051175845990655944
+    },
+    {
+      "index": 2,
+      "name": "availability-healthy-2.probes.valid.test",
+      "rcode": 0,
+      "success": true,
+      "service_ms": 3.3184939966304228,
+      "scheduled_ms": 4.519143985817209,
+      "send_lag_ms": 1.2006499891867861,
+      "error": null,
+      "offset_seconds": 0.10120064999500755
+    },
+    {
+      "index": 3,
+      "name": "availability-healthy-3.probes.valid.test",
+      "rcode": 0,
+      "success": true,
+      "service_ms": 3.362939998623915,
+      "scheduled_ms": 4.522867995547131,
+      "send_lag_ms": 1.1599279969232157,
+      "error": null,
+      "offset_seconds": 0.15115992799110245
+    },
+    {
+      "index": 4,
+      "name": "availability-healthy-4.probes.valid.test",
+      "rcode": 0,
+      "success": true,
+      "service_ms": 3.930164995836094,
+      "scheduled_ms": 4.9301359977107495,
+      "send_lag_ms": 0.9999710018746555,
+      "error": null,
+      "offset_seconds": 0.20099997099896427
+    },
+    {
+      "index": 5,
+      "name": "availability-healthy-5.probes.valid.test",
+      "rcode": 0,
+      "success": true,
+      "service_ms": 3.4300920087844133,
+      "scheduled_ms": 4.973531002178788,
+      "send_lag_ms": 1.5434389933943748,
+      "error": null,
+      "offset_seconds": 0.2515434389933944
+    }
+  ]
+}

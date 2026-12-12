@@ -1,0 +1,10 @@
+[
+  {
+    "instance": "i-02088f85b84e4db2f",
+    "status": "Success",
+    "command": "748763db-5ec5-4abd-99fa-0a9fcb80d44a",
+    "output": "ece498-dec4-backup\nUNCONN 0      0           10.49.1.54:853       0.0.0.0:*          \nmaxprocs: Leaving GOMAXPROCS=2: CPU quota undefined\nquic://lab.test.:853 on 10.49.1.54\nCoreDNS-1.12.0\nlinux/amd64, go1.23.3, 51e11f1\n",
+    "start": "2026-12-04T15:49:05.736000+00:00",
+    "end": "2026-12-04T15:49:07.083000+00:00"
+  }
+]

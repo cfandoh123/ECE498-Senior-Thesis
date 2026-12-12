@@ -1,0 +1,22 @@
+%%{init: {"theme":"neutral","htmlLabels":false,"flowchart":{"htmlLabels":false,"curve":"linear","nodeSpacing":24,"rankSpacing":46}}}%%
+flowchart TB
+    web["Web client · 10.49.1.20<br/>Certbot and Nginx"]
+    resolver["Resolver and CA · 10.49.1.10<br/>Pebble uses modified Hickory"]
+    web -->|ACME order| resolver
+    resolver -->|HTTP-01 check| web
+
+    subgraph authorities["CoreDNS · DoT / DoQ"]
+        root["Root · a.root<br/>10.49.1.40"]
+        parent["Parent · ns.test<br/>10.49.1.41"]
+        primary["Primary · ns.lab.test<br/>10.49.1.53"]
+        backup["Backup · ns2.lab.test<br/>10.49.1.54"]
+    end
+    resolver --> root
+    resolver --> parent
+    resolver --> primary
+    resolver -.->|Failover| backup
+
+    classDef host fill:#ffffff,stroke:#667e8c,color:#172f42
+    classDef focus fill:#d6eee9,stroke:#087366,stroke-width:2px,color:#123d38
+    class web,root,parent,primary,backup host
+    class resolver focus

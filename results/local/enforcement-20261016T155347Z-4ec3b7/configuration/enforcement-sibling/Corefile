@@ -1,0 +1,5 @@
+mixed.test:53 {
+    errors
+    log
+    file /zones/db.mixed.test mixed.test
+}

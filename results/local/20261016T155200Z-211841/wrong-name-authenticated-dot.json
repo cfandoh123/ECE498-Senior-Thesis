@@ -1,0 +1,34 @@
+{
+  "case": "wrong-name-authenticated-dot",
+  "passed": true,
+  "expected": "hostname",
+  "tls_verification": {
+    "kind": "hostname",
+    "verify_code": 62,
+    "message": "Hostname mismatch, certificate is not valid for 'ns.wrong-name.test'."
+  },
+  "query": {
+    "command": [
+      "dig",
+      "-r",
+      "@127.0.0.1",
+      "-p",
+      "18532",
+      "probe.wrong-name.test",
+      "A",
+      "+norecurse",
+      "+time=2",
+      "+tries=1",
+      "+noall",
+      "+answer",
+      "+comments",
+      "+tls",
+      "+tls-hostname=ns.wrong-name.test",
+      "+tls-ca=/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/pki/ca/trusted-ca.pem"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.01799,
+    "stdout": ";; TLS peer certificate verification for 127.0.0.1#18532 failed: hostname mismatch\n",
+    "stderr": ""
+  }
+}

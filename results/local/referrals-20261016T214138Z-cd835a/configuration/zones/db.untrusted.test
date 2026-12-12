@@ -1,0 +1,6 @@
+$ORIGIN untrusted.test.
+$TTL 30
+@ IN SOA ns.untrusted.test. hostmaster.test. ( 1 60 30 3600 30 )
+@ IN NS ns.untrusted.test.
+ns.untrusted.test. IN A 172.31.100.55
+probe IN A 192.0.2.20

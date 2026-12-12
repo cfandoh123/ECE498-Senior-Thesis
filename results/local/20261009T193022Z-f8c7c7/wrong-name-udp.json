@@ -1,0 +1,26 @@
+{
+  "case": "wrong-name-udp",
+  "passed": true,
+  "expected": "plaintext authoritative answer available",
+  "query": {
+    "command": [
+      "dig",
+      "-r",
+      "@127.0.0.1",
+      "-p",
+      "19532",
+      "probe.wrong-name.test",
+      "A",
+      "+norecurse",
+      "+time=2",
+      "+tries=1",
+      "+noall",
+      "+answer",
+      "+comments"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.00949,
+    "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 1245\n;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; COOKIE: b49409171333605b (echoed)\n;; ANSWER SECTION:\nprobe.wrong-name.test.\t30\tIN\tA\t192.0.2.20\n\n",
+    "stderr": ""
+  }
+}

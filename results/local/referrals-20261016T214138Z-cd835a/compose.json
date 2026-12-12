@@ -1,0 +1,322 @@
+{
+  "name": "ece498-auth-referrals",
+  "services": {
+    "root": {
+      "image": "sha256:7efd3c635b03efd68c4e8398fc45f0d993d0e9ab016f72c1cefb0fd6d01aa286",
+      "pull_policy": "never",
+      "user": "0:0",
+      "command": [
+        "-conf",
+        "/etc/coredns/Corefile"
+      ],
+      "volumes": [
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/dns/root/Corefile:/etc/coredns/Corefile:ro",
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/zones:/zones:ro",
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/pki/root:/certs:ro"
+      ],
+      "ports": [
+        "127.0.0.1:19800:53/tcp",
+        "127.0.0.1:19800:53/udp"
+      ],
+      "networks": {
+        "lab": {
+          "ipv4_address": "172.31.100.40"
+        }
+      }
+    },
+    "parent": {
+      "image": "sha256:7efd3c635b03efd68c4e8398fc45f0d993d0e9ab016f72c1cefb0fd6d01aa286",
+      "pull_policy": "never",
+      "user": "0:0",
+      "command": [
+        "-conf",
+        "/etc/coredns/Corefile"
+      ],
+      "volumes": [
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/dns/parent/Corefile:/etc/coredns/Corefile:ro",
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/zones:/zones:ro",
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/pki/parent:/certs:ro"
+      ],
+      "ports": [
+        "127.0.0.1:19801:53/tcp",
+        "127.0.0.1:19801:53/udp"
+      ],
+      "networks": {
+        "lab": {
+          "ipv4_address": "172.31.100.41"
+        }
+      }
+    },
+    "leaf": {
+      "image": "sha256:7efd3c635b03efd68c4e8398fc45f0d993d0e9ab016f72c1cefb0fd6d01aa286",
+      "pull_policy": "never",
+      "user": "0:0",
+      "command": [
+        "-conf",
+        "/etc/coredns/Corefile"
+      ],
+      "volumes": [
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/dns/leaf/Corefile:/etc/coredns/Corefile:ro",
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/zones:/zones:ro",
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/pki/valid:/certs:ro"
+      ],
+      "ports": [
+        "127.0.0.1:19753:53/tcp",
+        "127.0.0.1:19753:53/udp"
+      ],
+      "networks": {
+        "lab": {
+          "ipv4_address": "172.31.100.53"
+        }
+      }
+    },
+    "wrong-name": {
+      "image": "sha256:7efd3c635b03efd68c4e8398fc45f0d993d0e9ab016f72c1cefb0fd6d01aa286",
+      "pull_policy": "never",
+      "user": "0:0",
+      "command": [
+        "-conf",
+        "/etc/coredns/Corefile"
+      ],
+      "volumes": [
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/dns/wrong-name/Corefile:/etc/coredns/Corefile:ro",
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/zones:/zones:ro",
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/pki/wrong-name:/certs:ro"
+      ],
+      "ports": [
+        "127.0.0.1:19754:53/tcp",
+        "127.0.0.1:19754:53/udp"
+      ],
+      "networks": {
+        "lab": {
+          "ipv4_address": "172.31.100.54"
+        }
+      }
+    },
+    "untrusted": {
+      "image": "sha256:7efd3c635b03efd68c4e8398fc45f0d993d0e9ab016f72c1cefb0fd6d01aa286",
+      "pull_policy": "never",
+      "user": "0:0",
+      "command": [
+        "-conf",
+        "/etc/coredns/Corefile"
+      ],
+      "volumes": [
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/dns/untrusted/Corefile:/etc/coredns/Corefile:ro",
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/zones:/zones:ro",
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/pki/untrusted:/certs:ro"
+      ],
+      "ports": [
+        "127.0.0.1:19755:53/tcp",
+        "127.0.0.1:19755:53/udp"
+      ],
+      "networks": {
+        "lab": {
+          "ipv4_address": "172.31.100.55"
+        }
+      }
+    },
+    "provider": {
+      "image": "sha256:7efd3c635b03efd68c4e8398fc45f0d993d0e9ab016f72c1cefb0fd6d01aa286",
+      "pull_policy": "never",
+      "user": "0:0",
+      "command": [
+        "-conf",
+        "/etc/coredns/Corefile"
+      ],
+      "volumes": [
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/dns/provider/Corefile:/etc/coredns/Corefile:ro",
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/zones:/zones:ro",
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/pki/secondary:/certs:ro"
+      ],
+      "ports": [
+        "127.0.0.1:19757:53/tcp",
+        "127.0.0.1:19757:53/udp"
+      ],
+      "networks": {
+        "lab": {
+          "ipv4_address": "172.31.100.57"
+        }
+      }
+    },
+    "plaintext": {
+      "image": "sha256:7efd3c635b03efd68c4e8398fc45f0d993d0e9ab016f72c1cefb0fd6d01aa286",
+      "pull_policy": "never",
+      "user": "0:0",
+      "command": [
+        "-conf",
+        "/etc/coredns/Corefile"
+      ],
+      "volumes": [
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/dns/plaintext/Corefile:/etc/coredns/Corefile:ro",
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/zones:/zones:ro"
+      ],
+      "ports": [
+        "127.0.0.1:19758:53/tcp",
+        "127.0.0.1:19758:53/udp"
+      ],
+      "networks": {
+        "lab": {
+          "ipv4_address": "172.31.100.58"
+        }
+      }
+    },
+    "glueless": {
+      "image": "sha256:7efd3c635b03efd68c4e8398fc45f0d993d0e9ab016f72c1cefb0fd6d01aa286",
+      "pull_policy": "never",
+      "user": "0:0",
+      "command": [
+        "-conf",
+        "/etc/coredns/Corefile"
+      ],
+      "volumes": [
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/dns/glueless/Corefile:/etc/coredns/Corefile:ro",
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/zones:/zones:ro",
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/pki/glueless:/certs:ro"
+      ],
+      "ports": [
+        "127.0.0.1:19760:53/tcp",
+        "127.0.0.1:19760:53/udp"
+      ],
+      "networks": {
+        "lab": {
+          "ipv4_address": "172.31.100.60"
+        }
+      }
+    },
+    "bad-provider": {
+      "image": "sha256:7efd3c635b03efd68c4e8398fc45f0d993d0e9ab016f72c1cefb0fd6d01aa286",
+      "pull_policy": "never",
+      "user": "0:0",
+      "command": [
+        "-conf",
+        "/etc/coredns/Corefile"
+      ],
+      "volumes": [
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/dns/bad-provider/Corefile:/etc/coredns/Corefile:ro",
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/zones:/zones:ro",
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/pki/wrong-name:/certs:ro"
+      ],
+      "ports": [
+        "127.0.0.1:19761:53/tcp",
+        "127.0.0.1:19761:53/udp"
+      ],
+      "networks": {
+        "lab": {
+          "ipv4_address": "172.31.100.61"
+        }
+      }
+    },
+    "strict": {
+      "image": "sha256:592ff5c8b4300c18bfd8dabff1d7330801e5ac7f5445212aede8a5db9d21417d",
+      "pull_policy": "never",
+      "command": [
+        "--config",
+        "/etc/hickory/hickory.toml",
+        "--workers",
+        "2"
+      ],
+      "environment": {
+        "RUST_LOG": "info,hickory_resolver=debug"
+      },
+      "volumes": [
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/strict:/etc/hickory:ro"
+      ],
+      "ports": [
+        "127.0.0.1:19740:5300/tcp",
+        "127.0.0.1:19740:5300/udp"
+      ],
+      "networks": {
+        "lab": {
+          "ipv4_address": "172.31.100.30"
+        }
+      }
+    },
+    "opportunistic": {
+      "image": "sha256:592ff5c8b4300c18bfd8dabff1d7330801e5ac7f5445212aede8a5db9d21417d",
+      "pull_policy": "never",
+      "command": [
+        "--config",
+        "/etc/hickory/hickory.toml",
+        "--workers",
+        "2"
+      ],
+      "environment": {
+        "RUST_LOG": "info,hickory_resolver=debug"
+      },
+      "volumes": [
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/opportunistic:/etc/hickory:ro"
+      ],
+      "ports": [
+        "127.0.0.1:19741:5300/tcp",
+        "127.0.0.1:19741:5300/udp"
+      ],
+      "networks": {
+        "lab": {
+          "ipv4_address": "172.31.100.31"
+        }
+      }
+    },
+    "wrong-root": {
+      "image": "sha256:592ff5c8b4300c18bfd8dabff1d7330801e5ac7f5445212aede8a5db9d21417d",
+      "pull_policy": "never",
+      "command": [
+        "--config",
+        "/etc/hickory/hickory.toml",
+        "--workers",
+        "2"
+      ],
+      "environment": {
+        "RUST_LOG": "info,hickory_resolver=debug"
+      },
+      "volumes": [
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/wrong-root:/etc/hickory:ro"
+      ],
+      "ports": [
+        "127.0.0.1:19742:5300/tcp",
+        "127.0.0.1:19742:5300/udp"
+      ],
+      "networks": {
+        "lab": {
+          "ipv4_address": "172.31.100.32"
+        }
+      }
+    },
+    "wrong-parent": {
+      "image": "sha256:592ff5c8b4300c18bfd8dabff1d7330801e5ac7f5445212aede8a5db9d21417d",
+      "pull_policy": "never",
+      "command": [
+        "--config",
+        "/etc/hickory/hickory.toml",
+        "--workers",
+        "2"
+      ],
+      "environment": {
+        "RUST_LOG": "info,hickory_resolver=debug"
+      },
+      "volumes": [
+        "/home/ca0977/ece498-acme-lab/auth-dot-fixture/runtime/authenticated-referrals/wrong-parent:/etc/hickory:ro"
+      ],
+      "ports": [
+        "127.0.0.1:19743:5300/tcp",
+        "127.0.0.1:19743:5300/udp"
+      ],
+      "networks": {
+        "lab": {
+          "ipv4_address": "172.31.100.33"
+        }
+      }
+    }
+  },
+  "networks": {
+    "lab": {
+      "ipam": {
+        "config": [
+          {
+            "subnet": "172.31.100.0/24"
+          }
+        ]
+      }
+    }
+  }
+}

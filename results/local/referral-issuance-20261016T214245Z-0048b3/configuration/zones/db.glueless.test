@@ -1,0 +1,7 @@
+$ORIGIN glueless.test.
+$TTL 30
+@ IN SOA ns.glueless.provider.test. hostmaster.test. ( 1 60 30 3600 30 )
+@ IN NS ns.glueless.provider.test.
+ns.glueless.provider.test. IN A 172.31.100.60
+probe IN A 192.0.2.20
+*.issuance IN A 172.31.100.20

@@ -1,0 +1,14 @@
+    Checking hickory-resolver v0.27.0-alpha.1 (/home/ca0977/ece498-acme-lab/hickory-dns/crates/resolver)
+warning: method `protocol_for` is never used
+    --> crates/resolver/src/recursor/mod.rs:1065:19
+     |
+1047 | impl ForcedEncryptedAuthoritativePolicy {
+     | --------------------------------------- method in this implementation
+...
+1065 |     pub(crate) fn protocol_for(&self, ip: IpAddr) -> Option<ForcedEncryptedAuthoritativeProtocol> {
+     |                   ^^^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `hickory-resolver` (lib) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.09s

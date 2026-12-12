@@ -1,0 +1,3 @@
+2026-10-16T20:59:21+00:00 host=c-20261016t205028z-e7f33c.alias.valid.test status=200 "GET /.well-known/acme-challenge/zvNuypjbWMNAlgV-t9M0v9eG_oKyxiwRzNF5rTXiMJw HTTP/1.1"
+2026-10-16T20:59:21+00:00 host=c-20261016t205028z-e7f33c.alias.valid.test status=200 "GET /.well-known/acme-challenge/zvNuypjbWMNAlgV-t9M0v9eG_oKyxiwRzNF5rTXiMJw HTTP/1.1"
+2026-10-16T20:59:21+00:00 host=c-20261016t205028z-e7f33c.alias.valid.test status=200 "GET /.well-known/acme-challenge/zvNuypjbWMNAlgV-t9M0v9eG_oKyxiwRzNF5rTXiMJw HTTP/1.1"

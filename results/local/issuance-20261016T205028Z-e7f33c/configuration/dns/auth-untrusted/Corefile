@@ -1,0 +1,11 @@
+untrusted.test:53 {
+    errors
+    log
+    file /zones/db.untrusted.test untrusted.test
+}
+tls://untrusted.test:853 {
+    errors
+    log
+    tls /certs/server.crt /certs/server.key
+    file /zones/db.untrusted.test untrusted.test
+}

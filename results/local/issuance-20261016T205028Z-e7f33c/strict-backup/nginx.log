@@ -1,0 +1,3 @@
+2026-10-16T20:51:28+00:00 host=strict-backup-20261016t205028z-e7f33c.probes.multi.test status=200 "GET /.well-known/acme-challenge/xdW_zm4w36D0I4VNtusbxfSox9H4WakMskt8UphlqXc HTTP/1.1"
+2026-10-16T20:51:28+00:00 host=strict-backup-20261016t205028z-e7f33c.probes.multi.test status=200 "GET /.well-known/acme-challenge/xdW_zm4w36D0I4VNtusbxfSox9H4WakMskt8UphlqXc HTTP/1.1"
+2026-10-16T20:51:28+00:00 host=strict-backup-20261016t205028z-e7f33c.probes.multi.test status=200 "GET /.well-known/acme-challenge/xdW_zm4w36D0I4VNtusbxfSox9H4WakMskt8UphlqXc HTTP/1.1"

@@ -1,0 +1,9 @@
+$ORIGIN multi.test.
+$TTL 30
+@ IN SOA ns.valid.test. hostmaster.multi.test. ( 1 60 30 3600 30 )
+@ IN NS ns.valid.test.
+@ IN NS ns.secondary.test.
+probe IN A 192.0.2.20
+*.probes IN A 192.0.2.20
+@ IN CAA 0 issue "fixture-ca.invalid"
+marker IN TXT "ece498-dot-fixture"

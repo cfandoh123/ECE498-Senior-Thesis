@@ -1,0 +1,24 @@
+case,passed,expected
+valid-udp,True,plaintext authoritative answer available
+valid-tcp,True,plaintext authoritative answer available
+valid-authenticated-dot,True,accept
+wrong-name-udp,True,plaintext authoritative answer available
+wrong-name-tcp,True,plaintext authoritative answer available
+wrong-name-authenticated-dot,True,hostname
+wrong-name-encryption-only-control,True,DNS works over TLS when verification is explicitly disabled (control only)
+untrusted-udp,True,plaintext authoritative answer available
+untrusted-tcp,True,plaintext authoritative answer available
+untrusted-authenticated-dot,True,issuer
+untrusted-encryption-only-control,True,DNS works over TLS when verification is explicitly disabled (control only)
+expired-udp,True,plaintext authoritative answer available
+expired-tcp,True,plaintext authoritative answer available
+expired-authenticated-dot,True,expired
+expired-encryption-only-control,True,DNS works over TLS when verification is explicitly disabled (control only)
+secondary-udp,True,plaintext authoritative answer available
+secondary-tcp,True,plaintext authoritative answer available
+secondary-authenticated-dot,True,accept
+plaintext-udp,True,plaintext authoritative answer available
+plaintext-tcp,True,plaintext authoritative answer available
+plaintext-authenticated-dot,True,no_tls
+valid-server-wrong-client-anchor,True,issuer
+authenticated-nxdomain,True,authenticated NXDOMAIN remains a normal DNS response

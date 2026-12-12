@@ -1,0 +1,22 @@
+{
+    "CommandId": "f54260c4-2de4-49a7-a4e9-3aa3b0143b70",
+    "InstanceId": "i-0341ebaee4f783a99",
+    "Comment": "ECE498 retry budget build",
+    "DocumentName": "AWS-RunShellScript",
+    "DocumentVersion": "$DEFAULT",
+    "PluginName": "aws:runShellScript",
+    "ResponseCode": 0,
+    "ExecutionStartDateTime": "2026-12-04T16:59:35.759Z",
+    "ExecutionElapsedTime": "PT6.491S",
+    "ExecutionEndDateTime": "2026-12-04T16:59:41.759Z",
+    "Status": "Success",
+    "StatusDetails": "Success",
+    "StandardOutputContent": "c1dbca7ee2d1d90a3ee1093ea5899c62c0a248be0d07cc97cddfdc96278a3f6f  retry.patch\neeb9422c0eb43d850325661c6a2b02b8a60abf329b7799bf1256a9266e1b743c  Cargo.lock\nFilesystem      Size  Used Avail Use% Mounted on\n/dev/root        38G  5.9G   32G  16% /\n\n   Compiling hickory-server v0.27.0-alpha.1 (/src/crates/server)\nwarning: `hickory-resolver` (lib) generated 1 warning\n   Compiling hickory-dns v0.27.0-alpha.1 (/src/bin)\n    Finished `dev` profile [unoptimized] target(s) in 4.84s\n5f49b61f4ef314473f918f0e1f6b5a4b1e79f015362e2f44079edc8ca4804d19  /usr/local/bin/ece498-hickory-doq\nea2bdb302874cc545152cb15816896f5584384b4cdc2319be5e24aa0278bedf6  /usr/local/bin/ece498-hickory-doq-retry-066ed699\n/opt/ece498-issuance/retry-build.tJdW9e\n",
+    "StandardOutputUrl": "",
+    "StandardErrorContent": "",
+    "StandardErrorUrl": "",
+    "CloudWatchOutputConfig": {
+        "CloudWatchLogGroupName": "",
+        "CloudWatchOutputEnabled": false
+    }
+}

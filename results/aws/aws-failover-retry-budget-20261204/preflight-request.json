@@ -1,0 +1,18 @@
+{
+  "DocumentName": "AWS-RunShellScript",
+  "InstanceIds": [
+    "i-0341ebaee4f783a99",
+    "i-0e71afe66b16976c6",
+    "i-02088f85b84e4db2f",
+    "i-01852aef7c5448f52"
+  ],
+  "Comment": "ECE498 retry budget preflight",
+  "Parameters": {
+    "commands": [
+      "set -eu\nhostname\ndate -u\ndocker ps -a --format '{{.Names}} {{.State}}' | grep '^ece498' || true\nsystemctl list-timers --all --no-pager | grep -Ei 'ece498|stop-instance' || true\nss -lntu | grep -E '(:853|:5304) ' || true\nif [ \"$(hostname)\" = ip-10-49-1-10 ]; then\n df -h /opt; ls -l /usr/local/bin/ece498-hickory-doq* /etc/ece498-failover/\n systemctl list-units --all 'ece498*' --no-pager | head -35\nfi"
+    ],
+    "executionTimeout": [
+      "1800"
+    ]
+  }
+}
